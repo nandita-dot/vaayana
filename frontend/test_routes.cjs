@@ -5,34 +5,18 @@ const path = require('path');
 const distDir = path.join(__dirname, 'dist');
 const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
 
-// Single Page Application (SPA) static server
-const server = http.createServer((req, res) => {
-  const filePath = path.join(distDir, req.url.split('?')[0]);
-  
-  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-    const ext = path.extname(filePath);
-    const contentType = ext === '.js' ? 'application/javascript' : ext === '.css' ? 'text/css' : 'text/html';
-    res.writeHead(200, { 'Content-Type': contentType });
-    res.end(fs.readFileSync(filePath));
-  } else {
-    // SPA Fallback: serve index.html for all client routes
-    res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end(indexHtml);
-  }
-});
+const routes = [
+  '/',
+  '/teacher',
+  '/classroom',
+  '/library',
+  '/lesson/scert-std4-maths-ch1-lines-and-shapes',
+  '/lesson/scert-std4-maths-ch5-its-time',
+  '/lesson/scert-std4-maths-ch6-decreasing-numbers'
+];
 
-server.listen(4173, async () => {
-  const routes = [
-    '/',
-    '/teacher',
-    '/classroom',
-    '/library',
-    '/lesson/scert-std4-maths-ch1-lines-and-shapes',
-    '/lesson/scert-std4-maths-ch5-its-time',
-    '/lesson/scert-std4-maths-ch6-decreasing-numbers'
-  ];
-
-  console.log('Testing DRISHTI Routes:');
+async function run() {
+  console.log('Testing DRISHTI Routes against preview server on 4173:');
   let passed = true;
 
   for (const route of routes) {
@@ -54,8 +38,8 @@ server.listen(4173, async () => {
     });
   }
 
-  server.close(() => {
-    console.log('\nAll routes verified successfully:', passed);
-    process.exit(passed ? 0 : 1);
-  });
-});
+  console.log('\nAll routes verified successfully:', passed);
+  process.exit(passed ? 0 : 1);
+}
+
+run();

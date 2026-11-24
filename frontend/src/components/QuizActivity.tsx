@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { QuizQuestion } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import confetti from 'canvas-confetti';
 import { soundService } from '../services/soundService';
+import { triggerSuccessCelebration, CelebrationBanner } from './common/CelebrationFeedback';
 import { 
   CheckCircle, 
   XCircle, 
@@ -23,10 +23,10 @@ interface QuizActivityProps {
 }
 
 const QUIZ_TILE_SCHEMES = [
-  { shape: '▲', label: 'A' },
-  { shape: '◆', label: 'B' },
-  { shape: '●', label: 'C' },
-  { shape: '■', label: 'D' }
+  { shape: '▲', label: 'A', color: 'text-cyan-300', bg: 'bg-cyan-950/80 border-cyan-500/50' },
+  { shape: '◆', label: 'B', color: 'text-violet-300', bg: 'bg-violet-950/80 border-violet-500/50' },
+  { shape: '●', label: 'C', color: 'text-emerald-300', bg: 'bg-emerald-950/80 border-emerald-500/50' },
+  { shape: '■', label: 'D', color: 'text-amber-300', bg: 'bg-amber-950/80 border-amber-500/50' }
 ];
 
 export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish }) => {
@@ -70,15 +70,8 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
 
     const isCorrect = idx === currentQ.correctIndex;
     if (isCorrect) {
-      soundService.play('correct');
       setScore(s => s + 1);
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      } catch (e) {}
+      triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
     } else {
       soundService.play('incorrect');
     }
@@ -97,15 +90,7 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
       setIsAnswered(false);
     } else {
       setQuizFinished(true);
-      soundService.play('celebration');
-      try {
-        confetti({
-          particleCount: 120,
-          spread: 100,
-          origin: { y: 0.5 },
-          colors: ['#7950B8', '#FFD166', '#FF8066', '#65C7F7', '#72D6B0', '#F5A6C8', '#FFA552']
-        });
-      } catch (e) {}
+      triggerSuccessCelebration({ intensity: 'milestone', y: 0.5 });
     }
   };
 
@@ -121,7 +106,7 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
 
   if (!questions || questions.length === 0) {
     return (
-      <div className="p-8 text-center text-vaayana-textLightMuted font-malayalam">
+      <div className="p-8 text-center text-indigo-300 font-malayalam">
         ചോദ്യങ്ങൾ ലഭ്യമല്ല (No quiz questions available).
       </div>
     );
@@ -134,20 +119,20 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-[#111114] text-[#EDE5F7] p-8 sm:p-12 rounded-4xl border border-[#2E263B] shadow-2xl text-center max-w-2xl mx-auto space-y-6 select-none animate-fadeIn"
+        className="bg-[#0B1020]/95 text-[#F1F4FF] p-8 sm:p-14 rounded-4xl border border-violet-500/30 shadow-2xl text-center max-w-2xl mx-auto space-y-6 select-none animate-fadeIn backdrop-blur-xl"
       >
-        <div className="w-24 h-24 bg-[#7950B8] text-white rounded-3xl mx-auto flex items-center justify-center shadow-lg shadow-purple-900/50 font-black">
-          <Trophy className="w-14 h-14 text-[#FFD166]" />
+        <div className="w-24 h-24 bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-3xl mx-auto flex items-center justify-center shadow-xl shadow-amber-950/80 font-black border border-amber-300/40">
+          <Trophy className="w-14 h-14 text-white drop-shadow-md" />
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-[#1D1A24] text-[#A881E6] font-black border border-[#7950B8]/30">
+          <span className="text-xs uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#121630] text-cyan-300 font-black border border-cyan-500/30 shadow-sm">
             Classroom Challenge Complete
           </span>
-          <h3 className="text-3xl sm:text-4xl font-black font-malayalam text-[#EDE5F7]">
+          <h3 className="text-3xl sm:text-4xl font-black font-malayalam text-white tracking-tight">
             {language === 'ml' ? 'അഭിനന്ദനങ്ങൾ കുട്ടികളേ!' : 'Congratulations Class 4!'}
           </h3>
-          <p className="text-[#A881E6] text-lg sm:text-2xl font-black font-malayalam">
+          <p className="text-amber-300 text-lg sm:text-2xl font-black font-malayalam">
             {language === 'ml'
               ? `${questions.length} ചോദ്യങ്ങളിൽ ${score} എണ്ണം ശരിയായി!`
               : `Class scored ${score} out of ${questions.length} (${percentage}%)`}
@@ -159,8 +144,10 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
           {Array.from({ length: questions.length }).map((_, i) => (
             <div 
               key={i} 
-              className={`w-9 h-9 rounded-full flex items-center justify-center text-lg ${
-                i < score ? 'bg-[#FFD166]/20 text-[#FFD166] border border-[#FFD166]/40 font-black shadow-md shadow-amber-900/40' : 'bg-[#1D1A24] text-[#A59CB5]/30 border border-[#2E263B]'
+              className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xl transition-transform ${
+                i < score 
+                  ? 'bg-amber-950/80 text-amber-300 border border-amber-500/60 font-black shadow-lg shadow-amber-950/60 scale-105' 
+                  : 'bg-[#121630] text-indigo-400/30 border border-violet-500/20'
               }`}
             >
               ★
@@ -168,19 +155,19 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+        <div className="flex flex-col sm:flex-row gap-3.5 justify-center pt-4">
           <button
             onClick={handleRestart}
-            className="flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#17151B] hover:bg-[#1D1A24] text-[#EDE5F7] font-bold transition-all border border-[#2E263B] active:scale-95"
+            className="flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#121630] hover:bg-[#1A2044] text-[#F1F4FF] font-bold transition-all border border-violet-500/25 active:scale-95 cursor-pointer shadow-md"
           >
-            <RotateCcw className="w-5 h-5 text-[#7950B8]" />
+            <RotateCcw className="w-5 h-5 text-cyan-300" />
             <span className="font-malayalam">{language === 'ml' ? 'വീണ്ടും കളിക്കാം' : 'Play Again'}</span>
           </button>
 
           {onFinish && (
             <button
               onClick={onFinish}
-              className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-[#563580] hover:bg-[#683FA7] text-white font-black transition-all shadow-lg shadow-purple-950/50 active:scale-95 text-base"
+              className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-black transition-all shadow-xl shadow-violet-950/80 active:scale-95 text-base border border-cyan-400/40 cursor-pointer"
             >
               <span className="font-malayalam">{language === 'ml' ? 'പാഠത്തിലേക്ക് മടങ്ങുക' : 'Return to Lesson'}</span>
               <ArrowRight className="w-5 h-5 text-white" />
@@ -196,19 +183,19 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
   const explanation = language === 'ml' ? (currentQ.explanationMl || currentQ.explanationEn) : (currentQ.explanationEn || currentQ.explanationMl);
 
   return (
-    <div className="bg-[#111114] p-5 sm:p-8 rounded-4xl border border-[#2E263B] shadow-2xl space-y-6 max-w-4xl mx-auto select-none">
+    <div className="bg-[#0B1020]/95 p-5 sm:p-8 rounded-4xl border border-violet-500/25 shadow-2xl space-y-6 max-w-4xl mx-auto select-none backdrop-blur-xl">
       
       {/* Top Game Bar: Progress, Timer & Teacher Controls */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#2E263B]">
+      <div className="flex items-center justify-between pb-3.5 border-b border-violet-500/20">
         <div className="flex items-center gap-2">
-          <span className="w-8 h-8 rounded-xl bg-[#1D1A24] text-[#A881E6] flex items-center justify-center font-bold shadow-sm">
-            <Sparkles className="w-4 h-4" />
+          <span className="w-8 h-8 rounded-xl bg-violet-950/70 text-violet-300 flex items-center justify-center font-bold border border-violet-500/30 shadow-sm">
+            <Sparkles className="w-4 h-4 text-cyan-300" />
           </span>
-          <span className="text-xs font-black uppercase tracking-wider text-[#A881E6] font-sans">
+          <span className="text-xs font-black uppercase tracking-wider text-cyan-300 font-sans">
             VAAYANA CLASSROOM CHALLENGE
           </span>
           {currentQ.sourcePageRef && (
-            <span className="hidden sm:inline-block text-[11px] font-bold text-[#A59CB5] bg-[#17151B] px-2.5 py-0.5 rounded-lg border border-[#2E263B]">
+            <span className="hidden sm:inline-block text-[11px] font-bold text-indigo-300 bg-[#121630] px-2.5 py-0.5 rounded-lg border border-violet-500/20">
               {currentQ.sourcePageRef}
             </span>
           )}
@@ -218,76 +205,69 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
           {/* Animated Countdown Timer */}
           <div className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-black border transition-colors ${
             timeLeft <= 5 
-              ? 'bg-rose-950/80 text-rose-300 border-rose-600 animate-pulse' 
-              : 'bg-[#17151B] text-[#EDE5F7] border-[#2E263B]'
+              ? 'bg-rose-950/90 text-rose-300 border-rose-500 animate-pulse shadow-[0_0_12px_rgba(244,63,94,0.5)]' 
+              : 'bg-[#121630] text-[#F1F4FF] border-violet-500/25'
           }`}>
-            <Clock className="w-4 h-4" />
+            <Clock className="w-4 h-4 text-amber-300" />
             <span>{timeLeft}s</span>
           </div>
 
           <button
             onClick={() => setIsTimerPaused(!isTimerPaused)}
-            className="p-2 rounded-xl bg-[#17151B] text-[#EDE5F7] hover:bg-[#1D1A24] border border-[#2E263B] transition-all"
+            className="p-2 rounded-xl bg-[#121630] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20 transition-all cursor-pointer"
             title={isTimerPaused ? 'Resume Timer' : 'Pause Timer'}
           >
-            {isTimerPaused ? <Play className="w-4 h-4 text-[#A881E6]" /> : <Pause className="w-4 h-4" />}
+            {isTimerPaused ? <Play className="w-4 h-4 text-cyan-300" /> : <Pause className="w-4 h-4 text-indigo-300" />}
           </button>
 
           {!isAnswered && (
             <button
               onClick={handleRevealAnswer}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#17151B] hover:bg-[#1D1A24] text-[#EDE5F7] text-xs font-extrabold border border-[#2E263B] shadow-sm"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#121630] hover:bg-[#1A2044] text-[#F1F4FF] text-xs font-extrabold border border-violet-500/25 shadow-sm cursor-pointer"
               title="Reveal Answer for Class"
             >
-              <Eye className="w-3.5 h-3.5" />
+              <Eye className="w-3.5 h-3.5 text-cyan-300" />
               <span className="hidden sm:inline">Reveal</span>
             </button>
           )}
 
-          <span className="text-xs font-black text-white px-3.5 py-1 bg-[#7950B8] rounded-full font-mono shadow-sm">
+          <span className="text-xs font-black text-white px-3.5 py-1 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-full font-mono shadow-sm border border-violet-400/30">
             {currentIndex + 1} / {questions.length}
           </span>
         </div>
       </div>
 
       {/* Large Smartboard Question Banner */}
-      <div className="bg-gradient-to-br from-[#1D1A24] to-[#17151B] text-[#EDE5F7] p-6 sm:p-10 rounded-3xl text-center shadow-xl relative overflow-hidden border border-[#3D2D56]">
-        <h3 className={`text-2xl sm:text-3xl md:text-4xl font-black leading-snug font-malayalam text-[#EDE5F7]`}>
+      <div className="bg-gradient-to-br from-[#121630] to-[#171B38] text-[#F1F4FF] p-6 sm:p-10 rounded-3xl text-center shadow-xl relative overflow-hidden border border-violet-500/30">
+        <h3 className={`text-2xl sm:text-3xl md:text-4xl font-black leading-snug font-malayalam text-white`}>
           {questionText}
         </h3>
         {language === 'ml' && currentQ.questionEn && currentQ.questionEn !== currentQ.questionMl && (
-          <p className="text-xs sm:text-sm text-[#A59CB5] mt-2 italic">
+          <p className="text-xs sm:text-sm text-indigo-200/70 mt-2.5 italic">
             {currentQ.questionEn}
           </p>
         )}
       </div>
 
-      {/* 4 Accessible Tile Grid */}
+      {/* 4 Accessible Arena Choice Podiums */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
         {options.map((opt, idx) => {
           const scheme = QUIZ_TILE_SCHEMES[idx % QUIZ_TILE_SCHEMES.length];
           const isSelected = selectedOption === idx;
           const isCorrectChoice = idx === currentQ.correctIndex;
 
-          const playfulBadgeColors = [
-            'bg-[#FFD166]/15 text-[#FFD166] border border-[#FFD166]/30',
-            'bg-[#65C7F7]/15 text-[#65C7F7] border border-[#65C7F7]/30',
-            'bg-[#72D6B0]/15 text-[#72D6B0] border border-[#72D6B0]/30',
-            'bg-[#F5A6C8]/15 text-[#F5A6C8] border border-[#F5A6C8]/30',
-          ];
-
-          let tileClass = 'bg-[#17151B] text-[#EDE5F7] border-2 border-[#2E263B] hover:border-[#7950B8] shadow-sm hover:shadow-md';
-          let shapeBadgeClass = playfulBadgeColors[idx % playfulBadgeColors.length];
+          let tileClass = 'bg-[#121630]/90 text-[#F1F4FF] border border-violet-500/25 hover:border-cyan-400/60 shadow-lg hover:shadow-cyan-500/15';
+          let shapeBadgeClass = `${scheme.bg} ${scheme.color}`;
 
           if (isAnswered) {
             if (isCorrectChoice) {
-              tileClass = 'bg-emerald-950/60 text-emerald-100 border-2 border-emerald-500 ring-4 ring-emerald-500/30 shadow-lifted scale-[1.02]';
+              tileClass = 'bg-emerald-950/80 text-emerald-100 border-2 border-emerald-400 ring-4 ring-emerald-500/30 shadow-2xl scale-[1.02]';
               shapeBadgeClass = 'bg-emerald-600 text-white border-transparent';
             } else if (isSelected) {
-              tileClass = 'bg-rose-950/60 text-rose-100 border-2 border-rose-500 opacity-90 ring-2 ring-rose-500/30';
+              tileClass = 'bg-rose-950/80 text-rose-100 border-2 border-rose-500 opacity-90 ring-2 ring-rose-500/30';
               shapeBadgeClass = 'bg-rose-600 text-white border-transparent';
             } else {
-              tileClass = 'opacity-30 bg-[#111114] text-neutral-500 border-[#2E263B]';
+              tileClass = 'opacity-35 bg-[#070A14] text-neutral-400 border-white/05';
             }
           }
 
@@ -300,7 +280,7 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
               className={`p-5 sm:p-6 rounded-3xl text-left font-bold transition-all min-h-[90px] sm:min-h-[110px] flex items-center justify-between gap-4 text-lg sm:text-2xl cursor-pointer ${tileClass}`}
             >
               <div className="flex items-center gap-4">
-                <span className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center font-black text-lg sm:text-xl shrink-0 shadow-sm ${shapeBadgeClass}`}>
+                <span className={`w-11 h-11 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center font-black text-lg sm:text-xl shrink-0 shadow-md border ${shapeBadgeClass}`}>
                   {isAnswered && isCorrectChoice ? '✓' : isAnswered && isSelected ? '✕' : scheme.label}
                 </span>
                 <span className="font-malayalam leading-relaxed">{opt}</span>
@@ -312,35 +292,19 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
 
       {/* Answer Feedback & Pedagogical Explanation Banner */}
       {isAnswered && (
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          className={`p-6 rounded-3xl border shadow-card animate-fadeIn ${
-            selectedOption === currentQ.correctIndex
-              ? 'bg-emerald-950/60 border-emerald-500/60 text-emerald-100'
-              : 'bg-amber-950/60 border-amber-500/60 text-amber-100'
-          }`}
-        >
-          <div className="flex items-center gap-2 mb-1.5">
-            {selectedOption === currentQ.correctIndex ? (
-              <span className="px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-black uppercase flex items-center gap-1.5 font-malayalam shadow-sm">
-                <CheckCircle className="w-4 h-4" /> ശരിയുത്തരം! (CORRECT!)
-              </span>
-            ) : (
-              <span className="px-3.5 py-1 rounded-full bg-amber-600 text-white text-xs font-black uppercase flex items-center gap-1.5 font-malayalam shadow-sm">
-                <Sparkles className="w-4 h-4" /> നമുക്ക് ഒരുമിച്ച് മനസ്സിലാക്കാം (LET'S LEARN!)
-              </span>
-            )}
-          </div>
+        <div className="space-y-4">
+          <CelebrationBanner
+            show={true}
+            type={selectedOption === currentQ.correctIndex ? 'correct' : 'wrong'}
+            messageMl={selectedOption === currentQ.correctIndex ? 'ശരിയുത്തരം! ഗംഭീരം! ✨' : 'നമുക്ക് ഒരുമിച്ച് മനസ്സിലാക്കാം 💡'}
+            messageEn={selectedOption === currentQ.correctIndex ? 'Correct Answer! Superb!' : "Let's Learn Together"}
+            subtextMl={explanation}
+          />
 
-          <p className="text-base sm:text-xl font-bold font-malayalam leading-relaxed mt-2 text-[#EDE5F7]">
-            {explanation}
-          </p>
-
-          <div className="mt-5 flex justify-end">
+          <div className="flex justify-end">
             <button
               onClick={handleNext}
-              className="flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-[#563580] hover:bg-[#683FA7] text-white font-black text-sm sm:text-base shadow-lg shadow-purple-950/50 transition-all active:scale-95"
+              className="flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base shadow-xl shadow-violet-950/70 transition-all active:scale-95 border border-cyan-400/40 cursor-pointer"
             >
               <span className="font-malayalam">
                 {currentIndex === questions.length - 1 ? 'ഫലം കാണാം (Finish)' : 'അടുത്ത ചോദ്യം (Next)'}
@@ -348,7 +312,7 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
               <ArrowRight className="w-5 h-5 text-white" />
             </button>
           </div>
-        </motion.div>
+        </div>
       )}
 
     </div>

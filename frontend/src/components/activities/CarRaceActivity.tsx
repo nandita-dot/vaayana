@@ -10,7 +10,7 @@ import {
   Flag,
   Calculator
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration } from '../common/CelebrationFeedback';
 
 interface RaceRound {
   roundNumber: number;
@@ -85,7 +85,7 @@ export const CarRaceActivity: React.FC = () => {
     if (val === currentRound.expectedTotal) {
       setIsCalculated(true);
       setErrorMessage(null);
-      confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+      triggerSuccessCelebration({ intensity: 'high', y: 0.6 });
       // Set abacus to 1000 automatically
       setAbacusBeads({ th: 1, h: 0, t: 0, o: 0 });
     } else {
@@ -103,7 +103,7 @@ export const CarRaceActivity: React.FC = () => {
       setErrorMessage(null);
     } else {
       setIsFinished(true);
-      confetti({ particleCount: 70, spread: 80, origin: { y: 0.5 } });
+      triggerSuccessCelebration({ intensity: 'milestone', y: 0.5 });
     }
   };
 

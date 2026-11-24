@@ -12,7 +12,7 @@ import {
   Unlock,
   AlertCircle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 
 interface DoorLevel {
   levelNumber: number;
@@ -79,7 +79,7 @@ export const DwaniDoorChallenge: React.FC = () => {
         const sum = nextSelected[0] + nextSelected[1];
         if (sum === 1000) {
           setIsDoorOpen(true);
-          confetti({ particleCount: 60, spread: 80, origin: { y: 0.6 } });
+          triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
           setFeedback(language === 'ml' 
             ? `മാന്ത്രിക വാതിൽ തുറന്നു! ${nextSelected[0]} + ${nextSelected[1]} = 1000!` 
             : `The Magical Door Opens! ${nextSelected[0]} + ${nextSelected[1]} = 1000!`);
@@ -258,13 +258,13 @@ export const DwaniDoorChallenge: React.FC = () => {
 
             {/* Feedback Alert */}
             {feedback && (
-              <div className={`p-3.5 rounded-2xl text-xs sm:text-sm font-bold font-malayalam text-center ${
-                isDoorOpen
-                  ? 'bg-emerald-100 text-emerald-950 border border-emerald-300'
-                  : 'bg-rose-100 text-rose-950 border border-rose-300'
-              }`}>
-                {feedback}
-              </div>
+              <CelebrationBanner
+                show={true}
+                type={isDoorOpen ? 'correct' : 'wrong'}
+                messageMl={feedback}
+                compact={true}
+                onDismiss={() => setFeedback(null)}
+              />
             )}
 
             {/* Next Level Button when door opened */}

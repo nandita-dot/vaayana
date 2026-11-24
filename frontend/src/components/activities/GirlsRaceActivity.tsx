@@ -12,7 +12,7 @@ import {
   HelpCircle,
   Timer
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration } from '../common/CelebrationFeedback';
 import { soundService } from '../../services/soundService';
 
 interface Runner {
@@ -122,10 +122,7 @@ export const GirlsRaceActivity: React.FC = () => {
     setTimeout(() => {
       setFinishedRunners(prev => [...prev, RUNNERS[2].id]);
       setRaceState('finished');
-      soundService.play('celebration');
-      try {
-        confetti({ particleCount: 60, spread: 80, origin: { y: 0.6 } });
-      } catch (e) {}
+      triggerSuccessCelebration({ intensity: 'milestone', y: 0.5 });
       // Select first runner for examination
       loadRunnerClock(0);
     }, RUNNERS[2].durationMs);
@@ -188,10 +185,7 @@ export const GirlsRaceActivity: React.FC = () => {
     }
 
     if (minVal === activeRunner.elapsedMin && secVal === activeRunner.elapsedSec) {
-      soundService.play('correct');
-      try {
-        confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
-      } catch (e) {}
+      triggerSuccessCelebration({ intensity: 'high', y: 0.6 });
       setFeedback({
         isCorrect: true,
         message: language === 'ml' 

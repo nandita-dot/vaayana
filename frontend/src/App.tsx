@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
@@ -12,6 +12,20 @@ import { LessonView } from './pages/LessonView';
 import { MotionBackground } from './components/animations/MotionBackground';
 import { UpdateNotification } from './components/UpdateNotification';
 
+/**
+ * Automatically scrolls to top on route navigation to prevent
+ * content from starting displaced under the sticky navbar.
+ */
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+
+  return null;
+};
+
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
 
@@ -19,10 +33,10 @@ const AnimatedRoutes: React.FC = () => {
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
         className="w-full relative z-10"
       >
         <Routes location={location}>
@@ -46,8 +60,8 @@ const Layout: React.FC = () => {
   const isClassroom = location.pathname.startsWith('/lesson/') || location.pathname.startsWith('/classroom/');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09080F] text-[#EDE5F7] font-sans antialiased selection:bg-[#7950B8] selection:text-white relative">
-      {/* Universal Fixed Background Layer (Pastel Doodles & Night Glows) */}
+    <div className="min-h-screen flex flex-col bg-[#070A14] text-[#F1F4FF] font-sans antialiased selection:bg-[#8B5CF6] selection:text-white relative">
+      {/* Universal Fixed Background Layer */}
       <MotionBackground classroomMode={isClassroom} />
 
       {/* Hide global navbar during active classroom presentation to prevent double-header conflict */}
@@ -58,13 +72,13 @@ const Layout: React.FC = () => {
           ? 'max-w-7xl px-2 sm:px-4 py-2 sm:py-3' 
           : isLanding 
           ? 'w-full' 
-          : 'max-w-7xl px-4 sm:px-6 lg:px-8'
+          : 'max-w-7xl px-4 sm:px-6 lg:px-8 py-6'
       }`}>
         <AnimatedRoutes />
       </main>
 
-      {/* Hide global footer during active classroom presentation */}
-      {!isLessonMode && <Footer />}
+      {/* Persistent Application-Wide Global Footer in Natural Page Flow */}
+      <Footer isLessonMode={isLessonMode} />
 
       {/* Desktop Automatic Update Notifications */}
       <UpdateNotification />
@@ -80,6 +94,7 @@ export const App: React.FC = () => {
   return (
     <LanguageProvider>
       <RouterComponent>
+        <ScrollToTop />
         <Layout />
       </RouterComponent>
     </LanguageProvider>

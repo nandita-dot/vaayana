@@ -10,7 +10,7 @@ import {
   Minus,
   HelpCircle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 import { soundService } from '../../services/soundService';
 
 interface RodData {
@@ -74,8 +74,7 @@ export const AbacusSimulator: React.FC = () => {
   const checkAnswer = () => {
     if (challengeTarget !== null) {
       if (totalValue === challengeTarget) {
-        soundService.play('correct');
-        confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
+        triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
         setFeedback(language === 'ml' ? 'ശരിയാണ്! വെരി ഗുഡ്!' : 'Correct! Challenge Solved!');
       } else {
         soundService.play('incorrect');
@@ -164,16 +163,20 @@ export const AbacusSimulator: React.FC = () => {
         )}
 
         {feedback && (
-          <div className="p-3 bg-vaayana-dark text-vaayana-lime rounded-xl text-center text-xs font-bold font-malayalam">
-            {feedback}
-          </div>
+          <CelebrationBanner
+            show={true}
+            type={totalValue === challengeTarget ? 'correct' : 'wrong'}
+            messageMl={feedback}
+            compact={true}
+            onDismiss={() => setFeedback(null)}
+          />
         )}
 
         {/* The Abacus Frame with Rods and Beads */}
-        <div className="relative w-full max-w-2xl mx-auto bg-[#2E1F14] rounded-3xl border-8 border-[#1C120A] shadow-[0_12px_24px_rgba(0,0,0,0.4)] p-6 select-none">
+        <div className="relative w-full max-w-2xl mx-auto bg-gradient-to-b from-[#2E1F14] via-[#24170E] to-[#1C120A] rounded-3xl border-8 border-[#140C07] shadow-[0_20px_40px_rgba(0,0,0,0.6)] p-6 select-none">
           
-          {/* Top Wooden Beam */}
-          <div className="w-full h-4 bg-[#4A3222] rounded mb-6 border-b border-[#1C120A] shadow-inner" />
+          {/* Top Wooden Beam with Realistic Grain Highlight */}
+          <div className="w-full h-4 bg-gradient-to-r from-[#4A3222] via-[#5C3F2B] to-[#4A3222] rounded mb-6 border-b border-[#140C07] shadow-inner" />
 
           {/* Columns Grid */}
           <div className="grid grid-cols-4 gap-4 items-stretch relative min-h-[300px]">
@@ -182,31 +185,36 @@ export const AbacusSimulator: React.FC = () => {
               return (
                 <div key={rod.key} className="flex flex-col items-center justify-between relative">
                   
-                  {/* Metal Rod (Vertical line) */}
-                  <div className="absolute top-0 bottom-0 w-1.5 bg-gradient-to-r from-slate-400 via-white to-slate-500 rounded shadow" />
+                  {/* Metal Rod (Vertical polished chrome line) */}
+                  <div className="absolute top-0 bottom-0 w-2 bg-gradient-to-r from-slate-500 via-white to-slate-600 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.4)]" />
 
                   {/* Top Add Button */}
                   <button
                     onClick={() => addBead(rod.key)}
                     disabled={count >= 9}
-                    className="relative z-10 w-9 h-9 rounded-full bg-vaayana-dark hover:bg-black disabled:opacity-30 border border-vaayana-darkBorder text-vaayana-lime flex items-center justify-center font-black text-sm active:scale-95 shadow-sm"
+                    className="relative z-10 w-10 h-10 rounded-2xl bg-[#121630] hover:bg-[#1C2248] disabled:opacity-25 border border-cyan-400/40 text-cyan-300 flex items-center justify-center font-black text-sm active:scale-95 shadow-md transition-all cursor-pointer"
                     title="Add Bead"
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-5 h-5" />
                   </button>
 
                   {/* Beads Container (Up to 9 beads stacked vertically) */}
-                  <div className="relative z-10 flex-1 flex flex-col-reverse items-center justify-start py-4 gap-1 w-full">
+                  <div className="relative z-10 flex-1 flex flex-col-reverse items-center justify-start py-4 gap-1.5 w-full">
                     {Array.from({ length: count }).map((_, idx) => (
                       <motion.div
                         key={idx}
-                        initial={{ scale: 0.6, y: -20 }}
+                        initial={{ scale: 0.5, y: -24 }}
                         animate={{ scale: 1, y: 0 }}
-                        className="w-12 sm:w-16 h-6 rounded-full border-2 border-black/40 shadow-[0_3px_6px_rgba(0,0,0,0.5)] cursor-pointer"
+                        transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+                        className="w-14 sm:w-20 h-7 rounded-full border-2 border-black/50 shadow-[0_4px_10px_rgba(0,0,0,0.6)] cursor-pointer relative overflow-hidden"
                         style={{ backgroundColor: rod.color }}
                         onClick={() => removeBead(rod.key)}
                         title="Click to remove bead"
-                      />
+                      >
+                        {/* 3D Glossy Light Refraction on Bead */}
+                        <div className="absolute inset-x-2 top-0.5 h-2 bg-gradient-to-b from-white/60 to-transparent rounded-full" />
+                        <div className="absolute inset-x-2 bottom-0.5 h-1.5 bg-black/30 rounded-full" />
+                      </motion.div>
                     ))}
                   </div>
 
@@ -214,10 +222,10 @@ export const AbacusSimulator: React.FC = () => {
                   <button
                     onClick={() => removeBead(rod.key)}
                     disabled={count <= 0}
-                    className="relative z-10 w-9 h-9 rounded-full bg-vaayana-dark hover:bg-black disabled:opacity-30 border border-vaayana-darkBorder text-rose-400 flex items-center justify-center font-black text-sm active:scale-95 shadow-sm mt-2"
+                    className="relative z-10 w-10 h-10 rounded-2xl bg-[#121630] hover:bg-[#1C2248] disabled:opacity-25 border border-rose-500/40 text-rose-400 flex items-center justify-center font-black text-sm active:scale-95 shadow-md transition-all cursor-pointer mt-2"
                     title="Remove Bead"
                   >
-                    <Minus className="w-4 h-4" />
+                    <Minus className="w-5 h-5" />
                   </button>
 
                 </div>

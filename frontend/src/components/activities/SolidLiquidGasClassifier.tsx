@@ -18,6 +18,7 @@ import {
   Check,
   X
 } from 'lucide-react';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 
 interface ClassifierItem {
   id: string;
@@ -75,7 +76,7 @@ export const SolidLiquidGasClassifier: React.FC = () => {
     if (!selectedItem) return;
 
     if (selectedItem.state === targetState) {
-      playCorrectSound();
+      triggerSuccessCelebration({ intensity: 'standard', y: 0.55 });
       setFeedback({
         status: 'correct',
         messageEn: `Correct! ${selectedItem.nameEn} is a ${targetState.toUpperCase()}!`,
@@ -95,7 +96,7 @@ export const SolidLiquidGasClassifier: React.FC = () => {
         setSelectedItem(nextUnclassified[0]);
       } else {
         setSelectedItem(null);
-        playCelebrationSound();
+        triggerSuccessCelebration({ intensity: 'milestone', y: 0.5 });
       }
     } else {
       playIncorrectSound();
@@ -218,18 +219,14 @@ export const SolidLiquidGasClassifier: React.FC = () => {
 
       {/* Immediate Audio/Visual Feedback Notice */}
       {feedback.status && (
-        <motion.div
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          className={`p-4 rounded-2xl flex items-center gap-3 text-sm font-bold ${
-            feedback.status === 'correct' 
-              ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' 
-              : 'bg-rose-100 text-rose-900 border border-rose-300'
-          }`}
-        >
-          {feedback.status === 'correct' ? <Check className="w-5 h-5 text-emerald-700" /> : <X className="w-5 h-5 text-rose-700" />}
-          <span>{language === 'ml' ? feedback.messageMl : feedback.messageEn}</span>
-        </motion.div>
+        <CelebrationBanner
+          show={true}
+          type={feedback.status}
+          messageMl={feedback.messageMl}
+          messageEn={feedback.messageEn}
+          compact={true}
+          onDismiss={() => setFeedback({ status: null, messageEn: '', messageMl: '' })}
+        />
       )}
 
       {/* 3 Sorting Buckets Display */}

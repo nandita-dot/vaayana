@@ -9,7 +9,6 @@ import {
   ArrowRight,
   Plus
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 
 interface RomanMapping {
   symbol: string;

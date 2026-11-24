@@ -1,19 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
-import { 
-  Play, 
-  Pause, 
-  RotateCcw, 
-  FastForward, 
-  Droplet, 
-  Sparkles, 
-  CheckCircle2, 
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  FastForward,
+  Droplet,
+  Sparkles,
+  CheckCircle2,
   HelpCircle,
   Clock,
   Waves
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 import { soundService } from '../../services/soundService';
 
 export const WaterLeakSimulation: React.FC = () => {
@@ -94,10 +94,7 @@ export const WaterLeakSimulation: React.FC = () => {
     }
 
     if (val === targetTotalMl) {
-      soundService.play('celebration');
-      try {
-        confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
-      } catch (e) {}
+      triggerSuccessCelebration({ intensity: 'high', y: 0.6 });
       setFeedback({
         isCorrect: true,
         message: language === 'ml'
@@ -124,7 +121,7 @@ export const WaterLeakSimulation: React.FC = () => {
 
   return (
     <div className="space-y-6 select-none font-sans">
-      
+
       {/* Top Banner & Heading */}
       <div className="bg-vaayana-darkSurface p-4 sm:p-6 rounded-3xl border border-vaayana-darkBorder shadow-darkCard flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -161,11 +158,10 @@ export const WaterLeakSimulation: React.FC = () => {
                 setIsRunning(false);
                 setFeedback(null);
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all ${
-                targetMinutes === mins 
-                  ? 'bg-vaayana-lime text-vaayana-dark shadow-limeGlow' 
-                  : 'text-vaayana-textLight hover:bg-vaayana-darkBorder'
-              }`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all ${targetMinutes === mins
+                ? 'bg-vaayana-lime text-vaayana-dark shadow-limeGlow'
+                : 'text-vaayana-textLight hover:bg-vaayana-darkBorder'
+                }`}
             >
               {mins}m
             </button>
@@ -175,10 +171,10 @@ export const WaterLeakSimulation: React.FC = () => {
 
       {/* Main Simulation Arena */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
+
         {/* Left: Cartoon Water Tap & Graduated Container Simulation (7 Cols) */}
         <div className="lg:col-span-7 p-6 rounded-3xl bg-vaayana-softSurface border border-vaayana-softBorder shadow-card space-y-6">
-          
+
           <div className="flex items-center justify-between border-b border-vaayana-softMuted pb-4">
             <div className="flex items-center gap-2">
               <Droplet className="w-5 h-5 text-sky-500 fill-sky-500" />
@@ -198,7 +194,7 @@ export const WaterLeakSimulation: React.FC = () => {
 
           {/* Visual Scene: Cartoon Tap and Measuring Beaker */}
           <div className="relative h-72 sm:h-80 bg-gradient-to-b from-sky-50/60 to-white rounded-2xl border border-sky-100 flex items-center justify-around px-4 overflow-hidden">
-            
+
             {/* The Cartoon Tap on Wall */}
             <div className="flex flex-col items-center">
               <svg width="120" height="110" viewBox="0 0 120 110" fill="none">
@@ -234,9 +230,9 @@ export const WaterLeakSimulation: React.FC = () => {
             {/* The Graduated Measuring Jar Container */}
             <div className="flex flex-col items-center">
               <div className="relative w-36 sm:w-44 h-56 sm:h-64 border-4 border-slate-700 border-t-0 rounded-b-3xl bg-slate-50/70 overflow-hidden flex flex-col justify-end shadow-card">
-                
+
                 {/* Water Liquid Filling from Bottom */}
-                <motion.div 
+                <motion.div
                   className="w-full bg-gradient-to-t from-sky-500 to-sky-300 relative transition-all"
                   style={{ height: `${fillPercentage}%` }}
                 >
@@ -275,7 +271,7 @@ export const WaterLeakSimulation: React.FC = () => {
 
           {/* Simulation Controls & Speed Toggles */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            
+
             {/* Play/Pause/Reset */}
             <div className="flex items-center gap-2">
               {!isRunning ? (
@@ -325,9 +321,8 @@ export const WaterLeakSimulation: React.FC = () => {
                     soundService.play('click');
                     setSimSpeed(s);
                   }}
-                  className={`px-2 py-1 rounded-lg text-xs font-black transition-all ${
-                    simSpeed === s ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200'
-                  }`}
+                  className={`px-2 py-1 rounded-lg text-xs font-black transition-all ${simSpeed === s ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200'
+                    }`}
                 >
                   {s}x
                 </button>
@@ -387,22 +382,13 @@ export const WaterLeakSimulation: React.FC = () => {
 
           {/* Dynamic Feedback Box */}
           {feedback && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-start gap-3 ${
-                feedback.isCorrect
-                  ? 'bg-emerald-950/80 text-emerald-200 border border-emerald-800'
-                  : 'bg-rose-950/80 text-rose-200 border border-rose-800'
-              }`}
-            >
-              {feedback.isCorrect ? (
-                <CheckCircle2 className="w-5 h-5 text-vaayana-lime shrink-0 mt-0.5" />
-              ) : (
-                <HelpCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-              )}
-              <div className="font-malayalam leading-relaxed">{feedback.message}</div>
-            </motion.div>
+            <CelebrationBanner
+              show={true}
+              type={feedback.isCorrect ? 'correct' : 'wrong'}
+              messageMl={feedback.message}
+              compact={true}
+              onDismiss={() => setFeedback(null)}
+            />
           )}
 
           {/* Guided SCERT Mathematical Explanation */}

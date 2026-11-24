@@ -10,7 +10,7 @@ import {
   HelpCircle,
   Trophy
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 
 interface TangramPiece {
   id: string;
@@ -55,7 +55,7 @@ export const TangramPuzzle: React.FC = () => {
       const allDone = updated.every(p => p.isPlaced);
       if (allDone) {
         setIsCompleted(true);
-        confetti({ particleCount: 60, spread: 80, origin: { y: 0.6 } });
+        triggerSuccessCelebration({ intensity: 'milestone', y: 0.55 });
       }
       return updated;
     });

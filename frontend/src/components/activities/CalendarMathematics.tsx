@@ -11,7 +11,7 @@ import {
   Award,
   Info
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 import { soundService } from '../../services/soundService';
 
 interface MonthData {
@@ -147,10 +147,7 @@ export const CalendarMathematics: React.FC = () => {
     // If active challenge is clicking a date
     if (activeChallenge.type === 'click-date') {
       if (dayNumber === activeChallenge.correctDate) {
-        soundService.play('correct');
-        try {
-          confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
-        } catch (e) {}
+        triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
         setFeedback({
           isCorrect: true,
           message: language === 'ml' ? 'ശരിയാണ്! വെരി ഗുഡ്!' : 'Correct date selected! Wonderful!'
@@ -179,10 +176,7 @@ export const CalendarMathematics: React.FC = () => {
         return;
       }
       if (selectedDayOption === activeChallenge.correctDay) {
-        soundService.play('correct');
-        try {
-          confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
-        } catch (e) {}
+        triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
         setFeedback({
           isCorrect: true,
           message: language === 'ml' ? 'ശരിയുത്തരം! വ്യാഴാഴ്ചയാണ്.' : 'Correct! It is indeed Thursday!'
@@ -206,10 +200,7 @@ export const CalendarMathematics: React.FC = () => {
         return;
       }
       if (val === activeChallenge.correctNumber) {
-        soundService.play('correct');
-        try {
-          confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
-        } catch (e) {}
+        triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
         setFeedback({
           isCorrect: true,
           message: language === 'ml' ? 'തികച്ചും ശരിയാണ്! വെരി ഗുഡ്!' : 'Spot on! Correct answer!'
@@ -470,22 +461,13 @@ export const CalendarMathematics: React.FC = () => {
 
           {/* Feedback Display */}
           {feedback && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-start gap-3 ${
-                feedback.isCorrect
-                  ? 'bg-emerald-950/80 text-emerald-200 border border-emerald-800'
-                  : 'bg-rose-950/80 text-rose-200 border border-rose-800'
-              }`}
-            >
-              {feedback.isCorrect ? (
-                <CheckCircle2 className="w-5 h-5 text-vaayana-lime shrink-0 mt-0.5" />
-              ) : (
-                <HelpCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-              )}
-              <div className="font-malayalam leading-relaxed">{feedback.message}</div>
-            </motion.div>
+            <CelebrationBanner
+              show={true}
+              type={feedback.isCorrect ? 'correct' : 'wrong'}
+              messageMl={feedback.message}
+              compact={true}
+              onDismiss={() => setFeedback(null)}
+            />
           )}
 
           {/* Explanation Box */}

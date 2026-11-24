@@ -10,7 +10,8 @@ import {
   Bus,
   AlertCircle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
+import { soundService } from '../../services/soundService';
 
 interface VehicleCard {
   id: string;
@@ -61,7 +62,7 @@ export const VehicleMatchingGame: React.FC = () => {
       const sum = card1.number + card2.number;
 
       if (sum === 9999) {
-        confetti({ particleCount: 45, spread: 70, origin: { y: 0.7 } });
+        triggerSuccessCelebration({ intensity: 'high', y: 0.65 });
         setMatchedPairs(prev => [...prev, [card1.id, card2.id]]);
         setFeedback({
           message: language === 'ml' 
@@ -71,6 +72,7 @@ export const VehicleMatchingGame: React.FC = () => {
         });
         setSelectedCards([]);
       } else {
+        soundService.play('incorrect');
         const diff = 9999 - sum;
         setFeedback({
           message: language === 'ml' 
@@ -140,22 +142,15 @@ export const VehicleMatchingGame: React.FC = () => {
         </div>
 
         {/* Feedback alert */}
-        <AnimatePresence>
-          {feedback && (
-            <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              className={`p-4 rounded-2xl text-center text-xs sm:text-sm font-bold font-malayalam ${
-                feedback.isCorrect 
-                  ? 'bg-emerald-100 border border-emerald-300 text-emerald-950' 
-                  : 'bg-rose-100 border border-rose-300 text-rose-950'
-              }`}
-            >
-              {feedback.message}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {feedback && (
+          <CelebrationBanner
+            show={true}
+            type={feedback.isCorrect ? 'correct' : 'wrong'}
+            messageMl={feedback.message}
+            compact={true}
+            onDismiss={() => setFeedback(null)}
+          />
+        )}
 
         {/* Vehicle Cards Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
