@@ -84,64 +84,71 @@ export const SmartboardControls: React.FC<SmartboardControlsProps> = ({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2 bg-[#17151B] p-2 rounded-2xl border border-[#2E263B] shadow-xs">
+    <div className="flex flex-wrap items-center gap-2 bg-[#121630]/90 p-2 rounded-2xl border border-violet-500/25 shadow-xl backdrop-blur-xl">
       
       {/* Fullscreen Smartboard Mode */}
       <button
         onClick={toggleFullscreen}
-        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold transition-all ${
+        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
           isFullscreen 
-            ? 'bg-[#7950B8] text-white shadow-sm' 
-            : 'bg-[#111114] text-[#EDE5F7] hover:bg-[#1D1A24] border border-[#2E263B]'
+            ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-900/50 border border-violet-400/40' 
+            : 'bg-[#070A14] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20'
         }`}
         title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
       >
-        {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+        {isFullscreen ? <Minimize2 className="w-4 h-4 text-cyan-300" /> : <Maximize2 className="w-4 h-4 text-cyan-300" />}
         <span className="hidden sm:inline">
-          {isFullscreen ? (language === 'ml' ? 'സാധാരണ സ്ക്രീൻ' : 'Exit Fullscreen') : (language === 'ml' ? 'സ്മാർട്ട്ബോർഡ് മോഡ്' : 'Smartboard Mode')}
+          {isFullscreen ? t('exitFullscreen') : t('fullscreen')}
         </span>
       </button>
 
-      {/* Font Size Scaling */}
+      {/* Font Size Scaling for Classroom Projectors */}
       <button
         onClick={cycleFontSize}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#111114] hover:bg-[#1D1A24] text-[#EDE5F7] text-sm font-bold border border-[#2E263B] transition-all"
-        title="Magnify Text for Smartboard"
+        className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold bg-[#070A14] hover:bg-[#1A2044] text-[#F1F4FF] border border-violet-500/20 transition-all cursor-pointer active:scale-95"
+        title="Cycle Text Size (100% -> 115% -> 130%) for back-row visibility"
       >
-        <Type className="w-4 h-4 text-[#A881E6]" />
-        <span className="text-xs font-mono text-[#A881E6]">{Math.round(fontScale * 100)}%</span>
+        <Type className="w-4 h-4 text-violet-300" />
+        <span className="font-mono text-xs text-cyan-300 font-black">{Math.round(fontScale * 100)}%</span>
       </button>
 
-      {/* Audio Narration Toggle */}
+      {/* Offline Speech Narration Toggle */}
       <button
         onClick={toggleAudioNarration}
-        className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-          isPlayingAudio
-            ? 'bg-[#7950B8] text-white shadow-sm animate-pulse'
-            : 'bg-[#111114] hover:bg-[#1D1A24] text-[#EDE5F7] border border-[#2E263B]'
+        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+          isPlayingAudio 
+            ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-950/60 border border-emerald-400/40 animate-pulse' 
+            : 'bg-[#070A14] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20'
         }`}
-        title="Listen Narration"
+        title="Offline Audio Read-Aloud / ശബ്ദ വായന"
       >
-        {isPlayingAudio ? <VolumeX className="w-4 h-4 text-white" /> : <Volume2 className="w-4 h-4 text-[#A881E6]" />}
-        <span className="hidden md:inline">
-          {isPlayingAudio ? (language === 'ml' ? 'നിർത്തുക' : 'Stop') : (language === 'ml' ? 'കേൾക്കാം' : 'Listen')}
-        </span>
+        {isPlayingAudio ? (
+          <>
+            <VolumeX className="w-4 h-4 text-white" />
+            <span className="hidden md:inline font-malayalam text-xs">{language === 'ml' ? 'നിർത്തുക' : 'Stop Narration'}</span>
+          </>
+        ) : (
+          <>
+            <Volume2 className="w-4 h-4 text-emerald-300" />
+            <span className="hidden md:inline font-malayalam text-xs">{language === 'ml' ? 'വായിക്കുക' : 'Read Aloud'}</span>
+          </>
+        )}
       </button>
 
-      {/* Interactive Chalk/Pen Mode */}
+      {/* Smartboard Pen / Highlighter Tool */}
       {onToggleDrawing && (
         <button
           onClick={onToggleDrawing}
-          className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-            isDrawingEnabled
-              ? 'bg-[#563580] text-white shadow-sm'
-              : 'bg-[#111114] hover:bg-[#1D1A24] text-[#EDE5F7] border border-[#2E263B]'
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+            isDrawingEnabled 
+              ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-950/60 border border-cyan-400/50' 
+              : 'bg-[#070A14] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20'
           }`}
-          title="Smartboard Highlighter"
+          title="Annotate on screen / സ്ക്രീനിൽ വരയ്ക്കുക"
         >
-          <PenTool className="w-4 h-4" />
-          <span className="hidden sm:inline">
-            {language === 'ml' ? 'മാർക്കർ' : 'Highlighter'}
+          <PenTool className={`w-4 h-4 ${isDrawingEnabled ? 'text-white' : 'text-cyan-300'}`} />
+          <span className="hidden md:inline text-xs font-bold">
+            {isDrawingEnabled ? 'Highlighter ON' : 'Highlighter'}
           </span>
         </button>
       )}
@@ -149,5 +156,3 @@ export const SmartboardControls: React.FC<SmartboardControlsProps> = ({
     </div>
   );
 };
-
-export default SmartboardControls;

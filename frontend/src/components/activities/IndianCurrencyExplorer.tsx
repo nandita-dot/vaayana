@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
-import { 
-  Coins, 
-  RotateCcw, 
-  Sparkles, 
-  CheckCircle2, 
-  HelpCircle, 
-  ShoppingBag, 
+import {
+  Coins,
+  RotateCcw,
+  Sparkles,
+  CheckCircle2,
+  HelpCircle,
+  ShoppingBag,
   Trash2,
   Plus,
   Minus,
   Award
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 import { soundService } from '../../services/soundService';
 
 interface CurrencyItem {
@@ -149,14 +149,11 @@ export const IndianCurrencyExplorer: React.FC = () => {
   const handleCheckChallenge = () => {
     if (activeChallenge.mode === 'fewest') {
       if (totalTrayAmount === 100 && trayItems.length === 1 && trayItems[0].item.val === 100) {
-        soundService.play('celebration');
-        try {
-          confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
-        } catch (e) {}
+        triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
         setFeedback({
           isCorrect: true,
-          message: language === 'ml' 
-            ? 'അത്ഭുതം! ഒരൊറ്റ ₹100 നോട്ട് ഉപയോഗിച്ച് ഏറ്റവും ചുരുങ്ങിയ രൂപത്തിൽ ₹100 നൽകി!' 
+          message: language === 'ml'
+            ? 'അത്ഭുതം! ഒരൊറ്റ ₹100 നോട്ട് ഉപയോഗിച്ച് ഏറ്റവും ചുരുങ്ങിയ രൂപത്തിൽ ₹100 നൽകി!'
             : 'Superb! A single ₹100 note is the fewest possible count!'
         });
         setShowExplanation(true);
@@ -164,29 +161,26 @@ export const IndianCurrencyExplorer: React.FC = () => {
         soundService.play('incorrect');
         setFeedback({
           isCorrect: false,
-          message: language === 'ml' 
-            ? `ആകെ തുക ₹100 ശരിയാണ്, പക്ഷെ ${trayItems.length} നോട്ടുകൾ ഉപയോഗിച്ചു. ഇതിലും കുറഞ്ഞ എണ്ണം ഉപയോഗിച്ച് ₹100 ഉണ്ടാക്കാമോ?` 
+          message: language === 'ml'
+            ? `ആകെ തുക ₹100 ശരിയാണ്, പക്ഷെ ${trayItems.length} നോട്ടുകൾ ഉപയോഗിച്ചു. ഇതിലും കുറഞ്ഞ എണ്ണം ഉപയോഗിച്ച് ₹100 ഉണ്ടാക്കാമോ?`
             : `Total is ₹100, but can you do it with FEWER items?`
         });
       } else {
         soundService.play('incorrect');
         setFeedback({
           isCorrect: false,
-          message: language === 'ml' 
-            ? `ട്രേയിലെ ആകെ തുക: ₹${totalTrayAmount}. ലക്ഷ്യം: ₹${activeChallenge.targetAmount}.` 
+          message: language === 'ml'
+            ? `ട്രേയിലെ ആകെ തുക: ₹${totalTrayAmount}. ലക്ഷ്യം: ₹${activeChallenge.targetAmount}.`
             : `Current tray is ₹${totalTrayAmount}, target is ₹${activeChallenge.targetAmount}.`
         });
       }
     } else {
       if (totalTrayAmount === activeChallenge.targetAmount) {
-        soundService.play('celebration');
-        try {
-          confetti({ particleCount: 60, spread: 80, origin: { y: 0.6 } });
-        } catch (e) {}
+        triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
         setFeedback({
           isCorrect: true,
-          message: language === 'ml' 
-            ? `തികച്ചും ശരിയാണ്! കൃത്യം ₹${activeChallenge.targetAmount} ട്രേയിൽ വെച്ചു!` 
+          message: language === 'ml'
+            ? `തികച്ചും ശരിയാണ്! കൃത്യം ₹${activeChallenge.targetAmount} ട്രേയിൽ വെച്ചു!`
             : `Exact match! ₹${activeChallenge.targetAmount} placed correctly in the wallet tray!`
         });
         setShowExplanation(true);
@@ -194,8 +188,8 @@ export const IndianCurrencyExplorer: React.FC = () => {
         soundService.play('incorrect');
         setFeedback({
           isCorrect: false,
-          message: language === 'ml' 
-            ? `ശ്രമിക്കൂ! നിലവിലെ തുക: ₹${totalTrayAmount}. ലക്ഷ്യം: ₹${activeChallenge.targetAmount}.` 
+          message: language === 'ml'
+            ? `ശ്രമിക്കൂ! നിലവിലെ തുക: ₹${totalTrayAmount}. ലക്ഷ്യം: ₹${activeChallenge.targetAmount}.`
             : `Keep going! Current total is ₹${totalTrayAmount}, target is ₹${activeChallenge.targetAmount}.`
         });
       }
@@ -213,7 +207,7 @@ export const IndianCurrencyExplorer: React.FC = () => {
 
   return (
     <div className="space-y-6 select-none font-sans">
-      
+
       {/* Top Banner */}
       <div className="bg-vaayana-darkSurface p-4 sm:p-6 rounded-3xl border border-vaayana-darkBorder shadow-darkCard flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -255,10 +249,10 @@ export const IndianCurrencyExplorer: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
+
         {/* Left Column: Bank Teller Denomination Selector (6 Cols) */}
         <div className="lg:col-span-6 p-6 rounded-3xl bg-vaayana-softSurface border border-vaayana-softBorder shadow-card space-y-6">
-          
+
           <div className="flex items-center justify-between pb-3 border-b border-vaayana-softMuted">
             <div className="flex items-center gap-2">
               <Coins className="w-5 h-5 text-amber-600" />
@@ -337,10 +331,10 @@ export const IndianCurrencyExplorer: React.FC = () => {
 
         {/* Right Column: Wallet Collection Tray & Challenge Area (6 Cols) */}
         <div className="lg:col-span-6 space-y-6">
-          
+
           {/* Active Wallet Collection Tray */}
           <div className="p-6 rounded-3xl bg-vaayana-darkSurface border border-vaayana-darkBorder shadow-darkCard space-y-4">
-            
+
             <div className="flex items-center justify-between border-b border-vaayana-darkBorder pb-3">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="w-5 h-5 text-vaayana-lime" />
@@ -371,11 +365,10 @@ export const IndianCurrencyExplorer: React.FC = () => {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0, opacity: 0 }}
                     onClick={() => handleRemoveItem(itemObj.uid)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-black font-mono shadow-xs flex items-center gap-1.5 cursor-pointer hover:opacity-80 active:scale-95 ${
-                      itemObj.item.type === 'coin'
-                        ? 'bg-amber-400 text-amber-950 rounded-full'
-                        : 'bg-emerald-400 text-emerald-950 rounded-lg'
-                    }`}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-black font-mono shadow-xs flex items-center gap-1.5 cursor-pointer hover:opacity-80 active:scale-95 ${itemObj.item.type === 'coin'
+                      ? 'bg-amber-400 text-amber-950 rounded-full'
+                      : 'bg-emerald-400 text-emerald-950 rounded-lg'
+                      }`}
                     title="Click to remove from tray"
                   >
                     <span>{itemObj.item.label}</span>
@@ -397,7 +390,7 @@ export const IndianCurrencyExplorer: React.FC = () => {
 
           {/* Challenge Box */}
           <div className="p-6 rounded-3xl bg-vaayana-darkSurface border border-vaayana-darkBorder shadow-darkCard space-y-4">
-            
+
             <div className="flex items-center justify-between">
               <span className="text-xs font-black text-vaayana-lime uppercase tracking-wider flex items-center gap-1.5 font-malayalam">
                 <Award className="w-4 h-4 text-vaayana-lime" />
@@ -435,22 +428,13 @@ export const IndianCurrencyExplorer: React.FC = () => {
 
             {/* Feedback Display */}
             {feedback && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-start gap-3 ${
-                  feedback.isCorrect
-                    ? 'bg-emerald-950/80 text-emerald-200 border border-emerald-800'
-                    : 'bg-rose-950/80 text-rose-200 border border-rose-800'
-                }`}
-              >
-                {feedback.isCorrect ? (
-                  <CheckCircle2 className="w-5 h-5 text-vaayana-lime shrink-0 mt-0.5" />
-                ) : (
-                  <HelpCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                )}
-                <div className="font-malayalam leading-relaxed">{feedback.message}</div>
-              </motion.div>
+              <CelebrationBanner
+                show={true}
+                type={feedback.isCorrect ? 'correct' : 'wrong'}
+                messageMl={feedback.message}
+                compact={true}
+                onDismiss={() => setFeedback(null)}
+              />
             )}
 
             {/* Explanation Box */}

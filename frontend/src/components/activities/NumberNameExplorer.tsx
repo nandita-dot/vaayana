@@ -8,7 +8,7 @@ import {
   Languages,
   BookOpen
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration } from '../common/CelebrationFeedback';
 
 interface NumberEntry {
   num: number;
@@ -73,7 +73,7 @@ export const NumberNameExplorer: React.FC = () => {
 
   const handleMatchSelect = (num: number, nameMl: string) => {
     if (current.num === num) {
-      confetti({ particleCount: 30, spread: 60, origin: { y: 0.7 } });
+      triggerSuccessCelebration({ intensity: 'high', y: 0.65 });
       setMatchingScore(s => s + 1);
     }
   };

@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
-import { 
-  Sparkles, 
-  RotateCcw, 
-  Layers, 
+import {
+  Sparkles,
+  RotateCcw,
+  Layers,
   ArrowRight,
   Plus
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration } from '../common/CelebrationFeedback';
 
 interface NumberPair {
   numA: number;
@@ -42,7 +42,7 @@ export const NumberPairExplorer: React.FC = () => {
   const handlePresetSelect = (pair: NumberPair) => {
     setSelectedPair(pair);
     setCustomA(pair.numA);
-    confetti({ particleCount: 25, spread: 50, origin: { y: 0.7 } });
+    triggerSuccessCelebration({ intensity: 'high', y: 0.65 });
   };
 
   return (
@@ -66,7 +66,7 @@ export const NumberPairExplorer: React.FC = () => {
 
       {/* Main Bar Representation Box */}
       <div className="bg-vaayana-softSurface p-6 sm:p-10 rounded-4xl border border-vaayana-softBorder shadow-card space-y-8">
-        
+
         {/* Dynamic Formula Display */}
         <div className="p-6 rounded-3xl bg-vaayana-dark border border-vaayana-darkBorder text-center space-y-2">
           <span className="text-xs font-mono font-bold text-vaayana-lime uppercase tracking-wider block">
@@ -139,11 +139,10 @@ export const NumberPairExplorer: React.FC = () => {
                 <button
                   key={idx}
                   onClick={() => handlePresetSelect(pair)}
-                  className={`p-3.5 rounded-2xl text-left border transition-all active:scale-95 ${
-                    isSelected
+                  className={`p-3.5 rounded-2xl text-left border transition-all active:scale-95 ${isSelected
                       ? 'bg-vaayana-dark text-vaayana-lime border-vaayana-lime shadow-soft'
                       : 'bg-vaayana-soft hover:bg-vaayana-softBorder border-vaayana-softBorder text-vaayana-textDark'
-                  }`}
+                    }`}
                 >
                   <span className="font-mono font-black text-sm block">
                     {pair.numA} + {pair.numB} = 1000

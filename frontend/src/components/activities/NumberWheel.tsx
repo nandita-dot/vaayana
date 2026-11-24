@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
-import { 
-  RotateCw, 
-  Sparkles, 
-  CheckCircle2, 
+import {
+  RotateCw,
+  Sparkles,
+  CheckCircle2,
   RotateCcw,
   Compass,
   ArrowRight
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 
 const WHEEL_NUMBERS = [100, 200, 300, 400, 500, 600, 700, 800];
 const SECTOR_ANGLE = 360 / WHEEL_NUMBERS.length; // 45 deg
@@ -61,11 +61,11 @@ export const NumberWheel: React.FC = () => {
     setUserGuess(val);
     const expected = getExpectedAnswer();
     if (val === expected) {
-      confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+      triggerSuccessCelebration({ intensity: 'high', y: 0.6 });
       setFeedback(language === 'ml' ? 'ശരിയാണ്! വെരി ഗുഡ്!' : 'Correct! Great mathematical thinking!');
     } else {
-      setFeedback(language === 'ml' 
-        ? `ശ്രമിക്കൂ! ശരിയായ ഉത്തരം: ${expected}` 
+      setFeedback(language === 'ml'
+        ? `ശ്രമിക്കൂ! ശരിയായ ഉത്തരം: ${expected}`
         : `Try again! Correct answer is ${expected}`);
     }
   };
@@ -104,10 +104,10 @@ export const NumberWheel: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        
+
         {/* Rotating Wheel Canvas */}
         <div className="lg:col-span-7 bg-vaayana-softSurface p-6 sm:p-8 rounded-4xl border border-vaayana-softBorder shadow-card flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden select-none">
-          
+
           {/* Top Pointer Needle */}
           <div className="absolute top-4 z-20 flex flex-col items-center">
             <div className="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[28px] border-t-rose-600 drop-shadow-md" />
@@ -163,7 +163,7 @@ export const NumberWheel: React.FC = () => {
 
         {/* Right Challenge & Information Column */}
         <div className="lg:col-span-5 space-y-4">
-          
+
           <div className="bg-vaayana-darkSurface p-6 rounded-3xl border border-vaayana-darkBorder shadow-darkCard space-y-4 text-vaayana-textLight">
             <span className="text-xs font-mono font-bold text-vaayana-lime uppercase tracking-wider block">
               {language === 'ml' ? 'ചക്രം നിന്ന സംഖ്യ:' : 'Landed Number:'}
@@ -179,18 +179,18 @@ export const NumberWheel: React.FC = () => {
               </span>
               <p className="text-base font-black font-malayalam leading-relaxed">
                 {questionType === 'before' && (
-                  language === 'ml' 
-                    ? `${landedNumber} ന് തൊട്ടു മുൻപിലെ സംഖ്യ (100 കുറച്ചാൽ) ഏതാണ്?` 
+                  language === 'ml'
+                    ? `${landedNumber} ന് തൊട്ടു മുൻപിലെ സംഖ്യ (100 കുറച്ചാൽ) ഏതാണ്?`
                     : `What number comes 100 before ${landedNumber}?`
                 )}
                 {questionType === 'after' && (
-                  language === 'ml' 
-                    ? `${landedNumber} ന് തൊട്ടു ശേഷമുള്ള സംഖ്യ (100 കൂട്ടിയാൽ) ഏതാണ്?` 
+                  language === 'ml'
+                    ? `${landedNumber} ന് തൊട്ടു ശേഷമുള്ള സംഖ്യ (100 കൂട്ടിയാൽ) ഏതാണ്?`
                     : `What number comes 100 after ${landedNumber}?`
                 )}
                 {questionType === 'half' && (
-                  language === 'ml' 
-                    ? `${landedNumber} ന്റെ പകുതി (Half) എത്രയാണ്?` 
+                  language === 'ml'
+                    ? `${landedNumber} ന്റെ പകുതി (Half) എത്രയാണ്?`
                     : `What is half of ${landedNumber}?`
                 )}
               </p>
@@ -203,13 +203,12 @@ export const NumberWheel: React.FC = () => {
                   key={i}
                   onClick={() => handleGuess(opt)}
                   disabled={isSpinning || userGuess !== null}
-                  className={`p-3 rounded-xl font-mono font-black text-lg transition-all active:scale-95 ${
-                    userGuess === opt
+                  className={`p-3 rounded-xl font-mono font-black text-lg transition-all active:scale-95 ${userGuess === opt
                       ? opt === expected
                         ? 'bg-emerald-500 text-white'
                         : 'bg-rose-500 text-white'
                       : 'bg-vaayana-darkElevated hover:bg-vaayana-darkBorder text-vaayana-lime border border-vaayana-darkBorder'
-                  }`}
+                    }`}
                 >
                   {opt}
                 </button>
@@ -217,17 +216,13 @@ export const NumberWheel: React.FC = () => {
             </div>
 
             {feedback && (
-              <motion.div
-                initial={{ opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`p-3 rounded-xl text-xs font-bold font-malayalam text-center ${
-                  userGuess === expected
-                    ? 'bg-emerald-950 text-emerald-300 border border-emerald-500'
-                    : 'bg-rose-950 text-rose-300 border border-rose-500'
-                }`}
-              >
-                {feedback}
-              </motion.div>
+              <CelebrationBanner
+                show={true}
+                type={userGuess === expected ? 'correct' : 'wrong'}
+                messageMl={feedback}
+                compact={true}
+                onDismiss={() => setFeedback(null)}
+              />
             )}
           </div>
 

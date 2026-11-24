@@ -97,7 +97,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
               {slide.slideType ? slide.slideType.replace('_', ' ') : (slide.visualType || 'concept').replace('_', ' ')}
             </span>
             {slide.sourcePageRef && (
-              <span className="text-[11px] font-bold text-[#A59CB5] bg-[#17151B] px-2.5 py-0.5 rounded-lg border border-[#2E263B] flex items-center gap-1 shadow-xs">
+              <span className="text-[11px] font-bold text-slate-300 bg-[#17151B] px-2.5 py-0.5 rounded-lg border border-[#2E263B] flex items-center gap-1 shadow-xs">
                 <BookOpen className="w-3 h-3 text-[#FFD166]" />
                 <span>{slide.sourcePageRef}</span>
               </span>
@@ -107,7 +107,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
             {title}
           </h2>
           {bilingualView && (
-            <h3 className="text-lg font-bold text-[#A59CB5] mt-1 italic font-malayalam">
+            <h3 className="text-lg font-bold text-slate-300 mt-1 italic font-malayalam">
               {language === 'ml' ? slide.titleEn : slide.titleMl}
             </h3>
           )}
@@ -233,7 +233,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
                 <span className="p-2 rounded-xl bg-[#1D1A24] text-[#A881E6] shadow-xs">
                   <Eye className="w-5 h-5" />
                 </span>
-                <span className="font-bold text-xs uppercase tracking-wider text-[#A59CB5] font-mono">
+                <span className="font-bold text-xs uppercase tracking-wider text-slate-300 font-mono">
                   {language === 'ml' ? 'ദൃശ്യ സഹായി' : 'Smartboard Visual Concept'}
                 </span>
               </div>
@@ -247,7 +247,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
                       className="w-full h-full"
                     />
                   </div>
-                  <p className="text-xs sm:text-sm font-bold text-[#EDE5F7] font-malayalam leading-relaxed">
+                  <p className="text-xs sm:text-sm font-bold text-white font-malayalam leading-relaxed">
                     {language === 'ml'
                       ? (slide.visualDescriptionMl || slide.visualDescriptionEn || 'ആശയത്തെ വ്യക്തമാക്കുന്ന ദൃശ്യം')
                       : (slide.visualDescriptionEn || slide.visualDescriptionMl || 'Diagram illustrating concept')}
@@ -260,7 +260,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
             {slide.teacherNotesMl && (
               <div className="mt-4 p-3.5 bg-[#111114] text-[#EDE5F7] rounded-2xl border border-[#2E263B] text-xs">
                 <span className="font-black text-[#A881E6] block mb-0.5">അധ്യാപക സഹായി (Teacher Note):</span>
-                <span className="font-malayalam text-[#A59CB5]">
+                <span className="font-malayalam text-slate-200">
                   {language === 'ml' ? slide.teacherNotesMl : (slide.teacherNotesEn || slide.teacherNotesMl)}
                 </span>
               </div>
@@ -271,12 +271,12 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
           <div className="lg:col-span-7 bg-[#17151B] p-6 sm:p-8 rounded-3xl border border-[#2E263B] shadow-darkCard flex flex-col justify-between space-y-6">
             
             <div className="space-y-4">
-              <p className={`text-lg sm:text-2xl text-[#EDE5F7] leading-relaxed font-medium ${language === 'ml' ? 'font-malayalam' : ''}`}>
+              <p className={`text-lg sm:text-2xl text-white leading-relaxed font-medium ${language === 'ml' ? 'font-malayalam' : ''}`}>
                 {content}
               </p>
 
               {bilingualView && (
-                <p className="text-base text-[#A59CB5] leading-relaxed italic border-t border-[#2E263B] pt-3">
+                <p className="text-base text-slate-300 leading-relaxed italic border-t border-[#2E263B] pt-3">
                   {language === 'ml' ? slide.contentEn : slide.contentMl}
                 </p>
               )}
@@ -285,7 +285,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
             {/* Smartboard Touch Reveal Points */}
             {(keyPoints || []).length > 0 && (
               <div className="space-y-3 pt-2">
-                <span className="text-xs font-black uppercase tracking-wider text-[#A59CB5] block">
+                <span className="text-xs font-black uppercase tracking-wider text-slate-300 block">
                   {language === 'ml' ? 'പ്രധാന വസ്തുതകൾ (തൊട്ട് തുറക്കാം):' : 'Key Classroom Takeaways (Tap to Reveal):'}
                 </span>
 
@@ -304,7 +304,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
                         }`}
                       >
                         <div className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                          isRevealed ? 'bg-[#72D6B0]/20 text-[#72D6B0] font-black border border-[#72D6B0]/40' : 'bg-[#1D1A24] text-[#A59CB5] border border-[#2E263B]'
+                          isRevealed ? 'bg-[#72D6B0]/20 text-[#72D6B0] font-black border border-[#72D6B0]/40' : 'bg-[#1D1A24] text-slate-300 border border-[#2E263B]'
                         }`}>
                           {isRevealed ? <CheckCircle2 className="w-4 h-4 text-[#72D6B0]" /> : <span className="text-xs font-bold">{idx + 1}</span>}
                         </div>

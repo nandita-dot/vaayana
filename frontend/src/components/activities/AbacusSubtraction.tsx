@@ -12,7 +12,7 @@ import {
   Layers,
   ChevronRight
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration } from '../common/CelebrationFeedback';
 import { soundService } from '../../services/soundService';
 
 interface SubtractionProblem {
@@ -118,10 +118,7 @@ export const AbacusSubtraction: React.FC = () => {
         hundreds: Math.max(0, prev.hundreds - 1)
       }));
       setStep(4);
-      soundService.play('celebration');
-      try {
-        confetti({ particleCount: 60, spread: 80, origin: { y: 0.6 } });
-      } catch (e) {}
+      triggerSuccessCelebration({ intensity: 'high', y: 0.6 });
     }
   };
 

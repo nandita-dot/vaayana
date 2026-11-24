@@ -10,7 +10,6 @@ import {
   ArrowRight,
   TrendingUp
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 
 export const WaysToAddVisualizer: React.FC = () => {
   const { language } = useLanguage();

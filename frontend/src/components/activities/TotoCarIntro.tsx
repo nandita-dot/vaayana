@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
-import { 
-  Car, 
-  Sparkles, 
-  CheckCircle2, 
+import {
+  Car,
+  Sparkles,
+  CheckCircle2,
   Plus,
   ArrowRight,
   RotateCcw
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration } from '../common/CelebrationFeedback';
 
 export const TotoCarIntro: React.FC = () => {
   const { language } = useLanguage();
@@ -25,7 +25,7 @@ export const TotoCarIntro: React.FC = () => {
 
   const handleAddOne = () => {
     setShowOverflow(true);
-    confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
+    triggerSuccessCelebration({ intensity: 'high', y: 0.6 });
   };
 
   return (
@@ -57,10 +57,10 @@ export const TotoCarIntro: React.FC = () => {
 
       {/* Main Interactive Stage */}
       <div className="bg-vaayana-softSurface p-6 sm:p-10 rounded-4xl border border-vaayana-softBorder shadow-card space-y-8">
-        
+
         {/* Animated Road Track Scene */}
         <div className="relative w-full h-56 sm:h-64 rounded-3xl bg-gradient-to-b from-[#18251B] to-[#0D140F] border-4 border-[#25392A] shadow-inner overflow-hidden flex flex-col justify-end p-4">
-          
+
           {/* Road stripes */}
           <div className="absolute bottom-10 inset-x-0 h-1 border-b-2 border-dashed border-amber-400/40" />
 
@@ -81,7 +81,7 @@ export const TotoCarIntro: React.FC = () => {
 
               {/* Body */}
               <path d="M 20 85 L 220 85 Q 235 85 230 70 L 200 45 Q 180 20 140 20 L 70 20 Q 40 20 30 50 L 10 70 Q 5 85 20 85 Z" fill="#E11D48" />
-              
+
               {/* Roof Window */}
               <path d="M 75 28 L 135 28 Q 165 28 185 48 L 195 48 L 195 55 L 45 55 Q 55 30 75 28 Z" fill="#93C5FD" opacity="0.9" />
 
@@ -159,8 +159,8 @@ export const TotoCarIntro: React.FC = () => {
             {language === 'ml' ? '9999 കഴിഞ്ഞാൽ എന്ത് സംഭവിക്കും?' : 'Why is 9999 the largest 4-digit number?'}
           </h4>
           <p className="text-xs sm:text-sm text-vaayana-textLightMuted max-w-xl mx-auto leading-relaxed">
-            {language === 'ml' 
-              ? '9999 നേക്കാൾ വലിയ നാലക്ക സംഖ്യ ഉണ്ടോ? 9999 നോട് 1 കൂട്ടി നോക്കൂ!' 
+            {language === 'ml'
+              ? '9999 നേക്കാൾ വലിയ നാലക്ക സംഖ്യ ഉണ്ടോ? 9999 നോട് 1 കൂട്ടി നോക്കൂ!'
               : 'Can there be any bigger 4-digit number? Try adding 1 to 9999!'}
           </p>
 
@@ -182,8 +182,8 @@ export const TotoCarIntro: React.FC = () => {
                 9999 + 1 = 10,000!
               </span>
               <p className="text-sm font-bold text-emerald-100 font-malayalam">
-                {language === 'ml' 
-                  ? '10,000 എന്നത് 5 അക്കമുള്ള (Five-digit) സംഖ്യയാണ്! അതിനാൽ ഏറ്റവും വലിയ നാലക്ക സംഖ്യ 9999 തന്നെയാണ്!' 
+                {language === 'ml'
+                  ? '10,000 എന്നത് 5 അക്കമുള്ള (Five-digit) സംഖ്യയാണ്! അതിനാൽ ഏറ്റവും വലിയ നാലക്ക സംഖ്യ 9999 തന്നെയാണ്!'
                   : '10,000 has 5 digits! That proves 9999 is strictly the largest 4-digit number!'}
               </p>
             </motion.div>

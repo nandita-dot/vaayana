@@ -9,7 +9,7 @@ import {
   TrendingUp,
   Award
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration } from '../common/CelebrationFeedback';
 
 interface PatternQuestion {
   id: string;
@@ -91,7 +91,7 @@ export const NumberPatternActivity: React.FC = () => {
 
     if (option === current.correctAnswer) {
       setScore(s => s + 1);
-      confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+      triggerSuccessCelebration({ intensity: 'high', y: 0.65 });
     }
   };
 

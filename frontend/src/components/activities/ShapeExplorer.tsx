@@ -12,7 +12,8 @@ import {
   Eye,
   Layers
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
+import { soundService } from '../../services/soundService';
 
 interface ShapeItem {
   id: string;
@@ -93,7 +94,7 @@ export const ShapeExplorer: React.FC = () => {
     const current = unmatchedObjects[0];
 
     if (current.shape === targetShape) {
-      confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+      triggerSuccessCelebration({ intensity: 'high', y: 0.6 });
       setScore(s => s + 1);
       setFeedback({
         message: language === 'ml' 
@@ -103,6 +104,7 @@ export const ShapeExplorer: React.FC = () => {
       });
       setUnmatchedObjects(prev => prev.slice(1));
     } else {
+      soundService.play('incorrect');
       setFeedback({
         message: language === 'ml' 
           ? `ശ്രമിക്കൂ! ${current.nameMl} ഒരു ${shapeData[targetShape].nameMl} അല്ല.` 
@@ -312,22 +314,15 @@ export const ShapeExplorer: React.FC = () => {
               </motion.div>
 
               {/* Feedback Alert */}
-              <AnimatePresence>
-                {feedback && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    className={`p-3.5 rounded-2xl text-xs sm:text-sm font-bold ${
-                      feedback.isCorrect
-                        ? 'bg-emerald-100 text-emerald-950 border border-emerald-300'
-                        : 'bg-rose-100 text-rose-950 border border-rose-300'
-                    }`}
-                  >
-                    {feedback.message}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {feedback && (
+                <CelebrationBanner
+                  show={true}
+                  type={feedback.isCorrect ? 'correct' : 'wrong'}
+                  messageMl={feedback.message}
+                  compact={true}
+                  onDismiss={() => setFeedback(null)}
+                />
+              )}
 
               {/* Target 3 Shape Buttons */}
               <div className="grid grid-cols-3 gap-3 sm:gap-4">

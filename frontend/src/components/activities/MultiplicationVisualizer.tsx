@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
+import { soundService } from '../../services/soundService';
 import { 
   Calculator, 
   Grid3X3, 
@@ -58,27 +59,22 @@ export const MultiplicationVisualizer: React.FC<MultiplicationVisualizerProps> =
     .map(() => itemsPerGroup)
     .join(' + ');
 
+  const [showErrorFeedback, setShowErrorFeedback] = useState(false);
+
   const handleVerifyChallenge = () => {
     if (total === targetProduct) {
       setChallengeSuccess(true);
-      try {
-        confetti({
-          particleCount: 70,
-          spread: 60,
-          origin: { y: 0.6 }
-        });
-      } catch (e) {}
+      setShowErrorFeedback(false);
+      triggerSuccessCelebration({ intensity: 'high', y: 0.6 });
     } else {
-      alert(
-        language === 'ml'
-          ? `ഇപ്പോൾ ആകെ ${total} ആണ്. നമുക്ക് ${targetProduct} ആണ് വേണ്ടത്. കൂട്ടങ്ങളുടെയോ വസ്തുക്കളുടെയോ എണ്ണം മാറ്റിനോക്കൂ!`
-          : `Current total is ${total}. We need ${targetProduct}. Adjust the groups or items!`
-      );
+      soundService.play('incorrect');
+      setShowErrorFeedback(true);
     }
   };
 
   const nextChallenge = () => {
     setChallengeSuccess(false);
+    setShowErrorFeedback(false);
     const targets = [12, 18, 20, 24, 30, 36];
     const next = targets[(targets.indexOf(targetProduct) + 1) % targets.length];
     setTargetProduct(next);
@@ -379,14 +375,24 @@ export const MultiplicationVisualizer: React.FC<MultiplicationVisualizerProps> =
           </div>
 
           {challengeSuccess && (
-            <div className="p-4 bg-emerald-100 rounded-2xl text-emerald-950 text-sm font-bold flex items-center gap-2 animate-fadeIn">
-              <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
-              <span>
-                {language === 'ml'
-                  ? `ഗംഭീരം! ${groups} × ${itemsPerGroup} = ${targetProduct} ശരിയാണ്!`
-                  : `Brilliant! ${groups} × ${itemsPerGroup} = ${targetProduct} is correct!`}
-              </span>
-            </div>
+            <CelebrationBanner
+              show={true}
+              type="correct"
+              messageMl={`ഗംഭീരം! ${groups} × ${itemsPerGroup} = ${targetProduct} ശരിയാണ്! ✨`}
+              messageEn={`Brilliant! ${groups} × ${itemsPerGroup} = ${targetProduct} is correct!`}
+              compact={true}
+            />
+          )}
+
+          {showErrorFeedback && (
+            <CelebrationBanner
+              show={true}
+              type="wrong"
+              messageMl={`ഇപ്പോൾ ആകെ ${total} ആണ്. നമുക്ക് ${targetProduct} ആണ് വേണ്ടത്. 💡`}
+              messageEn={`Current total is ${total}. We need ${targetProduct}. Adjust groups or items!`}
+              compact={true}
+              onDismiss={() => setShowErrorFeedback(false)}
+            />
           )}
         </div>
       )}

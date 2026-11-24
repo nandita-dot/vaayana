@@ -3,6 +3,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { playClickSound, playCorrectSound, playIncorrectSound, playCelebrationSound } from '../../services/soundService';
 import { Compass, RotateCcw, CheckCircle2, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 
 interface LandmarkItem {
   id: string;
@@ -64,7 +65,7 @@ export const DirectionCompassActivity: React.FC = () => {
 
     // Verify if pointed at current challenge
     if (newAngle === currentChallenge.angleDeg) {
-      playCorrectSound();
+      triggerSuccessCelebration({ intensity: 'standard', y: 0.55 });
       setScore(s => s + 1);
       setFeedback({
         status: 'correct',
@@ -75,7 +76,7 @@ export const DirectionCompassActivity: React.FC = () => {
       setTimeout(() => {
         setTargetChallengeIndex(prev => (prev + 1) % LANDMARKS.length);
         setFeedback({ status: null, messageEn: '', messageMl: '' });
-      }, 1500);
+      }, 1800);
     } else {
       setFeedback({ status: null, messageEn: '', messageMl: '' });
     }
@@ -259,14 +260,13 @@ export const DirectionCompassActivity: React.FC = () => {
           
           {/* Feedback Banner */}
           {feedback.status && (
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 font-bold text-xs font-malayalam flex items-center gap-2"
-            >
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-              <span>{language === 'ml' ? feedback.messageMl : feedback.messageEn}</span>
-            </motion.div>
+            <CelebrationBanner
+              show={true}
+              type={feedback.status}
+              messageMl={feedback.messageMl}
+              messageEn={feedback.messageEn}
+              compact={true}
+            />
           )}
 
           {/* 8 Direction Selector Grid */}

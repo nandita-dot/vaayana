@@ -9,7 +9,7 @@ import {
   Minus,
   HelpCircle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 import { soundService } from '../../services/soundService';
 
 interface TimeChallenge {
@@ -115,8 +115,7 @@ export const InteractiveClock: React.FC = () => {
 
   const checkChallenge = () => {
     if (hours === currentChallenge.targetHours && minutes === currentChallenge.targetMinutes) {
-      soundService.play('correct');
-      confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
+      triggerSuccessCelebration({ intensity: 'high', y: 0.55 });
       setFeedback(language === 'ml' ? 'ശരിയാണ്! വെരി ഗുഡ്!' : 'Correct time set! Amazing!');
     } else {
       soundService.play('incorrect');
@@ -372,15 +371,19 @@ export const InteractiveClock: React.FC = () => {
 
             <button
               onClick={checkChallenge}
-              className="w-full py-3.5 rounded-2xl bg-vaayana-lime hover:bg-vaayana-limeHover text-vaayana-dark font-black text-sm shadow-limeGlow active:scale-95 transition-all"
+              className="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-black text-sm shadow-xl shadow-violet-950/60 active:scale-95 transition-all border border-cyan-400/40 cursor-pointer"
             >
               {language === 'ml' ? 'സമയം പരിശോധിക്കുക ✓' : 'Check Time ✓'}
             </button>
 
             {feedback && (
-              <div className="p-3 bg-vaayana-dark rounded-xl text-center text-xs font-bold font-malayalam text-vaayana-lime border border-vaayana-lime/30">
-                {feedback}
-              </div>
+              <CelebrationBanner
+                show={true}
+                type={hours === currentChallenge.targetHours && minutes === currentChallenge.targetMinutes ? 'correct' : 'wrong'}
+                messageMl={feedback}
+                compact={true}
+                onDismiss={() => setFeedback(null)}
+              />
             )}
           </div>
 

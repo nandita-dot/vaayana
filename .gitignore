@@ -48,6 +48,10 @@ wheels/
 
 # Local databases and runtime state
 *.db
+
+# Local wiki clone and generated wiki pages
+vaayana.wiki/
+wiki_pages/
 *.sqlite
 *.sqlite3
 *.db-journal

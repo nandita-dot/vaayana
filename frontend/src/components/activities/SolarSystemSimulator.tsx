@@ -184,10 +184,26 @@ export const SolarSystemSimulator: React.FC = () => {
             viewBox="-320 -320 640 640"
             className="w-full h-auto max-w-[580px] max-h-[580px] overflow-visible relative z-10"
           >
-            {/* THE SUN (Centre) */}
-            <circle cx="0" cy="0" r="28" fill="#F59E0B" className="drop-shadow-[0_0_20px_#F59E0B]" />
-            <circle cx="0" cy="0" r="32" fill="#FBBF24" opacity="0.4" className="animate-pulse" />
-            <text x="0" y="4" textAnchor="middle" fill="#78350F" fontSize="10" fontWeight="900">
+            <defs>
+              {/* Sun Flare Radiant Gradient */}
+              <radialGradient id="sunCorona" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#FFFBEB" />
+                <stop offset="35%" stopColor="#F59E0B" />
+                <stop offset="70%" stopColor="#D97706" />
+                <stop offset="100%" stopColor="transparent" />
+              </radialGradient>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.8" />
+                <stop offset="60%" stopColor="#F59E0B" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="transparent" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* THE SUN (Glowing Centre with Pulsing Corona) */}
+            <circle cx="0" cy="0" r="46" fill="url(#sunGlow)" className="animate-pulse" />
+            <circle cx="0" cy="0" r="32" fill="url(#sunCorona)" className="drop-shadow-[0_0_35px_rgba(245,158,11,0.9)]" />
+            <circle cx="0" cy="0" r="26" fill="#FDE68A" />
+            <text x="0" y="4" textAnchor="middle" fill="#78350F" fontSize="10" fontWeight="900" letterSpacing="1">
               SUN
             </text>
 

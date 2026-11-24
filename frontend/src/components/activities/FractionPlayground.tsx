@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
+import { soundService } from '../../services/soundService';
 import { 
   PieChart, 
   Square, 
@@ -157,6 +158,7 @@ export const FractionPlayground: React.FC<FractionPlaygroundProps> = ({
   ];
 
   const currentChallenge = challenges[currentChallengeIdx];
+  const [showErrorFeedback, setShowErrorFeedback] = useState(false);
 
   // Verify challenge
   const handleCheckChallenge = () => {
@@ -166,20 +168,17 @@ export const FractionPlayground: React.FC<FractionPlaygroundProps> = ({
 
     if (isSuccess) {
       setChallengeCompleted(true);
-      try {
-        confetti({
-          particleCount: 60,
-          spread: 60,
-          origin: { y: 0.7 }
-        });
-      } catch (e) {}
+      setShowErrorFeedback(false);
+      triggerSuccessCelebration({ intensity: 'high', y: 0.65 });
     } else {
-      alert(language === 'ml' ? 'വീണ്ടും പരിശോധിച്ച് ഭാഗങ്ങൾ ശരിയാക്കൂ!' : 'Not quite yet! Check the shaded parts and try again.');
+      soundService.play('incorrect');
+      setShowErrorFeedback(true);
     }
   };
 
   const nextChallenge = () => {
     setChallengeCompleted(false);
+    setShowErrorFeedback(false);
     setCurrentChallengeIdx(i => (i + 1) % challenges.length);
   };
 
@@ -453,27 +452,42 @@ export const FractionPlayground: React.FC<FractionPlaygroundProps> = ({
 
                 {challengeCompleted ? (
                   <div className="space-y-2 pt-2 animate-fadeIn">
-                    <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                      <span>{language === 'ml' ? 'ശരിയാണ്! അഭിനന്ദനങ്ങൾ!' : 'Correct! Outstanding work!'}</span>
-                    </div>
-                    <p className="text-xs text-slate-600">
-                      {language === 'ml' ? currentChallenge.explanationMl : currentChallenge.explanationEn}
-                    </p>
+                    <CelebrationBanner
+                      show={true}
+                      type="correct"
+                      messageMl="ശരിയാണ്! അഭിനന്ദനങ്ങൾ! ✨"
+                      messageEn="Correct! Outstanding work!"
+                      subtextMl={currentChallenge.explanationMl}
+                      subtextEn={currentChallenge.explanationEn}
+                      compact={true}
+                    />
                     <button
                       onClick={nextChallenge}
-                      className="w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs rounded-xl shadow-sm transition-all"
+                      className="w-full py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-black text-sm rounded-2xl shadow-lg transition-all active:scale-95 cursor-pointer"
                     >
-                      {language === 'ml' ? 'അടുത്ത വെല്ലുവിളി' : 'Next Challenge'}
+                      {language === 'ml' ? 'അടുത്ത വെല്ലുവിളി ➔' : 'Next Challenge ➔'}
                     </button>
                   </div>
                 ) : (
-                  <button
-                    onClick={handleCheckChallenge}
-                    className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-navy-950 font-black text-sm rounded-xl shadow-sm transition-all"
-                  >
-                    {language === 'ml' ? 'ഉത്തരം ശരിയാണോ എന്ന് പരിശോധിക്കുക' : 'Verify Answer'}
-                  </button>
+                  <div className="space-y-3">
+                    <button
+                      onClick={handleCheckChallenge}
+                      className="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-navy-950 font-black text-sm rounded-2xl shadow-lg transition-all active:scale-95 cursor-pointer"
+                    >
+                      {language === 'ml' ? 'ഉത്തരം ശരിയാണോ എന്ന് പരിശോധിക്കുക ✓' : 'Verify Answer ✓'}
+                    </button>
+
+                    {showErrorFeedback && (
+                      <CelebrationBanner
+                        show={true}
+                        type="wrong"
+                        messageMl="വീണ്ടും പരിശോധിച്ച് ഭാഗങ്ങൾ ശരിയാക്കൂ! 💡"
+                        messageEn="Check the shaded parts and try again."
+                        compact={true}
+                        onDismiss={() => setShowErrorFeedback(false)}
+                      />
+                    )}
+                  </div>
                 )}
               </div>
             )}

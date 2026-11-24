@@ -10,7 +10,7 @@ import {
   Trash2,
   Palette
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerSuccessCelebration, CelebrationBanner } from '../common/CelebrationFeedback';
 
 interface Peg {
   id: number;
@@ -113,9 +113,9 @@ export const Geoboard: React.FC = () => {
 
   const checkChallenge = (vertexCount: number) => {
     if (currentChallenge.targetVertices > 0 && vertexCount === currentChallenge.targetVertices) {
-      confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+      triggerSuccessCelebration({ intensity: 'high', y: 0.65 });
       setChallengeSuccess(true);
-      setTimeout(() => setChallengeSuccess(false), 3000);
+      setTimeout(() => setChallengeSuccess(false), 3500);
     }
   };
 
@@ -341,14 +341,14 @@ export const Geoboard: React.FC = () => {
             </div>
 
             {challengeSuccess && (
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                className="p-3 bg-emerald-950/80 border border-emerald-500 rounded-2xl text-emerald-200 text-xs font-bold flex items-center gap-2"
-              >
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                <span>{language === 'ml' ? 'വിജയം! വെരി ഗുഡ്!' : 'Challenge Solved! Great job!'}</span>
-              </motion.div>
+              <CelebrationBanner
+                show={true}
+                type="correct"
+                messageMl="വിജയം! വെരി ഗുഡ്! ✨"
+                messageEn="Challenge Solved! Great job!"
+                compact={true}
+                onDismiss={() => setChallengeSuccess(false)}
+              />
             )}
           </div>
 
