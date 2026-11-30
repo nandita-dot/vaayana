@@ -64,20 +64,22 @@ jobs:
         run: |
           rm -rf dist-electron
 
-      - name: Package Linux AppImage with electron-builder
+      - name: Package Linux AppImage & Debian Package with electron-builder
         run: |
-          npx electron-builder --linux AppImage --x64 --publish never
+          npx electron-builder --linux AppImage deb --x64 --publish never
 
-      - name: Verify AppImage build output
+      - name: Verify build outputs
         run: |
-          echo "=== Built AppImage in dist-electron/ ==="
-          ls -lh dist-electron/*.AppImage
+          echo "=== Built Packages in dist-electron/ ==="
+          ls -lh dist-electron/*.AppImage dist-electron/*.deb
 
-      - name: Upload Distributable AppImage
+      - name: Upload Distributable Packages
         uses: actions/upload-artifact@v4
         with:
-          name: VAAYANA-Linux-x64-AppImage
-          path: dist-electron/*.AppImage
+          name: VAAYANA-Linux-x64-Packages
+          path: |
+            dist-electron/*.AppImage
+            dist-electron/*.deb
           retention-days: 14
           if-no-files-found: error
 

@@ -69,6 +69,12 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "category": "Education",
@@ -89,6 +95,12 @@
           ]
         }
       ]
+    },
+    "deb": {
+      "priority": "optional",
+      "packageCategory": "education",
+      "synopsis": "Kerala Class 4 Smart Classroom Teaching Platform",
+      "description": "Offline-first smart classroom teaching platform for Kerala LP school students with Malayalam phonetics, textbook lessons, and interactive activities."
     },
     "publish": {
       "provider": "github",
