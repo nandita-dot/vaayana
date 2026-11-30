@@ -16,7 +16,8 @@ import {
   LogOut,
   Calculator,
   Clock,
-  Plane
+  Plane,
+  Mic
 } from 'lucide-react';
 import { FractionPlayground } from '../components/activities/FractionPlayground';
 import { MultiplicationVisualizer } from '../components/activities/MultiplicationVisualizer';
@@ -56,6 +57,7 @@ import { MagneticCompassDemo } from '../components/activities/MagneticCompassDem
 import { MapSymbolsExplorer } from '../components/activities/MapSymbolsExplorer';
 import { KeralaGeographyExplorer } from '../components/activities/KeralaGeographyExplorer';
 import { BackwatersExplorer } from '../components/activities/BackwatersExplorer';
+import { VaayanaKalariStudio } from '../components/activities/VaayanaKalariStudio';
 import { EducationalVideo } from '../components/EducationalVideo';
 import { ChapterTransition } from '../components/animations/ChapterTransition';
 import { SoundControl } from '../components/SoundControl';
@@ -315,6 +317,62 @@ export const LessonView: React.FC = () => {
     );
   }
 
+  // =========================================================================
+  // DEDICATED ENGLISH LEARNING EXPERIENCE: KALARI READING STUDIO
+  // Directly launches Kalari for English chapters without math tools or slides
+  // =========================================================================
+  if (lesson.subject === 'English') {
+    return (
+      <div className="space-y-4 sm:space-y-6 max-w-7xl mx-auto pb-12 select-none px-2 sm:px-4">
+        {/* Top Navigation & Chapter Header for English Kalari */}
+        <div className="bg-[#121630]/90 p-4 sm:p-5 rounded-3xl border border-violet-500/25 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          
+          {/* Left: Exit/Back to Classroom & Chapter Info */}
+          <div className="flex items-center gap-3">
+            <Link
+              to="/classroom"
+              className="p-3 bg-[#070A14] hover:bg-[#1A2044] rounded-2xl border border-violet-500/20 text-violet-300 transition-all hover:scale-105 active:scale-95 shadow-sm shrink-0"
+              title="Exit to Classroom Hub"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </Link>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-950/90 text-violet-300 border border-violet-500/40">
+                  {lesson.subject}
+                </span>
+                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-950/70 text-cyan-300 border border-cyan-500/30">
+                  {language === 'ml' ? 'കളരി വായനാ സ്റ്റുഡിയോ' : 'Kalari Reading Studio'}
+                </span>
+                <span className="text-xs text-indigo-300/80 font-bold truncate hidden sm:inline">
+                  {lesson.grade} • {lesson.chapter}
+                </span>
+              </div>
+              <h1 className={`text-base sm:text-xl font-black text-white truncate mt-0.5 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+                {language === 'ml' ? lesson.titleMl : lesson.titleEn}
+              </h1>
+            </div>
+          </div>
+
+          {/* Right: Sound Control & Exit to Classroom button */}
+          <div className="flex items-center gap-3 self-end md:self-auto">
+            <SoundControl />
+            <Link
+              to="/classroom"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#070A14] hover:bg-[#1A2044] text-slate-300 hover:text-white border border-violet-500/20 font-bold text-xs transition-all active:scale-95 shadow-sm"
+            >
+              <LogOut className="w-4 h-4 text-violet-400" />
+              <span>{language === 'ml' ? 'ക്ലാസ്സിലേക്ക് മടങ്ങുക' : 'Back to Classroom'}</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Dedicated Kalari Reading Studio */}
+        <VaayanaKalariStudio lesson={lesson} />
+      </div>
+    );
+  }
+
   const currentSlide = lesson.slides[currentSlideIndex];
   const activeInteractiveModule = currentSlide?.interactiveModule;
   const displayedActivity = selectedActivityOverride || activeInteractiveModule || 'abacus';
@@ -383,7 +441,7 @@ export const LessonView: React.FC = () => {
             </span>
           </button>
 
-          {/* Smartboard Manipulative Mode */}
+          {/* Smartboard Manipulative Mode (Mathematics & EVS) */}
           {(activeInteractiveModule || lesson.subject === 'Mathematics' || lesson.subject === 'Environmental Studies' || (lesson.activities && lesson.activities.length > 0)) && (
             <button
               onClick={() => setViewMode('activity')}
@@ -398,7 +456,7 @@ export const LessonView: React.FC = () => {
             </button>
           )}
 
-          {/* Smartboard Quiz Mode */}
+          {/* Chapter / Smartboard Quiz Mode */}
           <button
             onClick={() => setViewMode('quiz')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer ${
@@ -580,6 +638,9 @@ export const LessonView: React.FC = () => {
               <InteractiveSlideView
                 slide={currentSlide}
                 fontScale={fontScale}
+                vocabulary={lesson.vocabulary}
+                subject={lesson.subject}
+                onOpenReadingStudio={() => setViewMode('activity')}
               />
             </motion.div>
           ) : (

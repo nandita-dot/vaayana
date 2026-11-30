@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Slide } from '../types';
+import { Slide, VocabularyItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { FractionPlayground } from './activities/FractionPlayground';
 import { MultiplicationVisualizer } from './activities/MultiplicationVisualizer';
@@ -44,28 +44,105 @@ import { EducationalVideo } from './EducationalVideo';
 import { EmphasisWordAnimator } from './animations/EmphasisWordAnimator';
 import { ConceptAnimator } from './animations/ConceptAnimator';
 import { ChapterIllustration2D } from './illustrations/ChapterIllustration2D';
-import { 
-  CheckCircle2, 
-  Sparkles, 
-  Lightbulb, 
-  Eye, 
-  Layers, 
-  BookOpen
+import {
+  CheckCircle2,
+  Sparkles,
+  Lightbulb,
+  Eye,
+  Layers,
+  BookOpen,
+  Volume2,
+  Mic
 } from 'lucide-react';
 
 interface InteractiveSlideViewProps {
   slide: Slide;
   fontScale?: number;
+  vocabulary?: VocabularyItem[];
+  subject?: string;
+  onOpenReadingStudio?: () => void;
 }
 
-export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({ 
-  slide, 
-  fontScale = 1 
+export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
+  slide,
+  fontScale = 1,
+  vocabulary,
+  subject,
+  onOpenReadingStudio
 }) => {
   const { language } = useLanguage();
   const [revealedItems, setRevealedItems] = useState<Record<number, boolean>>({});
   const [bilingualView, setBilingualView] = useState(false);
+  const [activePronouncedWord, setActivePronouncedWord] = useState<string | null>(null);
 
+  // Map of difficult words for lookup and pronunciation
+  const difficultWordsMap = useMemo(() => {
+    const map = new Map<string, { word: string; meaningMl?: string }>();
+    (vocabulary || []).forEach(v => {
+      if (v.word && v.word.trim()) {
+        map.set(v.word.trim().toLowerCase(), { word: v.word.trim(), meaningMl: v.meaningMl });
+      }
+    });
+    if (slide.emphasisWord?.word) {
+      map.set(slide.emphasisWord.word.trim().toLowerCase(), {
+        word: slide.emphasisWord.word.trim(),
+        meaningMl: slide.emphasisWord.meaningMl
+      });
+    }
+    return map;
+  }, [vocabulary, slide.emphasisWord]);
+
+  // Audio pronunciation for difficult words only
+  const pronounceWord = (word: string) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const cleanWord = word.replace(/[^a-zA-Z]/g, '').trim();
+    if (!cleanWord) return;
+    const utterance = new SpeechSynthesisUtterance(cleanWord);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.82;
+    utterance.pitch = 1.05;
+    window.speechSynthesis.speak(utterance);
+    setActivePronouncedWord(cleanWord.toLowerCase());
+    setTimeout(() => {
+      setActivePronouncedWord(null);
+    }, 2200);
+  };
+
+  // Render text where ONLY difficult words are clickable to pronounce
+  const renderTextWithPronunciation = (textContent: string, isEnglish: boolean) => {
+    if (!isEnglish || difficultWordsMap.size === 0) {
+      return textContent;
+    }
+
+    const tokens = textContent.split(/(\s+)/);
+    return tokens.map((token, idx) => {
+      const cleanToken = token.toLowerCase().replace(/[^a-z]/g, '');
+      const match = difficultWordsMap.get(cleanToken);
+
+      if (match) {
+        const isPronouncing = activePronouncedWord === cleanToken;
+        return (
+          <span
+            key={idx}
+            onClick={(e) => {
+              e.stopPropagation();
+              pronounceWord(match.word);
+            }}
+            className={`cursor-pointer inline-flex items-center gap-1 mx-0.5 px-1.5 py-0.5 rounded-lg border-b-2 font-black transition-all ${isPronouncing
+              ? 'bg-amber-400 text-slate-950 border-amber-300 scale-105 shadow-md shadow-amber-500/50'
+              : 'text-amber-300 hover:text-amber-100 border-amber-400/70 hover:bg-amber-400/20'
+              }`}
+            title={`Click to hear pronunciation of "${match.word}"${match.meaningMl ? ` (${match.meaningMl})` : ''}`}
+          >
+            <span>{token}</span>
+            <Volume2 className="w-3.5 h-3.5 text-amber-300 inline opacity-90" />
+          </span>
+        );
+      }
+      return token;
+    });
+  };
   const toggleReveal = (index: number) => {
     setRevealedItems(prev => ({
       ...prev,
@@ -78,22 +155,21 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
   const keyPoints = (language === 'ml' ? slide.keyPointsMl : slide.keyPointsEn) || slide.keyPointsEn || slide.keyPointsMl || [];
 
   return (
-    <div 
+    <div
       className="bg-[#111114] rounded-4xl p-6 sm:p-10 border border-[#2E263B] shadow-2xl space-y-6 select-none transition-all duration-300"
       style={{ fontSize: `${fontScale * 100}%` }}
     >
-      
+
       {/* Slide Header & Bilingual Switch */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#2E263B]">
         <div>
           <div className="flex items-center gap-2">
-            <span className={`text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-xs border ${
-              (slide.slideType || '').includes('activity') || (slide.visualType || '').includes('activity') || (slide.interactiveModule || '') !== ''
-                ? 'bg-[#F5A6C8]/20 text-[#F5A6C8] border-[#F5A6C8]/40'
-                : (slide.slideType || '').includes('grounding')
+            <span className={`text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-xs border ${(slide.slideType || '').includes('activity') || (slide.visualType || '').includes('activity') || (slide.interactiveModule || '') !== ''
+              ? 'bg-[#F5A6C8]/20 text-[#F5A6C8] border-[#F5A6C8]/40'
+              : (slide.slideType || '').includes('grounding')
                 ? 'bg-[#FFD166]/20 text-[#FFD166] border-[#FFD166]/40'
                 : 'bg-[#7950B8] text-white border-[#7950B8]'
-            }`}>
+              }`}>
               {slide.slideType ? slide.slideType.replace('_', ' ') : (slide.visualType || 'concept').replace('_', ' ')}
             </span>
             {slide.sourcePageRef && (
@@ -115,11 +191,10 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
         <button
           onClick={() => setBilingualView(!bilingualView)}
-          className={`self-start sm:self-auto flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all ${
-            bilingualView
-              ? 'bg-[#7950B8] text-white border-[#7950B8] shadow-sm'
-              : 'bg-[#17151B] text-[#EDE5F7] hover:bg-[#1D1A24] border-[#2E263B]'
-          }`}
+          className={`self-start sm:self-auto flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all ${bilingualView
+            ? 'bg-[#7950B8] text-white border-[#7950B8] shadow-sm'
+            : 'bg-[#17151B] text-[#EDE5F7] hover:bg-[#1D1A24] border-[#2E263B]'
+            }`}
           title="Toggle side-by-side English/Malayalam translations"
         >
           <Layers className="w-3.5 h-3.5" />
@@ -202,7 +277,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
           {content && (
             <div className="p-6 bg-[#17151B] rounded-3xl border border-[#2E263B] shadow-darkCard space-y-2">
               <p className={`text-base sm:text-xl text-[#EDE5F7] leading-relaxed font-medium ${language === 'ml' ? 'font-malayalam' : ''}`}>
-                {content}
+                {renderTextWithPronunciation(content, language === 'en' || subject === 'English')}
               </p>
               {keyPoints.length > 0 && (
                 <div className="pt-2 flex flex-wrap gap-2">
@@ -221,7 +296,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
       {/* 4. Main Narrative Grid: Concept Details + Smartboard Touch Points (When no full manipulative) */}
       {!slide.emphasisWord && !slide.interactiveModule && !slide.activityType && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          
+
           {/* Left/Top: Interactive Visual Box */}
           <div className="lg:col-span-5 bg-[#17151B] p-6 sm:p-7 rounded-3xl border border-[#2E263B] flex flex-col justify-between shadow-sm relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
@@ -269,16 +344,60 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
           {/* Right/Bottom: Story Narrative & Key Insights */}
           <div className="lg:col-span-7 bg-[#17151B] p-6 sm:p-8 rounded-3xl border border-[#2E263B] shadow-darkCard flex flex-col justify-between space-y-6">
-            
+
             <div className="space-y-4">
               <p className={`text-lg sm:text-2xl text-white leading-relaxed font-medium ${language === 'ml' ? 'font-malayalam' : ''}`}>
-                {content}
+                {renderTextWithPronunciation(content, language === 'en' || subject === 'English')}
               </p>
 
               {bilingualView && (
                 <p className="text-base text-slate-300 leading-relaxed italic border-t border-[#2E263B] pt-3">
-                  {language === 'ml' ? slide.contentEn : slide.contentMl}
+                  {renderTextWithPronunciation(
+                    language === 'ml' ? slide.contentEn : slide.contentMl,
+                    language === 'ml' || subject === 'English'
+                  )}
                 </p>
+              )}
+
+              {/* Difficult Words Touch Pronunciation Bar (For English Lessons) */}
+              {difficultWordsMap.size > 0 && (
+                <div className="mt-4 p-4 rounded-2xl bg-[#0D1226] border border-amber-500/30 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-bold text-amber-300">
+                    <span className="flex items-center gap-1.5">
+                      <Volume2 className="w-4 h-4 text-amber-300" />
+                      <span>{language === 'ml' ? 'പ്രയാസമുള്ള വാക്കുകൾ (ഉച്ചാരണം കേൾക്കാൻ തൊടുക):' : 'Difficult Words (Tap to Hear Pronunciation):'}</span>
+                    </span>
+                    <span className="text-[11px] text-slate-400 font-mono">{difficultWordsMap.size} words</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {Array.from(difficultWordsMap.values()).map((vocab, i) => {
+                      const isPronouncing = activePronouncedWord === vocab.word.toLowerCase();
+                      return (
+                        <button
+                          key={i}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            pronounceWord(vocab.word);
+                          }}
+                          className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${isPronouncing
+                            ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md scale-105'
+                            : 'bg-[#070A14] hover:bg-amber-950/60 text-amber-200 border-amber-500/40 hover:border-amber-400'
+                            }`}
+                          title={`Click to hear pronunciation of "${vocab.word}"`}
+                        >
+                          <Volume2 className="w-3.5 h-3.5 text-amber-400" />
+                          <span className="font-mono font-black">{vocab.word}</span>
+                          {vocab.meaningMl && (
+                            <span className="text-xs text-slate-300 font-malayalam border-l border-white/20 pl-2">
+                              {vocab.meaningMl}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               )}
             </div>
 
@@ -297,15 +416,13 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
                         key={idx}
                         whileTap={{ scale: 0.99 }}
                         onClick={() => toggleReveal(idx)}
-                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 select-none ${
-                          isRevealed
-                            ? 'bg-[#72D6B0]/10 border-[#72D6B0]/40 shadow-sm'
-                            : 'bg-[#17151B] hover:bg-[#1D1A24] border-[#2E263B]'
-                        }`}
+                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 select-none ${isRevealed
+                          ? 'bg-[#72D6B0]/10 border-[#72D6B0]/40 shadow-sm'
+                          : 'bg-[#17151B] hover:bg-[#1D1A24] border-[#2E263B]'
+                          }`}
                       >
-                        <div className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                          isRevealed ? 'bg-[#72D6B0]/20 text-[#72D6B0] font-black border border-[#72D6B0]/40' : 'bg-[#1D1A24] text-slate-300 border border-[#2E263B]'
-                        }`}>
+                        <div className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${isRevealed ? 'bg-[#72D6B0]/20 text-[#72D6B0] font-black border border-[#72D6B0]/40' : 'bg-[#1D1A24] text-slate-300 border border-[#2E263B]'
+                          }`}>
                           {isRevealed ? <CheckCircle2 className="w-4 h-4 text-[#72D6B0]" /> : <span className="text-xs font-bold">{idx + 1}</span>}
                         </div>
 
@@ -344,7 +461,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {slide.activity.items.map((item, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="p-4 bg-vaayana-soft rounded-2xl border border-vaayana-softBorder shadow-sm hover:shadow-card transition-all"
               >

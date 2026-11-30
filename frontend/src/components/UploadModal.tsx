@@ -47,8 +47,10 @@ import {
   Clock,
   Eye,
   BookMarked,
-  Check
+  Check,
+  Volume2
 } from 'lucide-react';
+import { pronounceWord, syllabifyWord } from '../services/phonicsService';
 
 interface UploadModalProps {
   isOpen: boolean;
@@ -99,8 +101,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
   // AI Status
   const [aiStatus, setAiStatus] = useState<AiStatusResponse>({
     aiAvailable: false,
-    model: 'gemini-2.5-flash',
-    provider: 'Google GenAI'
+    model: 'offline_local',
+    provider: 'Offline Local Pipeline'
   });
 
   // Loading & Step indicators
@@ -279,8 +281,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
     setModalMode('generating');
     setCurrentStep(
       language === 'ml'
-        ? (aiStatus.aiAvailable && !forceTemplate ? 'Gemini 2.5 Flash തിരഞ്ഞെടുത്ത പേജുകൾ പരിശോധിക്കുന്നു...' : 'SCERT ക്ലാസ്സ് 4 മാതൃക തയ്യാറാക്കുന്നു...')
-        : (aiStatus.aiAvailable && !forceTemplate ? `Gemini 2.5 Flash analyzing pages ${startPage}–${endPage} & grounding concepts...` : 'Scaffolding SCERT Class 4 curriculum lesson...')
+        ? (aiStatus.aiAvailable && !forceTemplate ? 'ലോക്കൽ SCERT എഞ്ചിൻ പേജുകൾ പരിശോധിക്കുന്നു...' : 'SCERT ക്ലാസ്സ് 4 മാതൃക തയ്യാറാക്കുന്നു...')
+        : (aiStatus.aiAvailable && !forceTemplate ? `Offline Engine analyzing pages ${startPage}–${endPage} & grounding concepts...` : 'Scaffolding SCERT Class 4 curriculum lesson...')
     );
 
     try {
@@ -306,7 +308,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
           }
           setModalMode('review');
         } else {
-          setErrorMessage(response.error || 'Gemini generation failed. You can create an SCERT template scaffold instead.');
+          setErrorMessage(response.error || 'Offline generation failed. You can create an SCERT template scaffold instead.');
           setModalMode('input');
         }
       } else {
@@ -356,7 +358,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
           setReviewLesson({ ...reviewLesson, quiz: res.data });
         }
       } else {
-        alert(res.error || 'Could not regenerate section. (Gemini may be unavailable or offline)');
+        alert(res.error || 'Could not regenerate section.');
       }
     } catch (e: any) {
       alert(`Regeneration failed: ${e.message}`);
@@ -423,16 +425,10 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                     ? (language === 'ml' ? 'പാഠം അവലോകനം ചെയ്യുക' : 'Review & Customize Lesson')
                     : (language === 'ml' ? 'ഇന്ററാക്ടീവ് പാഠം നിർമ്മിക്കുക' : 'Create Interactive Lesson')}
                 </h3>
-                {aiStatus.aiAvailable ? (
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#1D1A24] text-[#A881E6] border border-[#7950B8]/40">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#72D6B0] animate-pulse"></span>
-                    Gemini Active
-                  </span>
-                ) : (
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#1D1A24] text-[#A59CB5] border border-[#2E263B]">
-                    Deterministic Template
-                  </span>
-                )}
+                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#1D1A24] text-[#72D6B0] border border-[#72D6B0]/40">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#72D6B0] animate-pulse"></span>
+                  100% Offline Engine
+                </span>
               </div>
               <p className="text-xs text-[#A59CB5] font-medium">
                 {modalMode === 'review'
@@ -488,28 +484,16 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                 </div>
               )}
 
-              {/* AI Status Banner */}
-              {!aiStatus.aiAvailable ? (
-                <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-amber-900 text-xs flex items-start gap-3">
-                  <Info className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
-                  <div>
-                    <span className="font-bold block">Gemini API Key Not Configured</span>
-                    <span>
-                      Live Gemini AI generation is unavailable. You can generate a <strong>Curriculum Template Scaffold</strong> directly or explore pre-curated Kerala sample lessons. To enable Gemini AI, configure <code className="bg-amber-100 px-1 py-0.5 rounded text-[11px]">GEMINI_API_KEY</code> in <code className="bg-amber-100 px-1 py-0.5 rounded text-[11px]">backend/.env</code>.
-                    </span>
-                  </div>
+              {/* Offline Status Banner */}
+              <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-emerald-900 text-xs flex items-start gap-3">
+                <Sparkles className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+                <div>
+                  <span className="font-bold block">100% Local & Offline SCERT Engine Active</span>
+                  <span>
+                    Textbook excerpts are processed entirely offline with strict SCERT curriculum alignment, Malayalam terminology, and smartboard activity linking. Zero cloud AI dependency.
+                  </span>
                 </div>
-              ) : (
-                <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-emerald-900 text-xs flex items-start gap-3">
-                  <Sparkles className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
-                  <div>
-                    <span className="font-bold block">Gemini 2.5 Flash Connected</span>
-                    <span>
-                      Textbook excerpt will be analyzed with strict SCERT curriculum alignment, Malayalam terminology, and automated smartboard activity linking.
-                    </span>
-                  </div>
-                </div>
-              )}
+              </div>
 
               {/* Input Method Tabs */}
               <div className="flex p-1 bg-surface-subtle rounded-2xl text-xs sm:text-sm font-semibold">
@@ -835,7 +819,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         onChange={(e) => setForceRegenerate(e.target.checked)}
                         className="rounded border-emerald-400 text-emerald-700 focus:ring-emerald-500"
                       />
-                      <span>Force Regenerate (Bypass local cache and re-analyze with Gemini)</span>
+                      <span>Force Regenerate (Bypass local cache and re-analyze with Local SCERT Engine)</span>
                     </label>
                   </div>
                 </div>
@@ -910,7 +894,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   )}
                   <span className="text-slate-400">|</span>
                   <span className="text-slate-600">
-                    Engine: <strong className="text-navy-900">{reviewLesson.generatedBy === 'gemini' ? 'Gemini 2.5 Flash' : 'SCERT Template'}</strong>
+                    Engine: <strong className="text-navy-900">{reviewLesson.generatedBy === 'offline_engine' ? 'Local SCERT Engine' : 'SCERT Template'}</strong>
                   </span>
                 </div>
 
@@ -1139,7 +1123,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         className="text-xs text-kerala-blue font-semibold flex items-center gap-1.5 hover:underline disabled:opacity-50"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${regeneratingSection === 'concepts' ? 'animate-spin' : ''}`} />
-                        Regenerate Concepts with AI
+                        Regenerate Concepts (Local Engine)
                       </button>
                     )}
                   </div>
@@ -1297,7 +1281,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         className="text-xs text-kerala-blue font-semibold flex items-center gap-1.5 hover:underline disabled:opacity-50"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${regeneratingSection === 'vocabulary' ? 'animate-spin' : ''}`} />
-                        Regenerate Glossary with AI
+                        Regenerate Glossary (Local Engine)
                       </button>
                     )}
                   </div>
@@ -1306,17 +1290,27 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                     {(reviewLesson.vocabulary || []).map((voc, idx) => (
                       <div key={voc.id || idx} className="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 text-xs">
                         <div className="flex items-center justify-between">
-                          <input
-                            type="text"
-                            value={voc.word}
-                            onChange={(e) => {
-                              const list = [...(reviewLesson.vocabulary || [])];
-                              list[idx].word = e.target.value;
-                              setReviewLesson({ ...reviewLesson, vocabulary: list });
-                            }}
-                            className="font-bold text-sm text-navy-900 border-b border-transparent hover:border-slate-300 focus:outline-none"
-                            placeholder="Word / പദം"
-                          />
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="text"
+                              value={voc.word}
+                              onChange={(e) => {
+                                const list = [...(reviewLesson.vocabulary || [])];
+                                list[idx].word = e.target.value;
+                                setReviewLesson({ ...reviewLesson, vocabulary: list });
+                              }}
+                              className="font-bold text-sm text-navy-900 border-b border-transparent hover:border-slate-300 focus:outline-none"
+                              placeholder="Word / പദം"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => pronounceWord(voc.word)}
+                              className="p-1 rounded-lg bg-cyan-100 hover:bg-cyan-200 text-cyan-800 transition-colors cursor-pointer"
+                              title="Listen to pronunciation"
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                           <button
                             onClick={() => {
                               const list = (reviewLesson.vocabulary || []).filter((_, i) => i !== idx);
@@ -1326,6 +1320,16 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
+                        </div>
+
+                        {/* Syllable Breakdown */}
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="text-[10px] text-slate-500 font-medium">Syllables:</span>
+                          {syllabifyWord(voc.word).map((syl, sIdx) => (
+                            <span key={sIdx} className="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 text-[10px] font-bold">
+                              {syl}
+                            </span>
+                          ))}
                         </div>
 
                         <div className="space-y-1">
@@ -1396,7 +1400,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         className="text-xs text-kerala-blue font-semibold flex items-center gap-1.5 hover:underline disabled:opacity-50"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${regeneratingSection === 'activities' ? 'animate-spin' : ''}`} />
-                        Redetect Activities with AI
+                        Redetect Activities (Local Engine)
                       </button>
                     )}
                   </div>
@@ -1484,7 +1488,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         className="text-xs text-kerala-blue font-semibold flex items-center gap-1.5 hover:underline disabled:opacity-50"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${regeneratingSection === 'quiz' ? 'animate-spin' : ''}`} />
-                        Regenerate Quiz with AI
+                        Regenerate Quiz (Local Engine)
                       </button>
                     )}
                   </div>
@@ -1629,7 +1633,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   Create SCERT Template
                 </button>
 
-                {/* Primary: Generate with AI (or scaffold if AI unavailable) */}
+                {/* Primary: Generate lesson offline */}
                 <button
                   onClick={() => handleGenerate(false)}
                   disabled={isLoading || !chapterTitle.trim()}
@@ -1637,9 +1641,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                 >
                   <Sparkles className="w-4 h-4 text-white" />
                   <span>
-                    {aiStatus.aiAvailable 
-                      ? (language === 'ml' ? 'Gemini AI ഉപയോഗിച്ച് തയ്യാറാക്കുക' : 'Generate with Gemini AI')
-                      : (language === 'ml' ? 'മാതൃകാ പാഠം നിർമ്മിക്കുക' : 'Generate Template Lesson')}
+                    {language === 'ml' ? 'പാഠം തയ്യാറാക്കുക (Offline)' : 'Generate Lesson (Offline)'}
                   </span>
                 </button>
               </div>

@@ -73,6 +73,30 @@ export const SCERT_ENGLISH_LESSONS: Lesson[] = [
         meaningMl: "സത്യസന്ധത",
         exampleEn: "Honesty is the most precious virtue.",
         exampleMl: "സത്യസന്ധതയാണ് ഏറ്റവും വലിയ സദ്ഗുണം."
+      },
+      {
+        id: "v-eng-4",
+        word: "Kingdom",
+        meaningEn: "A country ruled by a king or queen",
+        meaningMl: "രാജ്യം",
+        exampleEn: "The kingdom was peaceful and green.",
+        exampleMl: "രാജ്യം ശാന്തവും പച്ചപ്പുനിറഞ്ഞതുമായിരുന്നു."
+      },
+      {
+        id: "v-eng-5",
+        word: "Successor",
+        meaningEn: "A person who inherits or takes over a throne",
+        meaningMl: "അനന്തരാവകാശി",
+        exampleEn: "Pingala was chosen as the royal successor.",
+        exampleMl: "പിംഗള അടുത്ത അനന്തരാവകാശിയായി തിരഞ്ഞെടുക്കപ്പെട്ടു."
+      },
+      {
+        id: "v-eng-6",
+        word: "Affection",
+        meaningEn: "A gentle feeling of care and fondness",
+        meaningMl: "സ്നേഹം / വാത്സല്യം",
+        exampleEn: "He watered the seed with great affection.",
+        exampleMl: "അവൻ വിത്തിന് സ്നേഹത്തോടെ വെള്ളമൊഴിച്ചു."
       }
     ],
     activities: [

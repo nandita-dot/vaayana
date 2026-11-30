@@ -19,7 +19,7 @@ from main import (
     health_check
 )
 from app.models import GenerateLessonRequest, Lesson
-from app.gemini_service import detect_best_activity_type, check_source_sufficiency
+from app.lesson_service import detect_best_activity_type, check_source_sufficiency
 
 def test_workflow():
     print("=" * 70, flush=True)

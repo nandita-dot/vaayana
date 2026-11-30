@@ -23,7 +23,7 @@ if sys.platform == "win32":
 
 from app.ocr import extract_text_from_pdf_bytes, normalize_text
 from app.models import SubjectType, GradeType, GenerateLessonRequest
-from app.gemini_service import filter_text_by_pages, generate_manual_template_lesson, generate_lesson_with_gemini
+from app.lesson_service import filter_text_by_pages, generate_manual_template_lesson
 from app.database import (
     compute_lesson_cache_key,
     save_lesson_record,

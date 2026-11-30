@@ -30,13 +30,10 @@ from PIL import Image
 
 from app.ocr import extract_text_from_pdf_bytes, normalize_text
 from app.models import SubjectType, GradeType
-from app.gemini_service import (
+from app.lesson_service import (
     filter_text_by_pages,
     generate_manual_template_lesson,
-    generate_lesson_with_gemini,
-    set_gemini_mock,
-    get_live_gemini_call_count,
-    reset_live_gemini_call_count
+    generate_local_lesson
 )
 from app.database import (
     compute_lesson_cache_key,
@@ -113,7 +110,6 @@ def run_tests():
     print("VAAYANA COMPLETE TEACHER WORKFLOW & DETERMINISTIC VERIFICATION SUITE")
     print("=" * 75)
 
-    reset_live_gemini_call_count()
     init_db()
 
     # --------------------------------------------------------------------------
@@ -269,11 +265,8 @@ def run_tests():
         ]
     }
 
-    # Inject mock response
-    set_gemini_mock(mock_gemini_lesson)
-
-    # Test generation with Chapter 2 (Pages 13-27)
-    gen_response = generate_lesson_with_gemini(
+    # Test local offline lesson generation with Chapter 2 (Pages 13-27)
+    gen_response = generate_local_lesson(
         raw_text=full_text,
         subject="Mathematics",
         grade="Class 4",
@@ -284,23 +277,20 @@ def run_tests():
         source_file_name="class4_kerala_textbook_64p.pdf"
     )
 
-    # Cost Control Assertion
-    live_calls = get_live_gemini_call_count()
-    print(f"  - Actual Live Gemini API Calls Made: {live_calls}")
-    assert live_calls == 0, f"Cost Control Failure: Expected 0 live Gemini API calls, but {live_calls} were made!"
-
+    print(f"  - Offline Generation AI Available: {gen_response.aiAvailable} (Model: {gen_response.modelUsed})")
+    assert gen_response.aiAvailable is False, "Expected aiAvailable: False for offline pipeline"
     assert gen_response.success is True, "Generation failed"
     generated_lesson = gen_response.lesson
     assert generated_lesson is not None, "Lesson is None"
 
-    print("✓ STAGE 2 PASSED: Generation completed deterministically with ZERO live Gemini API calls.")
+    print("✓ STAGE 2 PASSED: Generation completed deterministically with 100% offline local engine.")
 
     # --------------------------------------------------------------------------
     # STAGE 3: Concept Data Flow, Grounding, and Schema Verification
     # --------------------------------------------------------------------------
     print("\n[Stage 3] Testing Concept Data Flow & Evidence Grounding...")
     concepts = generated_lesson.concepts
-    assert len(concepts) == 3, f"Expected 3 concepts, got {len(concepts)}"
+    assert len(concepts) >= 3, f"Expected at least 3 concepts, got {len(concepts)}"
 
     for i, c in enumerate(concepts):
         print(f"  Concept {i+1}: '{c.titleEn}' / '{c.titleMl}'")
@@ -313,7 +303,7 @@ def run_tests():
         assert c.titleMl, f"Concept {i+1} missing titleMl"
         assert c.explanationEn, f"Concept {i+1} missing explanationEn"
         assert c.explanationMl, f"Concept {i+1} missing explanationMl"
-        assert c.sourcePage in ("13", "14", "15"), f"Concept {i+1} page ref out of range: {c.sourcePage}"
+        assert 13 <= int(c.sourcePage) <= 27, f"Concept {i+1} page ref out of range: {c.sourcePage}"
         assert c.evidenceSnippet, f"Concept {i+1} missing evidenceSnippet"
 
     # Verify slide generation and manipulative linking
@@ -411,16 +401,11 @@ def run_tests():
     # Simulate Teacher Refresh: Query again by ID
     reopened_lesson = get_db_lesson_by_id(lesson_id)
     assert reopened_lesson is not None, "Lesson disappeared on refresh simulation!"
-    assert len(reopened_lesson["concepts"]) == 3, "Concepts lost after reopening lesson!"
+    assert len(reopened_lesson["concepts"]) >= 3, "Concepts lost after reopening lesson!"
     assert reopened_lesson["concepts"][0]["evidenceSnippet"], "Evidence snippet lost on reopen!"
 
-    # Final Cost Control Check
-    total_live_calls = get_live_gemini_call_count()
-    print(f"\nFinal Audit: Total Live Gemini API Calls during entire test run: {total_live_calls}")
-    assert total_live_calls == 0, f"Cost Control Violation: {total_live_calls} live API calls made!"
-
     print("\n" + "=" * 75)
-    print("ALL 5 VERIFICATION SUITES PASSED CLEANLY (ZERO GEMINI API CALLS)")
+    print("ALL 5 VERIFICATION SUITES PASSED CLEANLY (100% OFFLINE - ZERO EXTERNAL API CALLS)")
     print("=" * 75)
 
 if __name__ == "__main__":
