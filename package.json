@@ -1,10 +1,13 @@
 {
   "name": "vaayana",
   "productName": "VAAYANA",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "VAAYANA (വായന) — Kerala Class 4 Smart Classroom Teaching Platform",
   "main": "electron/main.cjs",
-  "author": "ALP School Koottala",
+  "author": {
+    "name": "ALP School Koottala",
+    "email": "alpschoolkoottala@gmail.com"
+  },
   "license": "MIT",
   "scripts": {
     "frontend:dev": "npm --prefix frontend run dev",
@@ -63,6 +66,7 @@
       "uninstallDisplayName": "VAAYANA (വായന)"
     },
     "linux": {
+      "maintainer": "ALP School Koottala <alpschoolkoottala@gmail.com>",
       "target": [
         {
           "target": "AppImage",
@@ -97,6 +101,7 @@
       ]
     },
     "deb": {
+      "maintainer": "ALP School Koottala <alpschoolkoottala@gmail.com>",
       "priority": "optional",
       "packageCategory": "education",
       "synopsis": "Kerala Class 4 Smart Classroom Teaching Platform",
