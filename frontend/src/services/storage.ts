@@ -12,10 +12,11 @@ const STORE_NAME = 'lessons';
  * - 'CNR Interactive...'
  * - '04 English Reader'
  */
-export function isUnwantedChapter(lesson?: Partial<Lesson> | { id?: string; titleEn?: string; titleMl?: string; chapter?: string } | null): boolean {
+export function isUnwantedChapter(lesson?: Partial<Lesson> | { id?: string; titleEn?: string; titleMl?: string; chapter?: string; subject?: string } | null): boolean {
   if (!lesson) return true;
   const signature = `${lesson.id || ''} ${lesson.titleEn || ''} ${lesson.titleMl || ''} ${lesson.chapter || ''}`.toLowerCase();
   
+  // Unwanted legacy chapters/placeholders
   if (signature.includes('part 2') || signature.includes('part 2: english') || signature.includes('part 2 - english')) return true;
   if (signature.includes('cnr interactive') || signature.includes('cnr')) return true;
   if (signature.includes('04 english reader') || signature.includes('04_english reader')) return true;

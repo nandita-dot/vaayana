@@ -287,7 +287,7 @@ export interface Lesson {
   sourceWarnings?: string[];
   version: number;
   approvalStatus: LessonApprovalStatus;
-  generatedBy?: 'gemini' | 'manual_scert' | 'template';
+  generatedBy?: 'offline_engine' | 'manual_scert' | 'template';
   createdAt?: string;
   updatedAt?: string;
   isCustom?: boolean;

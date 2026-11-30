@@ -34,8 +34,8 @@ export const TeacherWorkspace: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [aiStatus, setAiStatus] = useState<AiStatusResponse>({
     aiAvailable: false,
-    model: 'gemini-2.5-flash',
-    provider: 'Google GenAI'
+    model: 'offline_local',
+    provider: 'Offline Local Pipeline'
   });
 
   const loadLessons = async () => {
@@ -90,20 +90,10 @@ export const TeacherWorkspace: React.FC = () => {
               <span>{language === 'ml' ? 'അധ്യാപക വേദി' : 'Teacher Studio'}</span>
             </div>
 
-            {aiStatus.aiAvailable ? (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 text-emerald-300 text-xs font-bold border border-emerald-500/40">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Gemini 2.5 Flash Active</span>
-              </div>
-            ) : (
-              <div 
-                title="To activate live Gemini generation, add GEMINI_API_KEY in backend/.env"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#070A14] text-indigo-300/80 text-xs font-bold border border-violet-500/20"
-              >
-                <Info className="w-3.5 h-3.5 text-amber-400" />
-                <span>Deterministic / Template Mode</span>
-              </div>
-            )}
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 text-emerald-300 text-xs font-bold border border-emerald-500/40">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Offline Engine Active (100% Local)</span>
+            </div>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">

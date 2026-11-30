@@ -237,7 +237,7 @@ class Lesson(BaseModel):
     sourceWarnings: List[str] = Field(default_factory=list)
     version: int = 1
     approvalStatus: Literal["draft", "approved"] = "draft"
-    generatedBy: Literal["gemini", "manual_scert", "template"] = "gemini"
+    generatedBy: Literal["offline_engine", "manual_scert", "template"] = "offline_engine"
     createdAt: Optional[str] = None
     updatedAt: Optional[str] = None
     isCustom: Optional[bool] = False

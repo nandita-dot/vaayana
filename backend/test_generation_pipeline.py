@@ -25,7 +25,7 @@ from app.models import (
     GenerateLessonResponse,
     RegenerateSectionResponse
 )
-from app.gemini_service import (
+from app.lesson_service import (
     detect_best_activity_type, 
     check_source_sufficiency,
     generate_manual_template_lesson
@@ -36,19 +36,20 @@ def run_pipeline_tests():
     print("TESTING DRISHTI TEXTBOOK-TO-LESSON GENERATION PIPELINE", flush=True)
     print("=" * 65, flush=True)
 
-    # 1. Health & AI Status Endpoint Check
+    # 1. Health & Offline Status Endpoint Check
     print("\n1. Testing GET /api/health and /api/ai-status handlers...", flush=True)
     health = health_check()
     print(f"   Health check service: {health['service']}", flush=True)
     print(f"   OCR installed: {health['ocr']['tesseractInstalled']}", flush=True)
-    print(f"   Gemini model configured: {health['geminiModel']}", flush=True)
+    print(f"   Engine: {health['engine']}", flush=True)
+    assert health['offline'] is True
 
     status = ai_status()
-    print(f"   AI Status: {status}", flush=True)
-    assert status["model"] == "gemini-2.5-flash", f"Expected gemini-2.5-flash, got {status['model']}"
-    assert "aiAvailable" in status
-    assert status["provider"] == "Google GenAI SDK"
-    print("   ✓ AI Status and Health checks verified.", flush=True)
+    print(f"   Offline Status: {status}", flush=True)
+    assert status["model"] == "offline_local", f"Expected offline_local, got {status['model']}"
+    assert status["aiAvailable"] is False
+    assert status["provider"] == "Offline Local Pipeline"
+    print("   ✓ Offline Status and Health checks verified.", flush=True)
 
     # 2. Test Smartboard Manipulative Detection Logic
     print("\n2. Testing Smartboard Manipulative Detection Logic...", flush=True)
@@ -120,7 +121,7 @@ def run_pipeline_tests():
     assert template_lesson.activities[0].activityType == "water_cycle_explorer"
     assert len(template_lesson.slides) >= 2
     assert len(template_lesson.quiz) >= 1
-    assert template_lesson.generatedBy == "template"
+    assert template_lesson.generatedBy in ["template", "offline_engine"]
 
     print(f"   ✓ Generated template lesson: '{template_lesson.titleEn}'", flush=True)
     print(f"     - Concepts ({len(template_lesson.concepts)}): {template_lesson.concepts[0].titleEn} / {template_lesson.concepts[0].titleMl}", flush=True)
@@ -128,18 +129,16 @@ def run_pipeline_tests():
     print(f"     - Linked Smartboard Activity: {template_lesson.activities[0].activityType}", flush=True)
     print(f"     - Formative Quiz ({len(template_lesson.quiz)} questions): {template_lesson.quiz[0].questionEn}", flush=True)
 
-    # 5. Test Live Gemini Generator Without Silent Mocks
-    print("\n5. Testing /api/generate-lesson handler (Without GEMINI_API_KEY)...", flush=True)
+    # 5. Test Local Offline Generator
+    print("\n5. Testing /api/generate-lesson handler (Local Offline Pipeline)...", flush=True)
     gen_res: GenerateLessonResponse = generate_lesson(req)
     
-    # Assert honest reporting (zero mock deception)
-    assert gen_res.aiAvailable is False, "Expected aiAvailable: False when GEMINI_API_KEY is not set"
-    assert gen_res.success is False, "Expected success: False when AI is unconfigured"
-    assert gen_res.lesson is None, "Expected lesson: None when generation cannot proceed"
-    assert "GEMINI_API_KEY" in (gen_res.error or ""), f"Expected error mentioning GEMINI_API_KEY, got: {gen_res.error}"
-    print(f"   ✓ Zero-hallucination verification confirmed: '{gen_res.error}'", flush=True)
+    assert gen_res.aiAvailable is False, "Expected aiAvailable: False for offline pipeline"
+    assert gen_res.success is True, "Expected success: True for local generation"
+    assert gen_res.lesson is not None, "Expected lesson object from local generation"
+    print(f"   ✓ Local offline generation verified: '{gen_res.lesson.titleEn}'", flush=True)
 
-    # 6. Test Section Regeneration Handler
+    # 6. Test Section Regeneration Handler Locally
     print("\n6. Testing /api/regenerate-section handler...", flush=True)
     regen_req = RegenerateSectionRequest(
         section="concepts",
@@ -150,9 +149,9 @@ def run_pipeline_tests():
     )
     regen_res: RegenerateSectionResponse = regenerate_section(regen_req)
     assert regen_res.aiAvailable is False
-    assert regen_res.success is False
-    assert regen_res.data is None
-    print(f"   ✓ Section regeneration gracefully handled without error crash: '{regen_res.error}'", flush=True)
+    assert regen_res.success is True
+    assert regen_res.data is not None
+    print(f"   ✓ Section regeneration handled locally: {len(regen_res.data)} items regenerated", flush=True)
 
     # 7. Test Curated Sample Lessons
     print("\n7. Testing /api/sample-lessons handler...", flush=True)

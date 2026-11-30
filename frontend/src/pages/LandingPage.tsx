@@ -174,8 +174,8 @@ export const LandingPage: React.FC = () => {
       accentColor: 'text-amber-300',
       accentBg: 'bg-amber-950/40 border-amber-500/40',
       titleEn: 'Hierarchical Textbook Understanding',
-      titleMl: 'AI പാഠപുസ്തക വിശകലനം',
-      descEn: 'PyMuPDF and Gemini analyze multi-page chapters, extracting grounded concepts, vocabulary, and interactive activities.',
+      titleMl: 'പാഠപുസ്തക വിശകലനം',
+      descEn: 'PyMuPDF and offline SCERT parser analyze multi-page chapters, extracting grounded concepts, vocabulary, and interactive activities.',
       descMl: 'സാധാരണ പാഠപുസ്തക ഭാഗങ്ങളെ നിമിഷങ്ങൾക്കകം സംവേദനാത്മക ദൃശ്യപാഠങ്ങളാക്കി മാറ്റുന്നു.'
     },
     {

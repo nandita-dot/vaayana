@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, List, Dict, Any
 
-from app.config import ALLOWED_ORIGINS, PORT, GEMINI_API_KEY, GEMINI_MODEL
+from app.config import ALLOWED_ORIGINS, PORT
 from app.models import (
     ExtractPdfResponse, 
     ExtractImageResponse, 
@@ -20,10 +20,10 @@ from app.models import (
     LessonApprovalResponse
 )
 from app.ocr import extract_text_from_pdf_bytes, extract_text_from_image_bytes, get_tesseract_status
-from app.gemini_service import (
-    generate_lesson_with_gemini, 
+from app.lesson_service import (
+    generate_local_lesson, 
     generate_manual_template_lesson,
-    regenerate_section_with_gemini,
+    regenerate_section_locally,
     filter_text_by_pages
 )
 from app.sample_data import SAMPLE_LESSONS
@@ -97,17 +97,17 @@ def health_check():
             "hasMalayalam": tess_status.get("hasMalayalam", False),
             "hasEnglish": tess_status.get("hasEnglish", False)
         },
-        "geminiConfigured": bool(GEMINI_API_KEY),
-        "geminiModel": GEMINI_MODEL
+        "engine": "offline_local",
+        "offline": True
     }
 
 @app.get("/api/ai-status")
 def ai_status():
-    """Returns whether Gemini AI key is configured and which model is active."""
+    """Returns local offline pipeline status."""
     return {
-        "aiAvailable": bool(GEMINI_API_KEY),
-        "model": GEMINI_MODEL,
-        "provider": "Google GenAI SDK"
+        "aiAvailable": False,
+        "model": "offline_local",
+        "provider": "Offline Local Pipeline"
     }
 
 @app.get("/api/sample-lessons")
@@ -335,9 +335,9 @@ async def extract_image(file: UploadFile = File(...)):
 @app.post("/api/generate-lesson", response_model=GenerateLessonResponse)
 def generate_lesson(req: GenerateLessonRequest):
     """
-    Evidence-grounded hierarchical lesson generation.
+    Evidence-grounded hierarchical lesson generation using the local offline engine.
     Filters textbook text by selected chapter/page range,
-    checks scoped cache key, and generates with Gemini or grounded template.
+    checks scoped cache key, and generates with deterministic local pipeline.
     """
     effective_title = req.selectedChapterTitle or req.chapterTitle
     if not req.rawText.strip() and not effective_title.strip():
@@ -360,21 +360,20 @@ def generate_lesson(req: GenerateLessonRequest):
                 return GenerateLessonResponse(
                     success=True,
                     lesson=cached_lesson,
-                    aiAvailable=bool(GEMINI_API_KEY),
+                    aiAvailable=False,
                     modelUsed="SQLite Local Cache",
                     fromCache=True,
-                    warnings=["Reused previously approved lesson for this exact chapter/page range from local SQLite database (0 API calls)."]
+                    warnings=["Reused previously approved lesson for this exact chapter/page range from local SQLite database."]
                 )
         except Exception as cache_err:
             logger.warning(f"Cache check error: {cache_err}")
 
-    # 2. Generate with Gemini API
-    response = generate_lesson_with_gemini(
+    # 2. Generate with Local Offline Pipeline
+    response = generate_local_lesson(
         raw_text=req.rawText,
         subject=req.subject,
         grade=req.grade,
         chapter_title=effective_title,
-        language_preference=req.languagePreference,
         source_file_hash=req.sourceFileHash or "",
         source_file_name=req.sourceFileName or "",
         start_page=req.startPage,
@@ -435,9 +434,9 @@ def generate_template(req: GenerateLessonRequest):
 @app.post("/api/regenerate-section", response_model=RegenerateSectionResponse)
 def regenerate_section(req: RegenerateSectionRequest):
     """
-    Regenerates a specific sub-section with evidence grounding.
+    Regenerates a specific sub-section locally with evidence grounding.
     """
-    return regenerate_section_with_gemini(
+    return regenerate_section_locally(
         section=req.section,
         raw_text=req.rawText,
         subject=req.subject,

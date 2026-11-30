@@ -63,7 +63,8 @@ import {
   Orbit,
   Sun,
   Droplet,
-  GraduationCap
+  GraduationCap,
+  Mic
 } from 'lucide-react';
 
 export const ClassroomExperience: React.FC = () => {
@@ -468,37 +469,39 @@ export const ClassroomExperience: React.FC = () => {
       </div>
 
       {/* =========================================================================
-          THE DUAL SECTION SELECTOR (Subjects is Primary & First)
+          THE DUAL SECTION SELECTOR (Subjects is Primary & First) - Hidden on English
          ========================================================================= */}
-      <div className="grid grid-cols-2 gap-2 p-1.5 bg-[#0B0F1E] border border-white/10 rounded-2xl shadow-sm">
-        <button
-          onClick={() => setActiveTab('subjects')}
-          className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer ${
-            activeTab === 'subjects'
-              ? 'bg-violet-600 text-white shadow-md border border-violet-400/40'
-              : 'text-slate-300 hover:text-white hover:bg-white/05'
-          }`}
-        >
-          <BookOpen className="w-5 h-5 text-cyan-300" />
-          <span className={language === 'ml' ? 'font-malayalam' : ''}>
-            {language === 'ml' ? '1. പാഠപുസ്തക വിഷയങ്ങൾ (Subjects)' : '1. Subjects & Chapters'}
-          </span>
-        </button>
+      {activeSubject !== 'English' && (
+        <div className="grid grid-cols-2 gap-2 p-1.5 bg-[#0B0F1E] border border-white/10 rounded-2xl shadow-sm">
+          <button
+            onClick={() => setActiveTab('subjects')}
+            className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer ${
+              activeTab === 'subjects'
+                ? 'bg-violet-600 text-white shadow-md border border-violet-400/40'
+                : 'text-slate-300 hover:text-white hover:bg-white/05'
+            }`}
+          >
+            <BookOpen className="w-5 h-5 text-cyan-300" />
+            <span className={language === 'ml' ? 'font-malayalam' : ''}>
+              {language === 'ml' ? '1. പാഠപുസ്തക വിഷയങ്ങൾ (Subjects)' : '1. Subjects & Chapters'}
+            </span>
+          </button>
 
-        <button
-          onClick={() => setActiveTab('playgrounds')}
-          className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer ${
-            activeTab === 'playgrounds'
-              ? 'bg-violet-600 text-white shadow-md border border-violet-400/40'
-              : 'text-slate-300 hover:text-white hover:bg-white/05'
-          }`}
-        >
-          <Gamepad2 className="w-5 h-5 text-emerald-300" />
-          <span className={language === 'ml' ? 'font-malayalam' : ''}>
-            {language === 'ml' ? '2. കളിക്കളങ്ങൾ (Playgrounds)' : '2. Interactive Playgrounds'}
-          </span>
-        </button>
-      </div>
+          <button
+            onClick={() => setActiveTab('playgrounds')}
+            className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer ${
+              activeTab === 'playgrounds'
+                ? 'bg-violet-600 text-white shadow-md border border-violet-400/40'
+                : 'text-slate-300 hover:text-white hover:bg-white/05'
+            }`}
+          >
+            <Gamepad2 className="w-5 h-5 text-emerald-300" />
+            <span className={language === 'ml' ? 'font-malayalam' : ''}>
+              {language === 'ml' ? '2. കളിക്കളങ്ങൾ (Playgrounds)' : '2. Interactive Playgrounds'}
+            </span>
+          </button>
+        </div>
+      )}
 
       {/* =========================================================================
           PRIMARY SECTION: SUBJECTS & CHAPTER LESSONS
@@ -519,7 +522,12 @@ export const ClassroomExperience: React.FC = () => {
               return (
                 <button
                   key={subj.id}
-                  onClick={() => setActiveSubject(subj.id)}
+                  onClick={() => {
+                    setActiveSubject(subj.id);
+                    if (subj.id === 'English') {
+                      setActiveTab('subjects');
+                    }
+                  }}
                   className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all active:scale-95 cursor-pointer border ${
                     isActive
                       ? subj.activeClass
@@ -604,7 +612,11 @@ export const ClassroomExperience: React.FC = () => {
                           className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl ${btnGradient} text-white font-bold text-sm shadow-md transition-all active:scale-[0.99] cursor-pointer`}
                         >
                           <Play className="w-4 h-4 fill-white text-white" />
-                          <span>{language === 'ml' ? 'സ്മാർട്ട് ക്ലാസ്സ് ആരംഭിക്കുക' : 'Launch Classroom Mode'}</span>
+                          <span>
+                            {lesson.subject === 'English'
+                              ? (language === 'ml' ? 'കളരി വായന ആരംഭിക്കുക' : 'Launch Kalari Reading Studio')
+                              : (language === 'ml' ? 'സ്മാർട്ട് ക്ലാസ്സ് ആരംഭിക്കുക' : 'Launch Classroom Mode')}
+                          </span>
                         </button>
                       </div>
                     </div>
@@ -616,34 +628,40 @@ export const ClassroomExperience: React.FC = () => {
 
           {/* =========================================================================
               DISTINCT VISUAL SEPARATION: INTERACTIVE PLAYGROUNDS BELOW SUBJECTS
+              - For Math / EVS / All: displays corresponding interactive playgrounds
+              - Hidden on English: English uses the direct Seed of Truth -> Kalari flow
              ========================================================================= */}
-          <div className="pt-8 border-t border-white/10 space-y-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Gamepad2 className="w-6 h-6 text-emerald-300" />
-                  <h2 className="text-xl sm:text-2xl font-black text-white">
-                    {language === 'ml' ? 'സംവേദനാത്മക കളിക്കളങ്ങൾ' : 'Interactive Learning Playgrounds'}
-                  </h2>
+          {activeSubject !== 'English' && (
+            <div className="pt-8 border-t border-white/10 space-y-6">
+              <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Gamepad2 className="w-6 h-6 text-emerald-300" />
+                      <h2 className="text-xl sm:text-2xl font-black text-white">
+                        {language === 'ml' ? 'സംവേദനാത്മക കളിക്കളങ്ങൾ' : 'Interactive Learning Playgrounds'}
+                      </h2>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                      {language === 'ml' 
+                        ? 'സ്മാർട്ട്ബോർഡിൽ നേരിട്ട് തൊട്ടുപഠിക്കാൻ രൂപകൽപ്പന ചെയ്ത ഉപകരണങ്ങൾ' 
+                        : 'Hands-on digital manipulatives and simulators for classroom demonstration'}
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => setActiveTab('playgrounds')}
+                    className="px-4 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/30 text-white font-bold text-xs cursor-pointer transition-all shrink-0"
+                  >
+                    {language === 'ml' ? 'എല്ലാ കളിക്കളങ്ങളും കാണുക ➔' : 'View All Playgrounds ➔'}
+                  </button>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                  {language === 'ml' 
-                    ? 'സ്മാർട്ട്ബോർഡിൽ നേരിട്ട് തൊട്ടുപഠിക്കാൻ രൂപകൽപ്പന ചെയ്ത ഉപകരണങ്ങൾ' 
-                    : 'Hands-on digital manipulatives and simulators for classroom demonstration'}
-                </p>
+
+                {/* Embedded Playgrounds Content below Subjects */}
+                {renderPlaygroundsSection()}
               </div>
-
-              <button
-                onClick={() => setActiveTab('playgrounds')}
-                className="px-4 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/30 text-white font-bold text-xs cursor-pointer transition-all shrink-0"
-              >
-                {language === 'ml' ? 'എല്ലാ കളിക്കളങ്ങളും കാണുക ➔' : 'View All Playgrounds ➔'}
-              </button>
             </div>
-
-            {/* Embedded Playgrounds Content below Subjects */}
-            {renderPlaygroundsSection()}
-          </div>
+          )}
         </motion.div>
       )}
 

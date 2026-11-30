@@ -13,8 +13,8 @@ export async function checkBackendHealth(): Promise<{
   online: boolean; 
   message: string; 
   ocrAvailable?: boolean;
-  geminiConfigured?: boolean;
-  geminiModel?: string;
+  engine?: string;
+  offline?: boolean;
 }> {
   try {
     const res = await fetch(`${API_BASE_URL}/api/health`, {
@@ -27,8 +27,8 @@ export async function checkBackendHealth(): Promise<{
         online: true, 
         message: data.service || 'Connected',
         ocrAvailable: data.ocr?.tesseractInstalled || false,
-        geminiConfigured: data.geminiConfigured || false,
-        geminiModel: data.geminiModel || 'gemini-2.5-flash'
+        engine: data.engine || 'offline_local',
+        offline: data.offline || true
       };
     }
     return { online: false, message: 'Backend returned status error' };
@@ -47,12 +47,12 @@ export async function checkAiStatus(): Promise<AiStatusResponse> {
       return await res.json();
     }
   } catch (err) {
-    console.warn('Unable to query AI status endpoint:', err);
+    console.warn('Unable to query offline engine status endpoint:', err);
   }
   return {
     aiAvailable: false,
-    model: 'gemini-2.5-flash',
-    provider: 'Google GenAI SDK (Offline/Unconfigured)'
+    model: 'offline_local',
+    provider: 'Offline Local Pipeline'
   };
 }
 
@@ -132,7 +132,7 @@ export async function extractImage(file: File): Promise<ExtractResult> {
 
 /**
  * Checks SQLite cache on the backend using the scoped cache key.
- * If found, returns the cached lesson, avoiding any Gemini API calls.
+ * If found, returns the cached lesson, avoiding any re-processing.
  */
 export async function checkCachedLesson(
   fileHash: string,
@@ -273,8 +273,8 @@ export async function deleteDbLesson(lessonId: string): Promise<boolean> {
 }
 
 /**
- * Invokes Gemini AI lesson generation on the backend.
- * Passes sourceFileHash to leverage SQLite caching and prevent duplicate API costs.
+ * Invokes offline local lesson generation on the backend.
+ * Passes sourceFileHash to leverage SQLite caching and prevent duplicate re-processing.
  */
 export async function generateLessonFromBackend(params: {
   rawText: string;

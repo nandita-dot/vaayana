@@ -116,7 +116,7 @@ def init_db():
         chapter_id TEXT,
         file_hash TEXT,
         cache_key TEXT,
-        gemini_model TEXT,
+        engine TEXT,
         generation_status TEXT,
         generation_date TEXT
     )
@@ -302,18 +302,33 @@ def save_lesson_record(
     ))
 
     # Log generation metadata
-    cursor.execute("""
-    INSERT INTO generation_metadata
-    (chapter_id, file_hash, cache_key, gemini_model, generation_status, generation_date)
-    VALUES (?, ?, ?, ?, ?, ?)
-    """, (
-        chapter_id,
-        file_hash,
-        cache_key,
-        lesson_dict.get("generatedBy", "template"),
-        approval_status,
-        now
-    ))
+    try:
+        cursor.execute("""
+        INSERT INTO generation_metadata
+        (chapter_id, file_hash, cache_key, engine, generation_status, generation_date)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """, (
+            chapter_id,
+            file_hash,
+            cache_key,
+            lesson_dict.get("generatedBy", "offline_engine"),
+            approval_status,
+            now
+        ))
+    except Exception:
+        # Backward compatibility if table has gemini_model column
+        cursor.execute("""
+        INSERT INTO generation_metadata
+        (chapter_id, file_hash, cache_key, gemini_model, generation_status, generation_date)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """, (
+            chapter_id,
+            file_hash,
+            cache_key,
+            lesson_dict.get("generatedBy", "offline_engine"),
+            approval_status,
+            now
+        ))
 
     conn.commit()
     conn.close()

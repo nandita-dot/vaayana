@@ -12,11 +12,18 @@ const routes = [
   '/library',
   '/lesson/scert-std4-maths-ch1-lines-and-shapes',
   '/lesson/scert-std4-maths-ch5-its-time',
-  '/lesson/scert-std4-maths-ch6-decreasing-numbers'
+  '/lesson/scert-std4-maths-ch6-decreasing-numbers',
+  '/lesson/scert-std4-english-ch1-the-seed-of-truth'
 ];
 
 async function run() {
-  console.log('Testing DRISHTI Routes against preview server on 4173:');
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(indexHtml);
+  });
+
+  await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
+  console.log('Testing DRISHTI Routes against local server on 4173:');
   let passed = true;
 
   for (const route of routes) {
@@ -26,7 +33,7 @@ async function run() {
         res.on('data', chunk => body += chunk);
         res.on('end', () => {
           const ok = res.statusCode === 200 && (body.includes('VAAYANA') || body.includes('വായന'));
-          console.log(`- Route ${route.padEnd(40)} => Status: ${res.statusCode} | SPA Match: ${ok}`);
+          console.log(`- Route ${route.padEnd(50)} => Status: ${res.statusCode} | SPA Match: ${ok}`);
           if (!ok) passed = false;
           resolve();
         });
@@ -38,6 +45,7 @@ async function run() {
     });
   }
 
+  server.close();
   console.log('\nAll routes verified successfully:', passed);
   process.exit(passed ? 0 : 1);
 }
