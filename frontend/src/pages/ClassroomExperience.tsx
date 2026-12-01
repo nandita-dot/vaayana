@@ -42,15 +42,15 @@ import { BackwatersExplorer } from '../components/activities/BackwatersExplorer'
 import { EducationalVideo } from '../components/EducationalVideo';
 import { ChapterTransition } from '../components/animations/ChapterTransition';
 import { SoundControl } from '../components/SoundControl';
-import { 
-  Sparkles, 
-  Tv, 
+import {
+  Sparkles,
+  Tv,
   BookOpen,
-  Maximize2, 
-  Minimize2, 
-  TreePine, 
-  Compass, 
-  Calculator, 
+  Maximize2,
+  Minimize2,
+  TreePine,
+  Compass,
+  Calculator,
   ArrowRight,
   PieChart,
   Gamepad2,
@@ -110,46 +110,46 @@ export const ClassroomExperience: React.FC = () => {
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
+      document.documentElement.requestFullscreen().catch(() => { });
       setIsFullscreen(true);
     } else {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
       setIsFullscreen(false);
     }
   };
 
   const subjectPills = [
-    { 
-      id: 'all', 
-      titleEn: 'All Subjects', 
-      titleMl: 'എല്ലാ വിഷയങ്ങളും', 
+    {
+      id: 'all',
+      titleEn: 'All Subjects',
+      titleMl: 'എല്ലാ വിഷയങ്ങളും',
       icon: Layers,
-      activeClass: 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md border-violet-400/40'
+      activeClass: 'bg-[#F4EEDC] text-[#172D2A] border-[#CFC6B0]'
     },
-    { 
-      id: 'Mathematics', 
-      titleEn: 'Mathematics', 
-      titleMl: 'ഗണിതം (ക്ലാസ്സ് 4)', 
+    {
+      id: 'Mathematics',
+      titleEn: 'Mathematics',
+      titleMl: 'ഗണിതം (ക്ലാസ്സ് 4)',
       icon: Calculator,
-      activeClass: 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md border-cyan-400/40'
+      activeClass: 'bg-[#E99A83] text-[#172D2A] border-[#E99A83]'
     },
-    { 
-      id: 'Environmental Studies', 
-      titleEn: 'Environmental Studies (EVS)', 
-      titleMl: 'പരിസരപഠനം (ക്ലാസ്സ് 4)', 
+    {
+      id: 'Environmental Studies',
+      titleEn: 'Environmental Studies (EVS)',
+      titleMl: 'പരിസരപഠനം (ക്ലാസ്സ് 4)',
       icon: TreePine,
-      activeClass: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md border-emerald-400/40'
+      activeClass: 'bg-[#9BC9AE] text-[#172D2A] border-[#9BC9AE]'
     },
-    { 
-      id: 'English', 
-      titleEn: 'English', 
-      titleMl: 'ഇംഗ്ലീഷ് (ക്ലാസ്സ് 4)', 
+    {
+      id: 'English',
+      titleEn: 'English',
+      titleMl: 'ഇംഗ്ലീഷ് (ക്ലാസ്സ് 4)',
       icon: BookOpen,
-      activeClass: 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-md border-amber-400/40'
+      activeClass: 'bg-[#EBCB78] text-[#172D2A] border-[#EBCB78]'
     },
   ];
 
-  const filteredLessons = lessons.filter(l => 
+  const filteredLessons = lessons.filter(l =>
     !isUnwantedChapter(l) &&
     l.approvalStatus !== 'draft' &&
     (activeSubject === 'all' || l.subject === activeSubject)
@@ -194,229 +194,173 @@ export const ClassroomExperience: React.FC = () => {
     <div className="space-y-10">
       {/* Section A: Mathematics Playgrounds */}
       <div className="space-y-4">
-        <div className="flex items-center gap-2.5 px-1">
-          <div className="w-8 h-8 rounded-xl bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 flex items-center justify-center font-bold">
-            <Calculator className="w-4 h-4" />
+        <div className="flex items-center gap-3 px-1">
+          <div className="w-9 h-9 rounded-xl bg-[#FBE6DF] text-[#592316] border border-[#E99A83] flex items-center justify-center font-bold">
+            <Calculator className="w-5 h-5" />
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-white">
+          <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#F4EEDC]">
             {language === 'ml' ? 'ഗണിത സംവേദനാത്മക കളിക്കളങ്ങൾ' : 'Mathematics Playgrounds & Manipulatives'}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          
-          {/* Activity 1: Lines, Shapes & Geoboard */}
-          <div 
-            onClick={() => setActiveModalActivity('shapes')}
-            className="p-5 rounded-2xl bg-[#0F1424] border border-cyan-500/30 hover:border-cyan-400 shadow-md hover:shadow-lg cursor-pointer flex flex-col justify-between group active:scale-[0.99] transition-all"
-          >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 flex items-center justify-center font-bold shadow-xs group-hover:scale-105 transition-transform">
-                <PieChart className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-200 bg-cyan-950/90 border border-cyan-500/40 px-2.5 py-0.5 rounded-full">
-                  Maths • Ch 1
-                </span>
-                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors mt-2 font-malayalam">
-                  {language === 'ml' ? 'വരകളും രൂപങ്ങളും' : 'Lines & Shapes Explorer'}
-                </h3>
-                <p className="text-xs text-slate-200 mt-1 leading-relaxed line-clamp-2">
-                  {language === 'ml' ? 'വൃത്തം, ത്രികോണം, ചതുരം, ജിയോബോർഡ്, 3D രൂപങ്ങൾ.' : 'Circles, triangles, rectangles, digital geoboard & 3D solids.'}
-                </p>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              id: 'shapes',
+              icon: PieChart,
+              tag: 'Maths • Ch 1',
+              titleMl: 'വരകളും രൂപങ്ങളും',
+              titleEn: 'Lines & Shapes Explorer',
+              descMl: 'വൃത്തം, ത്രികോണം, ചതുരം, ജിയോബോർഡ്, 3D രൂപങ്ങൾ.',
+              descEn: 'Circles, triangles, rectangles, digital geoboard & 3D solids.',
+              ctaMl: 'തുടങ്ങുക ➔',
+              ctaEn: 'Play Activity ➔'
+            },
+            {
+              id: 'abacus',
+              icon: Calculator,
+              tag: 'Maths • Ch 2',
+              titleMl: 'അബാക്കസ് സിമുലേറ്റർ (Open Abacus)',
+              titleEn: 'Open Abacus (Simulator)',
+              descMl: 'ആയിരങ്ങൾ, നൂറുകൾ, പത്തുകൾ, ഒന്നുകൾ മണികൾ നിരത്തി 1000 വരെയുള്ള സ്ഥാനവില.',
+              descEn: 'Interactive 4-column abacus with movable beads up to 1000.',
+              ctaMl: 'അബാക്കസ് തുറക്കുക ➔',
+              ctaEn: 'Open Abacus ➔'
+            },
+            {
+              id: 'clock',
+              icon: Clock,
+              tag: 'Maths • Ch 3',
+              titleMl: 'ഘടികാരം (Open Interactive Clock)',
+              titleEn: 'Open Interactive Clock',
+              descMl: 'മണിക്കൂർ, മിനിറ്റ് സൂചികൾ തിരിച്ച് ഡിജിറ്റൽ സമയവും മലയാള സമയ പ്രയോഗങ്ങളും.',
+              descEn: 'Drag clock hands 1-12 with live synchronized digital time.',
+              ctaMl: 'ക്ലോക്ക് തുറക്കുക ➔',
+              ctaEn: 'Open Interactive Clock ➔'
+            },
+            {
+              id: 'dwani_door',
+              icon: CloudRain,
+              tag: 'Maths • Ch 4',
+              titleMl: 'ധ്വനിയുടെ മാന്ത്രിക വാതിൽ',
+              titleEn: "Dwani's Magic Door",
+              descMl: 'കൂട്ടുമ്പോൾ 1000 ആകുന്ന സംഖ്യാ ജോടികൾ കൊണ്ട് വാതിൽ തുറക്കാം.',
+              descEn: 'Unlock the magical temple door with pairs summing to 1000.',
+              ctaMl: 'തുടങ്ങുക ➔',
+              ctaEn: 'Play Activity ➔'
+            }
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                type="button"
+                key={item.id}
+                onClick={() => setActiveModalActivity(item.id)}
+                className="text-left p-5 rounded-2xl bg-[#20252C] border border-[#3D4652] hover:border-[#E99A83] cursor-pointer flex flex-col justify-between group transition-colors"
+              >
+                <div className="space-y-3">
+                  <div className="w-11 h-11 rounded-xl bg-[#2B323B] text-[#E99A83] border border-[#3D4652] flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#592316] bg-[#FBE6DF] border border-[#E99A83] px-2.5 py-0.5 rounded-md inline-block">
+                      {item.tag}
+                    </span>
+                    <h3 className={`text-lg font-bold text-[#F4EEDC] group-hover:text-[#E99A83] transition-colors mt-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+                      {language === 'ml' ? item.titleMl : item.titleEn}
+                    </h3>
+                    <p className="text-sm text-[#C5C9C3] mt-1 leading-relaxed line-clamp-2">
+                      {language === 'ml' ? item.descMl : item.descEn}
+                    </p>
+                  </div>
+                </div>
 
-            <div className="pt-4 flex items-center justify-between text-xs font-bold text-cyan-300 border-t border-cyan-500/20 mt-4">
-              <span>{language === 'ml' ? 'തുടങ്ങുക' : 'Play Activity'}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-cyan-300" />
-            </div>
-          </div>
-
-          {/* Activity 2: Toto 9999 & Abacus */}
-          <div 
-            onClick={() => setActiveModalActivity('abacus')}
-            className="p-5 rounded-2xl bg-[#0F1424] border border-cyan-500/30 hover:border-cyan-400 shadow-md hover:shadow-lg cursor-pointer flex flex-col justify-between group active:scale-[0.99] transition-all"
-          >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 flex items-center justify-center font-bold shadow-xs group-hover:scale-105 transition-transform">
-                <Calculator className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-200 bg-cyan-950/90 border border-cyan-500/40 px-2.5 py-0.5 rounded-full">
-                  Maths • Ch 2
-                </span>
-                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors mt-2 font-malayalam">
-                  {language === 'ml' ? 'അബാക്കസ് സിമുലേറ്റർ (Open Abacus)' : 'Open Abacus (Simulator)'}
-                </h3>
-                <p className="text-xs text-slate-200 mt-1 leading-relaxed line-clamp-2">
-                  {language === 'ml' ? 'ആയിരങ്ങൾ, നൂറുകൾ, പത്തുകൾ, ഒന്നുകൾ മണികൾ നിരത്തി 1000 വരെയുള്ള സ്ഥാനവില.' : 'Interactive 4-column abacus with movable beads up to 1000.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-4 flex items-center justify-between text-xs font-bold text-cyan-300 border-t border-cyan-500/20 mt-4">
-              <span>{language === 'ml' ? 'അബാക്കസ് തുറക്കുക ➔' : 'Open Abacus ➔'}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-cyan-300" />
-            </div>
-          </div>
-
-          {/* Activity 3: Interactive Clock */}
-          <div 
-            onClick={() => setActiveModalActivity('clock')}
-            className="p-5 rounded-2xl bg-[#0F1424] border border-cyan-500/30 hover:border-cyan-400 shadow-md hover:shadow-lg cursor-pointer flex flex-col justify-between group active:scale-[0.99] transition-all"
-          >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 flex items-center justify-center font-bold shadow-xs group-hover:scale-105 transition-transform">
-                <Clock className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-200 bg-cyan-950/90 border border-cyan-500/40 px-2.5 py-0.5 rounded-full">
-                  Maths • Ch 3
-                </span>
-                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors mt-2 font-malayalam">
-                  {language === 'ml' ? 'ഘടികാരം (Open Interactive Clock)' : 'Open Interactive Clock'}
-                </h3>
-                <p className="text-xs text-slate-200 mt-1 leading-relaxed line-clamp-2">
-                  {language === 'ml' ? 'മണിക്കൂർ, മിനിറ്റ് സൂചികൾ തിരിച്ച് ഡിജിറ്റൽ സമയവും മലയാള സമയ പ്രയോഗങ്ങളും.' : 'Drag clock hands 1-12 with live synchronized digital time.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-4 flex items-center justify-between text-xs font-bold text-cyan-300 border-t border-cyan-500/20 mt-4">
-              <span>{language === 'ml' ? 'ക്ലോക്ക് തുറക്കുക ➔' : 'Open Interactive Clock ➔'}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-cyan-300" />
-            </div>
-          </div>
-
-          {/* Activity 4: Dwani's Magical Door */}
-          <div 
-            onClick={() => setActiveModalActivity('dwani_door')}
-            className="p-5 rounded-2xl bg-[#0F1424] border border-cyan-500/30 hover:border-cyan-400 shadow-md hover:shadow-lg cursor-pointer flex flex-col justify-between group active:scale-[0.99] transition-all"
-          >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 flex items-center justify-center font-bold shadow-xs group-hover:scale-105 transition-transform">
-                <CloudRain className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-200 bg-cyan-950/90 border border-cyan-500/40 px-2.5 py-0.5 rounded-full">
-                  Maths • Ch 4
-                </span>
-                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors mt-2 font-malayalam">
-                  {language === 'ml' ? 'ധ്വനിയുടെ മാന്ത്രിക വാതിൽ' : "Dwani's Magic Door"}
-                </h3>
-                <p className="text-xs text-slate-200 mt-1 leading-relaxed line-clamp-2">
-                  {language === 'ml' ? 'കൂട്ടുമ്പോൾ 1000 ആകുന്ന സംഖ്യാ ജോടികൾ കൊണ്ട് വാതിൽ തുറക്കാം.' : 'Unlock the magical temple door with pairs summing to 1000.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-4 flex items-center justify-between text-xs font-bold text-cyan-300 border-t border-cyan-500/20 mt-4">
-              <span>{language === 'ml' ? 'തുടങ്ങുക' : 'Play Activity'}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-cyan-300" />
-            </div>
-          </div>
-
+                <div className="pt-4 flex items-center justify-between text-xs sm:text-sm font-bold text-[#E99A83] border-t border-[#3D4652] mt-4">
+                  <span>{language === 'ml' ? item.ctaMl : item.ctaEn}</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Section B: Environmental Studies (EVS) Playgrounds */}
       <div className="space-y-4 pt-2">
-        <div className="flex items-center gap-2.5 px-1">
-          <div className="w-8 h-8 rounded-xl bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold">
-            <TreePine className="w-4 h-4" />
+        <div className="flex items-center gap-3 px-1">
+          <div className="w-9 h-9 rounded-xl bg-[#E2F1E8] text-[#143326] border border-[#9BC9AE] flex items-center justify-center font-bold">
+            <TreePine className="w-5 h-5" />
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-white">
+          <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#F4EEDC]">
             {language === 'ml' ? 'പരിസരപഠന ശാസ്ത്ര പരീക്ഷണശാല' : 'Environmental Studies (EVS) Explorers'}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          
-          {/* Activity 5: EVS Ch 1 - Solid, Liquid or Gas? */}
-          <div 
-            onClick={() => setActiveModalActivity('evs_states_classifier')}
-            className="p-5 rounded-2xl bg-[#0F1424] border border-emerald-500/30 hover:border-emerald-400 shadow-md hover:shadow-lg cursor-pointer flex flex-col justify-between group active:scale-[0.99] transition-all"
-          >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold shadow-xs text-xl group-hover:scale-105 transition-transform">
-                🧊
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[
+            {
+              id: 'evs_states_classifier',
+              emoji: '🧊',
+              tag: 'EVS • Ch 1',
+              titleMl: 'ഖരമോ, ദ്രാവകമോ, വാതകമോ?',
+              titleEn: 'Solid, Liquid or Gas?',
+              descMl: 'നിത്യജീവിതത്തിലെ വസ്തുക്കളെ അവസ്ഥ അനുസരിച്ച് തരംതിരിക്കാം.',
+              descEn: 'Interactive drag-and-drop states of matter classifier for Grade 4.',
+              ctaMl: 'തുടങ്ങുക ➔',
+              ctaEn: 'Play Activity ➔'
+            },
+            {
+              id: 'evs_solar_system',
+              emoji: '🪐',
+              tag: 'EVS • Ch 2',
+              titleMl: 'സൗരയൂഥ പര്യവേക്ഷണം',
+              titleEn: 'Solar System 3D Explorer',
+              descMl: 'സൂര്യനും 8 ഗ്രഹങ്ങളും ഉപഗ്രഹങ്ങളും അവയുടെ ഭ്രമണപഥങ്ങളും.',
+              descEn: 'Orbiting planets, comparative sizes, and distance from the Sun.',
+              ctaMl: 'സൗരയൂഥം തുറക്കുക ➔',
+              ctaEn: 'Explore Planets ➔'
+            },
+            {
+              id: 'evs_kerala_geography',
+              emoji: '🗺️',
+              tag: 'EVS • Ch 3',
+              titleMl: 'കേരളത്തിലെ നദികളും കായലുകളും',
+              titleEn: 'Kerala Rivers & Waters',
+              descMl: 'പെരിയാർ, ഭാരതപ്പുഴ തുടങ്ങിയ 44 നദികളും കായലുകളും.',
+              descEn: 'Interactive geography exploration of 44 rivers and backwaters.',
+              ctaMl: 'ഭൂപടം തുറക്കുക ➔',
+              ctaEn: 'Explore Rivers ➔'
+            }
+          ].map((item) => (
+            <button
+              type="button"
+              key={item.id}
+              onClick={() => setActiveModalActivity(item.id)}
+              className="text-left p-5 rounded-2xl bg-[#20252C] border border-[#3D4652] hover:border-[#9BC9AE] cursor-pointer flex flex-col justify-between group transition-colors"
+            >
+              <div className="space-y-3">
+                <div className="w-11 h-11 rounded-xl bg-[#2B323B] border border-[#3D4652] flex items-center justify-center text-xl">
+                  {item.emoji}
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#143326] bg-[#E2F1E8] border border-[#9BC9AE] px-2.5 py-0.5 rounded-md inline-block">
+                    {item.tag}
+                  </span>
+                  <h3 className={`text-lg font-bold text-[#F4EEDC] group-hover:text-[#9BC9AE] transition-colors mt-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+                    {language === 'ml' ? item.titleMl : item.titleEn}
+                  </h3>
+                  <p className="text-sm text-[#C5C9C3] mt-1 leading-relaxed line-clamp-2">
+                    {language === 'ml' ? item.descMl : item.descEn}
+                  </p>
+                </div>
               </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-200 bg-emerald-950/90 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">
-                  EVS • Ch 1
-                </span>
-                <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors mt-2 font-malayalam">
-                  {language === 'ml' ? 'ഖരമോ, ദ്രാവകമോ, വാതകമോ?' : 'Solid, Liquid or Gas?'}
-                </h3>
-                <p className="text-xs text-slate-200 mt-1 leading-relaxed line-clamp-2">
-                  {language === 'ml' ? 'നിത്യജീവിതത്തിലെ വസ്തുക്കളെ അവസ്ഥ അനുസരിച്ച് തരംതിരിക്കാം.' : 'Interactive drag-and-drop states of matter classifier for Grade 4.'}
-                </p>
+
+              <div className="pt-4 flex items-center justify-between text-xs sm:text-sm font-bold text-[#9BC9AE] border-t border-[#3D4652] mt-4">
+                <span>{language === 'ml' ? item.ctaMl : item.ctaEn}</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
-            </div>
-
-            <div className="pt-4 flex items-center justify-between text-xs font-bold text-emerald-300 border-t border-emerald-500/20 mt-4">
-              <span>{language === 'ml' ? 'തുടങ്ങുക' : 'Play Activity'}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-emerald-300" />
-            </div>
-          </div>
-
-          {/* Activity 6: EVS Ch 2 - Solar System */}
-          <div 
-            onClick={() => setActiveModalActivity('evs_solar_system')}
-            className="p-5 rounded-2xl bg-[#0F1424] border border-emerald-500/30 hover:border-emerald-400 shadow-md hover:shadow-lg cursor-pointer flex flex-col justify-between group active:scale-[0.99] transition-all"
-          >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold shadow-xs text-xl group-hover:scale-105 transition-transform">
-                🪐
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-200 bg-emerald-950/90 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">
-                  EVS • Ch 2
-                </span>
-                <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors mt-2 font-malayalam">
-                  {language === 'ml' ? 'സൗരയൂഥ പര്യവേക്ഷണം' : 'Solar System 3D Explorer'}
-                </h3>
-                <p className="text-xs text-slate-200 mt-1 leading-relaxed line-clamp-2">
-                  {language === 'ml' ? 'സൂര്യനും 8 ഗ്രഹങ്ങളും ഉപഗ്രഹങ്ങളും അവയുടെ ഭ്രമണപഥങ്ങളും.' : 'Orbiting planets, comparative sizes, and distance from the Sun.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-4 flex items-center justify-between text-xs font-bold text-emerald-300 border-t border-emerald-500/20 mt-4">
-              <span>{language === 'ml' ? 'സൗരയൂഥം തുറക്കുക ➔' : 'Explore Planets ➔'}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-emerald-300" />
-            </div>
-          </div>
-
-          {/* Activity 7: EVS Ch 3 - Kerala Rivers & Directions */}
-          <div 
-            onClick={() => setActiveModalActivity('evs_kerala_geography')}
-            className="p-5 rounded-2xl bg-[#0F1424] border border-emerald-500/30 hover:border-emerald-400 shadow-md hover:shadow-lg cursor-pointer flex flex-col justify-between group active:scale-[0.99] transition-all"
-          >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold shadow-xs text-xl group-hover:scale-105 transition-transform">
-                🗺️
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-200 bg-emerald-950/90 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">
-                  EVS • Ch 3
-                </span>
-                <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors mt-2 font-malayalam">
-                  {language === 'ml' ? 'കേരളത്തിലെ നദികളും കായലുകളും' : 'Kerala Rivers & Waters'}
-                </h3>
-                <p className="text-xs text-slate-200 mt-1 leading-relaxed line-clamp-2">
-                  {language === 'ml' ? 'പെരിയാർ, ഭാരതപ്പുഴ തുടങ്ങിയ 44 നദികളും കായലുകളും.' : 'Interactive geography exploration of 44 rivers and backwaters.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-4 flex items-center justify-between text-xs font-bold text-emerald-300 border-t border-emerald-500/20 mt-4">
-              <span>{language === 'ml' ? 'ഭൂപടം തുറക്കുക ➔' : 'Explore Rivers ➔'}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-emerald-300" />
-            </div>
-          </div>
-
+            </button>
+          ))}
         </div>
       </div>
     </div>
@@ -424,45 +368,46 @@ export const ClassroomExperience: React.FC = () => {
 
   return (
     <div className="space-y-8 py-4 sm:py-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      {/* Top Smartboard Command Deck */}
-      <div className="bg-[#0D1224] border border-white/10 p-4 sm:p-5 rounded-2xl shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-violet-600/30 text-violet-300 border border-violet-500/30 flex items-center justify-center font-black shrink-0">
-            <Orbit className="w-6 h-6 text-cyan-300" />
+
+      {/* Top Classroom Command Header */}
+      <div className="bg-[#20252C] border border-[#3D4652] p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-[#203B35] text-[#EBCB78] border border-[#31544C] flex items-center justify-center shrink-0">
+            <Orbit className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-lg sm:text-xl font-black text-white tracking-tight flex items-center gap-2">
-              <span>{language === 'ml' ? 'സ്മാർട്ട് ക്ലാസ്സ്‌റൂം ഹബ്ബ്' : 'Smartboard Classroom Hub'}</span>
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+            <h1 className="text-xl sm:text-2xl font-serif font-semibold text-[#F4EEDC] tracking-tight flex items-center gap-2.5">
+              <span className={language === 'ml' ? 'font-malayalam font-bold' : ''}>
+                {language === 'ml' ? 'ക്ലാസ്സ്‌റൂം ഹബ്ബ്' : 'Classroom Hub'}
+              </span>
+              <span className="w-2 h-2 rounded-full bg-[#9BC9AE]" />
             </h1>
-            <p className="text-xs text-slate-300 font-medium">
-              {language === 'ml' ? 'കേരള സിലബസ് ക്ലാസ്സ് 4 സ്മാർട്ട്ബോർഡ് അധ്യാപന സഹായി' : 'Kerala SCERT Class 4 Smartboard Teaching Assistant'}
+            <p className="text-sm text-[#C5C9C3] font-medium">
+              {language === 'ml' ? 'കേരള സിലബസ് നാലാം ക്ലാസ്സ് പാഠങ്ങൾ' : 'Kerala SCERT Class 4 Subjects & Interactive Activities'}
             </p>
           </div>
         </div>
 
-        {/* Audio Controls, Airplane Preview and Fullscreen */}
-        <div className="flex items-center gap-2.5 self-end sm:self-auto">
-          {/* Chapter Completion Flight Preview Button */}
+        {/* Audio Controls, Celebration Preview & Fullscreen */}
+        <div className="flex flex-wrap items-center gap-2.5 self-end sm:self-auto">
           <button
             onClick={() => setIsChapterPreviewOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#141A30] hover:bg-[#1C2546] text-[#F1F4FF] border border-white/10 font-bold text-xs transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#2B323B] hover:bg-[#353D48] text-[#F4EEDC] border border-[#3D4652] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
             title="Preview Chapter Completion Airplane Animation"
           >
-            <Plane className="w-4 h-4 text-amber-300" />
+            <Plane className="w-4 h-4 text-[#EBCB78]" />
             <span className="hidden md:inline">
-              {language === 'ml' ? 'വിമാനം കാണുക (Preview)' : 'Preview Flight'}
+              {language === 'ml' ? 'വിമാനം കാണുക' : 'Flight Preview'}
             </span>
           </button>
 
           <SoundControl />
-          
+
           <button
             onClick={toggleFullscreen}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#141A30] hover:bg-[#1C2546] border border-white/10 text-[#F1F4FF] font-bold text-xs transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#2B323B] hover:bg-[#353D48] border border-[#3D4652] text-[#F4EEDC] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
           >
-            {isFullscreen ? <Minimize2 className="w-4 h-4 text-cyan-300" /> : <Maximize2 className="w-4 h-4 text-cyan-300" />}
+            {isFullscreen ? <Minimize2 className="w-4 h-4 text-[#9BC9AE]" /> : <Maximize2 className="w-4 h-4 text-[#9BC9AE]" />}
             <span className="hidden sm:inline">
               {isFullscreen ? t('exitFullscreen') : t('fullscreen')}
             </span>
@@ -474,16 +419,15 @@ export const ClassroomExperience: React.FC = () => {
           THE DUAL SECTION SELECTOR (Subjects is Primary & First) - Hidden on English
          ========================================================================= */}
       {activeSubject !== 'English' && (
-        <div className="grid grid-cols-2 gap-2 p-1.5 bg-[#0B0F1E] border border-white/10 rounded-2xl shadow-sm">
+        <div className="grid grid-cols-2 gap-2 p-1.5 bg-[#20252C] border border-[#3D4652] rounded-xl">
           <button
             onClick={() => setActiveTab('subjects')}
-            className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer ${
-              activeTab === 'subjects'
-                ? 'bg-violet-600 text-white shadow-md border border-violet-400/40'
-                : 'text-slate-300 hover:text-white hover:bg-white/05'
-            }`}
+            className={`flex items-center justify-center gap-2.5 min-h-[48px] px-4 rounded-lg font-bold text-sm sm:text-base transition-colors cursor-pointer ${activeTab === 'subjects'
+              ? 'bg-[#B9A4E8] text-[#172D2A]'
+              : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
+              }`}
           >
-            <BookOpen className="w-5 h-5 text-cyan-300" />
+            <BookOpen className={`w-5 h-5 ${activeTab === 'subjects' ? 'text-[#172D2A]' : 'text-[#EBCB78]'}`} />
             <span className={language === 'ml' ? 'font-malayalam' : ''}>
               {language === 'ml' ? '1. പാഠപുസ്തക വിഷയങ്ങൾ (Subjects)' : '1. Subjects & Chapters'}
             </span>
@@ -491,13 +435,12 @@ export const ClassroomExperience: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('playgrounds')}
-            className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer ${
-              activeTab === 'playgrounds'
-                ? 'bg-violet-600 text-white shadow-md border border-violet-400/40'
-                : 'text-slate-300 hover:text-white hover:bg-white/05'
-            }`}
+            className={`flex items-center justify-center gap-2.5 min-h-[48px] px-4 rounded-lg font-bold text-sm sm:text-base transition-colors cursor-pointer ${activeTab === 'playgrounds'
+              ? 'bg-[#B9A4E8] text-[#172D2A]'
+              : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
+              }`}
           >
-            <Gamepad2 className="w-5 h-5 text-emerald-300" />
+            <Gamepad2 className={`w-5 h-5 ${activeTab === 'playgrounds' ? 'text-[#172D2A]' : 'text-[#9BC9AE]'}`} />
             <span className={language === 'ml' ? 'font-malayalam' : ''}>
               {language === 'ml' ? '2. കളിക്കളങ്ങൾ (Playgrounds)' : '2. Interactive Playgrounds'}
             </span>
@@ -530,13 +473,12 @@ export const ClassroomExperience: React.FC = () => {
                       setActiveTab('subjects');
                     }
                   }}
-                  className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all active:scale-95 cursor-pointer border ${
-                    isActive
-                      ? subj.activeClass
-                      : 'bg-[#0F1424] border-white/10 text-slate-200 hover:text-white hover:bg-white/05'
-                  }`}
+                  className={`flex items-center gap-2.5 px-4 min-h-[44px] rounded-xl font-bold text-sm transition-colors cursor-pointer border ${isActive
+                    ? subj.activeClass
+                    : 'bg-[#20252C] border-[#3D4652] text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
+                    }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4 shrink-0" />
                   <span className={language === 'ml' ? 'font-malayalam' : ''}>
                     {language === 'ml' ? subj.titleMl : subj.titleEn}
                   </span>
@@ -545,42 +487,78 @@ export const ClassroomExperience: React.FC = () => {
             })}
           </div>
 
+          {/* English Kalari Studio Catalogue Banner */}
+          {activeSubject === 'English' && (
+            <div className="bg-[#F4EEDC] text-[#172D2A] rounded-2xl border border-[#CFC6B0] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#FAF1D6] text-[#4A3809] border border-[#EBCB78] inline-block">
+                  Kalari Reading Studio
+                </span>
+                <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#172D2A]">
+                  {language === 'ml' ? 'ഇംഗ്ലീഷ് കഥകളും കവിതകളും' : 'Class 4 English Readers — Stories & Poems'}
+                </h2>
+                <p className="text-sm text-[#4A5954]">
+                  {language === 'ml'
+                    ? 'ഓരോ പാഠവും തുറക്കുമ്പോൾ വായന, ഉച്ചാരണം, ചിത്രങ്ങളുള്ള പദകോശം എന്നിവ നേരിട്ട് ലഭിക്കും.'
+                    : 'Every chapter opens directly in Kalari with section-by-section reading, pronunciation, and illustrated vocabulary.'}
+                </p>
+              </div>
+              <span className="text-sm font-bold text-[#172D2A] bg-[#EAE2CC] border border-[#CFC6B0] px-4 py-2 rounded-xl shrink-0">
+                {filteredLessons.length} {language === 'ml' ? 'പാഠങ്ങൾ' : 'Chapters'}
+              </span>
+            </div>
+          )}
+
           {/* Classroom Lesson Cards Grid */}
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg sm:text-xl font-black text-white">
-                {language === 'ml' ? 'ക്ലാസ്സുകൾ അവതരിപ്പിക്കാൻ തയ്യാറായ പാഠങ്ങൾ' : 'Approved Lessons Ready for Smartboard'}
+          <div className="space-y-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#F4EEDC]">
+                {activeSubject === 'English'
+                  ? (language === 'ml' ? 'ഇംഗ്ലീഷ് യൂണിറ്റുകൾ' : 'English Reading Catalogue')
+                  : (language === 'ml' ? 'ക്ലാസ്സുകൾ അവതരിപ്പിക്കാൻ തയ്യാറായ പാഠങ്ങൾ' : 'Approved Lessons Ready for Classroom')}
               </h2>
-              <span className="text-xs text-indigo-300 font-semibold px-3 py-1 rounded-full bg-[#0F1424] border border-white/10">
+              <span className="text-xs sm:text-sm text-[#172D2A] font-bold px-3.5 py-1 rounded-lg bg-[#F4EEDC] border border-[#CFC6B0] shrink-0">
                 {filteredLessons.length} {language === 'ml' ? 'പാഠങ്ങൾ' : 'lessons'}
               </span>
             </div>
 
             {filteredLessons.length === 0 ? (
-              <div className="bg-[#0F1424] p-12 rounded-2xl border border-dashed border-white/15 text-center space-y-4">
-                <Tv className="w-12 h-12 text-indigo-400 mx-auto" />
-                <p className="text-indigo-200 font-medium">{t('noLessonsFound')}</p>
+              <div className="bg-[#203B35] p-12 rounded-2xl border border-dashed border-[#31544C] text-center space-y-4">
+                <Tv className="w-12 h-12 text-[#9BC9AE] mx-auto" />
+                <p className="text-[#F4EEDC] text-base font-medium">{t('noLessonsFound')}</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredLessons.map((lesson) => {
                   const title = language === 'ml' ? lesson.titleMl : lesson.titleEn;
                   const desc = language === 'ml' ? lesson.descriptionMl : lesson.descriptionEn;
                   const isMath = lesson.subject.toLowerCase().includes('math');
                   const isEVS = lesson.subject.toLowerCase().includes('env') || lesson.subject.toLowerCase().includes('evs');
 
-                  const themeBorder = isMath ? 'border-cyan-500/30 hover:border-cyan-400' : isEVS ? 'border-emerald-500/30 hover:border-emerald-400' : 'border-amber-500/30 hover:border-amber-400';
-                  const badgeColor = isMath ? 'bg-cyan-950/80 text-cyan-200 border-cyan-500/40' : isEVS ? 'bg-emerald-950/80 text-emerald-200 border-emerald-500/40' : 'bg-amber-950/80 text-amber-200 border-amber-500/40';
-                  const btnGradient = isMath ? 'bg-cyan-600 hover:bg-cyan-500' : isEVS ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-amber-600 hover:bg-amber-500';
+                  const themeBorder = isMath
+                    ? 'border-[#31544C] hover:border-[#E99A83]'
+                    : isEVS
+                      ? 'border-[#31544C] hover:border-[#9BC9AE]'
+                      : 'border-[#31544C] hover:border-[#EBCB78]';
+                  const badgeColor = isMath
+                    ? 'bg-[#FBE6DF] text-[#592316] border-[#E99A83]'
+                    : isEVS
+                      ? 'bg-[#E2F1E8] text-[#143326] border-[#9BC9AE]'
+                      : 'bg-[#FAF1D6] text-[#4A3809] border-[#EBCB78]';
+                  const btnColor = isMath
+                    ? 'bg-[#E99A83] hover:bg-[#EEA995] text-[#172D2A]'
+                    : isEVS
+                      ? 'bg-[#9BC9AE] hover:bg-[#ACD3BC] text-[#172D2A]'
+                      : 'bg-[#EBCB78] hover:bg-[#F0D58D] text-[#172D2A]';
 
                   return (
                     <div
                       key={lesson.id}
-                      className={`bg-[#0F1424] rounded-2xl border ${themeBorder} shadow-md hover:shadow-lg flex flex-col justify-between p-5 group transition-all overflow-hidden`}
+                      className={`bg-[#203B35] rounded-2xl border ${themeBorder} shadow-darkCard flex flex-col justify-between p-5 sm:p-6 group transition-colors overflow-hidden`}
                     >
                       <div className="space-y-4">
-                        {/* Chapter 2D Vector Vignette with Topic-Specific Illustration */}
-                        <div className="w-full h-32 rounded-xl bg-[#070A14] border border-white/08 p-2 flex items-center justify-center overflow-hidden relative shadow-inner">
+                        {/* Chapter 2D Vector Vignette */}
+                        <div className="w-full h-36 rounded-xl bg-[#172D2A] border border-[#31544C] p-2.5 flex items-center justify-center overflow-hidden relative">
                           <ChapterIllustration2D
                             topic={lesson.subject}
                             chapterTitle={`${lesson.titleEn} ${lesson.chapter}`}
@@ -590,28 +568,27 @@ export const ClassroomExperience: React.FC = () => {
 
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between text-xs gap-2">
-                            <span className={`px-2.5 py-0.5 rounded-full font-bold text-[11px] border ${badgeColor}`}>
-                              {lesson.subject}
+                            <span className={`px-2.5 py-0.5 rounded-md font-bold text-xs border ${badgeColor}`}>
+                              {lesson.subject === 'Environmental Studies' ? 'EVS' : lesson.subject}
                             </span>
-                            <span className="font-bold text-slate-300 text-xs truncate">
-                              {lesson.unit ? `Unit: ${lesson.unit}` : (lesson.grade || 'Class 4')}
+                            <span className="font-semibold text-[#C5C9C3] text-xs sm:text-sm truncate">
+                              {lesson.unit ? lesson.unit : (lesson.grade || 'Class 4')}
                             </span>
                           </div>
 
                           {lesson.unit && (
-                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-amber-300">
-                              <span>{lesson.unit}</span>
-                              {lesson.lessonNumber && <span>• Lesson {lesson.lessonNumber}</span>}
+                            <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#EBCB78]">
+                              {lesson.lessonNumber && <span>Lesson {lesson.lessonNumber}</span>}
                               {lesson.lessonType && <span>• {lesson.lessonType}</span>}
-                              {lesson.author && <span className="text-emerald-300">• by {lesson.author}</span>}
+                              {lesson.author && <span className="text-[#9BC9AE]">• {lesson.author}</span>}
                             </div>
                           )}
 
-                          <h3 className={`text-base sm:text-lg font-bold text-white group-hover:text-white transition-colors line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+                          <h3 className={`text-lg sm:text-xl font-bold text-[#F4EEDC] leading-snug line-clamp-2 ${language === 'ml' ? 'font-malayalam' : 'font-serif'}`}>
                             {title}
                           </h3>
 
-                          <p className={`text-xs text-slate-200 leading-relaxed line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+                          <p className={`text-sm text-[#C5C9C3] leading-relaxed line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
                             {desc}
                           </p>
                         </div>
@@ -620,13 +597,13 @@ export const ClassroomExperience: React.FC = () => {
                       <div className="pt-5">
                         <button
                           onClick={() => navigate(`/lesson/${lesson.id}`)}
-                          className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl ${btnGradient} text-white font-bold text-sm shadow-md transition-all active:scale-[0.99] cursor-pointer`}
+                          className={`w-full flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl ${btnColor} font-extrabold text-sm sm:text-base transition-colors cursor-pointer`}
                         >
-                          <Play className="w-4 h-4 fill-white text-white" />
+                          <Play className="w-4 h-4 fill-current" />
                           <span>
                             {lesson.subject === 'English'
-                              ? (language === 'ml' ? 'കളരി വായന ആരംഭിക്കുക' : 'Launch Kalari Reading Studio')
-                              : (language === 'ml' ? 'സ്മാർട്ട് ക്ലാസ്സ് ആരംഭിക്കുക' : 'Launch Classroom Mode')}
+                              ? (language === 'ml' ? 'കളരി വായന ആരംഭിക്കുക' : 'Open Kalari Studio')
+                              : (language === 'ml' ? 'പാഠം ആരംഭിക്കുക' : 'Open Lesson')}
                           </span>
                         </button>
                       </div>
@@ -643,26 +620,26 @@ export const ClassroomExperience: React.FC = () => {
               - Hidden on English: English uses the direct Seed of Truth -> Kalari flow
              ========================================================================= */}
           {activeSubject !== 'English' && (
-            <div className="pt-8 border-t border-white/10 space-y-6">
+            <div className="pt-10 border-t border-[#31544C] space-y-6">
               <div className="space-y-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <Gamepad2 className="w-6 h-6 text-emerald-300" />
-                      <h2 className="text-xl sm:text-2xl font-black text-white">
+                    <div className="flex items-center gap-2.5">
+                      <Gamepad2 className="w-6 h-6 text-[#9BC9AE]" />
+                      <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#F4EEDC]">
                         {language === 'ml' ? 'സംവേദനാത്മക കളിക്കളങ്ങൾ' : 'Interactive Learning Playgrounds'}
                       </h2>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                      {language === 'ml' 
-                        ? 'സ്മാർട്ട്ബോർഡിൽ നേരിട്ട് തൊട്ടുപഠിക്കാൻ രൂപകൽപ്പന ചെയ്ത ഉപകരണങ്ങൾ' 
+                    <p className="text-sm text-[#C5C9C3] mt-1">
+                      {language === 'ml'
+                        ? 'ക്ലാസ്സിൽ നേരിട്ട് ഉപയോഗിക്കാവുന്ന ഡിജിറ്റൽ പഠനോപകരണങ്ങൾ'
                         : 'Hands-on digital manipulatives and simulators for classroom demonstration'}
                     </p>
                   </div>
 
                   <button
                     onClick={() => setActiveTab('playgrounds')}
-                    className="px-4 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/30 text-white font-bold text-xs cursor-pointer transition-all shrink-0"
+                    className="px-4 min-h-[42px] rounded-xl bg-[#20252C] hover:bg-[#2B323B] border border-[#3D4652] text-[#F4EEDC] font-bold text-xs sm:text-sm cursor-pointer transition-colors shrink-0"
                   >
                     {language === 'ml' ? 'എല്ലാ കളിക്കളങ്ങളും കാണുക ➔' : 'View All Playgrounds ➔'}
                   </button>
@@ -687,20 +664,20 @@ export const ClassroomExperience: React.FC = () => {
           transition={{ duration: 0.2, ease: CALM_EASE }}
           className="space-y-6"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-                <Gamepad2 className="w-6 h-6 text-emerald-300" />
+              <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#F4EEDC] flex items-center gap-2.5">
+                <Gamepad2 className="w-6 h-6 text-[#9BC9AE]" />
                 <span>{language === 'ml' ? 'എല്ലാ സംവേദനാത്മക കളിക്കളങ്ങളും' : 'All Interactive Playgrounds'}</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                {language === 'ml' ? 'ടച്ച് സ്ക്രീനിനായി രൂപകൽപ്പന ചെയ്ത ഡിജിറ്റൽ പഠനോപകരണങ്ങൾ' : 'Direct interactive manipulatives engineered for smartboards'}
+              <p className="text-sm text-[#C5C9C3] mt-1">
+                {language === 'ml' ? 'ക്ലാസ്സ്‌റൂം പ്രൊജക്ടറിനായി രൂപകൽപ്പന ചെയ്ത പഠനോപകരണങ്ങൾ' : 'Interactive manipulatives built for classroom projection'}
               </p>
             </div>
 
             <button
               onClick={() => setActiveTab('subjects')}
-              className="px-4 py-2 rounded-xl bg-[#0F1424] hover:bg-[#1A2044] border border-white/10 text-white font-bold text-xs cursor-pointer transition-all"
+              className="px-4 min-h-[42px] rounded-xl bg-[#20252C] hover:bg-[#2B323B] border border-[#3D4652] text-[#F4EEDC] font-bold text-xs sm:text-sm cursor-pointer transition-colors shrink-0"
             >
               {language === 'ml' ? 'പാഠങ്ങളിലേക്ക് മടങ്ങുക ➔' : 'Back to Subjects ➔'}
             </button>
@@ -711,51 +688,48 @@ export const ClassroomExperience: React.FC = () => {
       )}
 
       {/* =========================================================================
-          STRUCTURAL FIX: PORTAL-RENDERED IMMERSIVE MODAL VIEW FOR PLAYGROUNDS
-          Mounted directly to document.body with z-[9999] so no application header
-          or transformed parent can ever obscure the playground window or controls.
+          PORTAL MODAL VIEW FOR PLAYGROUNDS
          ========================================================================= */}
       {activeModalActivity && typeof document !== 'undefined' && createPortal(
-        <div 
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6"
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0F1E1C]/85 p-3 sm:p-6"
           onClick={() => setActiveModalActivity(null)}
         >
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#0B1020] rounded-2xl sm:rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-hidden p-5 sm:p-7 relative shadow-2xl border border-white/20 text-[#F1F4FF] flex flex-col"
+            className="bg-[#20252C] rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-hidden p-5 sm:p-7 relative shadow-paper border border-[#3D4652] text-[#F4EEDC] flex flex-col"
           >
-            {/* Dedicated In-Modal Activity Header (Always on top inside modal) */}
-            <div className="flex items-center justify-between pb-3.5 mb-3 border-b border-white/15 shrink-0">
+            {/* Dedicated In-Modal Activity Header */}
+            <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#3D4652] shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-violet-600/30 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold shrink-0">
-                  <Gamepad2 className="w-5 h-5 text-cyan-300" />
+                <div className="w-10 h-10 rounded-xl bg-[#203B35] text-[#9BC9AE] border border-[#31544C] flex items-center justify-center font-bold shrink-0">
+                  <Gamepad2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-950/80 text-cyan-200 border border-cyan-500/30">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#203B35] text-[#EBCB78] border border-[#31544C]">
                       {getActivityMeta(activeModalActivity).tag}
                     </span>
-                    <h2 className="text-base sm:text-lg font-black text-white font-malayalam line-clamp-1">
+                    <h2 className="text-lg sm:text-xl font-serif font-semibold text-[#F4EEDC] line-clamp-1">
                       {language === 'ml' ? getActivityMeta(activeModalActivity).titleMl : getActivityMeta(activeModalActivity).titleEn}
                     </h2>
                   </div>
-                  <span className="text-xs text-slate-300 font-medium hidden sm:inline">
-                    {language === 'ml' ? 'സ്മാർട്ട്ബോർഡ് സംവേദനാത്മക കളിക്കളം' : 'Interactive Learning Playground'}
+                  <span className="text-xs sm:text-sm text-[#C5C9C3] font-medium hidden sm:inline">
+                    {language === 'ml' ? 'ക്ലാസ്സ്‌റൂം സംവേദനാത്മക കളിക്കളം' : 'Interactive Learning Playground'}
                   </span>
                 </div>
               </div>
 
-              {/* Prominent, Unobscured Close Button */}
               <button
                 onClick={() => setActiveModalActivity(null)}
-                className="w-10 h-10 rounded-xl bg-[#141A30] hover:bg-rose-900/60 hover:border-rose-500/50 text-[#F1F4FF] flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-md group shrink-0"
+                className="w-11 h-11 rounded-xl bg-[#2B323B] hover:bg-[#E99A83] hover:text-[#172D2A] text-[#F4EEDC] flex items-center justify-center transition-colors border border-[#3D4652] cursor-pointer shrink-0"
                 aria-label="Close activity"
                 title={language === 'ml' ? 'അടയ്ക്കുക (Close)' : 'Close Playground'}
               >
-                <X className="w-5 h-5 text-slate-200 group-hover:text-white" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
