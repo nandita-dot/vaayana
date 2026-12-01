@@ -130,23 +130,23 @@ export const UpdateNotification: React.FC = () => {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.95 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed bottom-5 right-5 z-50 max-w-sm w-full bg-[#161220] border border-[#7950B8]/50 rounded-2xl p-4 shadow-2xl shadow-purple-950/70 text-[#EDE5F7] backdrop-blur-md"
+        className="fixed bottom-5 right-5 z-50 max-w-sm w-full bg-[#18171D] border border-[#7950B8]/60 rounded-2xl p-4 shadow-paper text-[#EDE5F7]"
         role="region"
         aria-label="Software Update Notification"
       >
         {/* Top Header / Close */}
-        <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#2A2338]">
+        <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#2E2A38]">
           <div className="flex items-center gap-2">
-            <span className="flex items-center justify-center w-7 h-7 rounded-xl bg-[#563580]/50 text-[#72D6B0]">
+            <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#261D35] text-[#FFD166]">
               <Sparkles className="w-4 h-4" />
             </span>
-            <span className="text-xs font-black tracking-wider uppercase text-[#A59CB5]">
+            <span className="text-xs font-bold tracking-wider uppercase text-[#BDB4CC]">
               VAAYANA Desktop
             </span>
           </div>
           <button
             onClick={handleLater}
-            className="text-[#A59CB5] hover:text-white p-1 rounded-lg hover:bg-[#282136] transition-colors"
+            className="text-[#BDB4CC] hover:text-white p-1.5 rounded-lg hover:bg-[#211F28] transition-colors cursor-pointer"
             title="Dismiss / പിന്നീട്"
             aria-label="Close"
           >
@@ -159,8 +159,8 @@ export const UpdateNotification: React.FC = () => {
           <div className="flex items-center gap-3 py-2">
             <RefreshCw className="w-5 h-5 text-[#72D6B0] animate-spin" />
             <div>
-              <p className="text-sm font-bold text-white font-malayalam">അപ്‌ഡേറ്റുകൾ പരിശോധിക്കുന്നു...</p>
-              <p className="text-xs text-[#A59CB5]">Checking for new releases...</p>
+              <p className="text-sm font-bold text-[#EDE5F7] font-malayalam">അപ്‌ഡേറ്റുകൾ പരിശോധിക്കുന്നു...</p>
+              <p className="text-xs text-[#BDB4CC]">Checking for new releases...</p>
             </div>
           </div>
         )}
@@ -170,8 +170,8 @@ export const UpdateNotification: React.FC = () => {
           <div className="flex items-center gap-3 py-2">
             <CheckCircle2 className="w-5 h-5 text-[#72D6B0]" />
             <div>
-              <p className="text-sm font-bold text-white font-malayalam">ആപ്പ് ഏറ്റവും പുതിയ പതിപ്പാണ്</p>
-              <p className="text-xs text-[#A59CB5]">VAAYANA is up to date (v{currentVersion})</p>
+              <p className="text-sm font-bold text-[#EDE5F7] font-malayalam">ആപ്പ് ഏറ്റവും പുതിയ പതിപ്പാണ്</p>
+              <p className="text-xs text-[#BDB4CC]">VAAYANA is up to date (v{currentVersion})</p>
             </div>
           </div>
         )}
@@ -180,17 +180,17 @@ export const UpdateNotification: React.FC = () => {
         {status === 'available' && updateInfo && (
           <div className="space-y-3">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-xl bg-[#72D6B0]/15 text-[#72D6B0] mt-0.5">
+              <div className="p-2 rounded-lg bg-[#72D6B0]/15 text-[#72D6B0] mt-0.5">
                 <ArrowUpCircle className="w-5 h-5" />
               </div>
               <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h4 className="text-sm font-black text-white font-malayalam">പുതിയ പതിപ്പ് ലഭ്യമാണ്!</h4>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#72D6B0]/20 text-[#72D6B0] border border-[#72D6B0]/30 font-mono">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className="text-sm font-extrabold text-[#EDE5F7] font-malayalam">പുതിയ പതിപ്പ് ലഭ്യമാണ്!</h4>
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[#72D6B0]/15 text-[#72D6B0] border border-[#72D6B0]/30 font-mono">
                     v{updateInfo.version}
                   </span>
                 </div>
-                <p className="text-xs text-[#E8DDC8]/80 mt-1">
+                <p className="text-xs text-[#BDB4CC] mt-1">
                   A new version of VAAYANA is available with improvements for Class 4 lessons.
                 </p>
               </div>
@@ -200,14 +200,14 @@ export const UpdateNotification: React.FC = () => {
               <button
                 onClick={handleDownload}
                 disabled={actionLoading}
-                className="flex-1 flex items-center justify-center gap-2 py-2 px-3 bg-[#563580] hover:bg-[#683FA7] text-white text-xs font-bold rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-[#7950B8] hover:bg-[#8B62CC] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>ഡൗൺലോഡ് ചെയ്യുക (Download)</span>
+                <span>ഡൗൺലോഡ് (Download)</span>
               </button>
               <button
                 onClick={handleLater}
-                className="py-2 px-3 bg-[#241E30] hover:bg-[#2F273E] text-[#EDE5F7] text-xs font-bold rounded-xl transition-all active:scale-95"
+                className="py-2.5 px-3 bg-[#211F28] hover:bg-[#2B2836] border border-[#2E2A38] text-[#EDE5F7] text-xs font-bold rounded-xl transition-colors cursor-pointer"
               >
                 പിന്നീട് (Later)
               </button>
@@ -219,7 +219,7 @@ export const UpdateNotification: React.FC = () => {
         {status === 'downloading' && (
           <div className="space-y-3 py-1">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-white flex items-center gap-2 font-malayalam">
+              <span className="font-bold text-[#EDE5F7] flex items-center gap-2 font-malayalam">
                 <RefreshCw className="w-3.5 h-3.5 text-[#72D6B0] animate-spin" />
                 ഡൗൺലോഡ് ചെയ്യുന്നു...
               </span>
@@ -229,16 +229,16 @@ export const UpdateNotification: React.FC = () => {
             </div>
 
             {/* Progress Track */}
-            <div className="w-full bg-[#241E30] h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-[#211F28] h-2 rounded-full overflow-hidden border border-[#2E2A38]">
               <motion.div
-                className="bg-gradient-to-r from-[#563580] to-[#72D6B0] h-full rounded-full"
+                className="bg-[#72D6B0] h-full rounded-full"
                 initial={{ width: 0 }}
                 animate={{ width: `${progress?.percent ?? 0}%` }}
                 transition={{ ease: 'easeOut', duration: 0.3 }}
               />
             </div>
 
-            <p className="text-[11px] text-[#A59CB5] text-center">
+            <p className="text-xs text-[#BDB4CC] text-center">
               Downloading VAAYANA update in background...
             </p>
           </div>
@@ -248,20 +248,20 @@ export const UpdateNotification: React.FC = () => {
         {status === 'downloaded' && updateInfo && (
           <div className="space-y-3">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-xl bg-[#72D6B0]/15 text-[#72D6B0] mt-0.5">
+              <div className="p-2 rounded-lg bg-[#72D6B0]/15 text-[#72D6B0] mt-0.5">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h4 className="text-sm font-black text-white font-malayalam">അപ്‌ഡേറ്റ് തയ്യാറാണ്!</h4>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#72D6B0]/20 text-[#72D6B0] border border-[#72D6B0]/30 font-mono">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className="text-sm font-extrabold text-[#EDE5F7] font-malayalam">അപ്‌ഡേറ്റ് തയ്യാറാണ്!</h4>
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[#72D6B0]/15 text-[#72D6B0] border border-[#72D6B0]/30 font-mono">
                     v{updateInfo.version}
                   </span>
                 </div>
-                <p className="text-xs text-[#E8DDC8]/80 mt-1 font-malayalam">
+                <p className="text-xs text-[#EDE5F7]/90 mt-1 font-malayalam">
                   പുതിയ ഫീച്ചറുകൾ ലഭ്യമാകാൻ ആപ്പ് പുനരാരംഭിക്കുക.
                 </p>
-                <p className="text-[11px] text-[#A59CB5]">
+                <p className="text-xs text-[#BDB4CC]">
                   Restart VAAYANA to complete installation.
                 </p>
               </div>
@@ -271,14 +271,14 @@ export const UpdateNotification: React.FC = () => {
               <button
                 onClick={handleInstall}
                 disabled={actionLoading}
-                className="flex-1 flex items-center justify-center gap-2 py-2 px-3 bg-[#72D6B0] hover:bg-[#86E4BF] text-[#09080F] text-xs font-black rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-[#72D6B0] hover:bg-[#82DFBC] text-[#1B1922] text-xs font-extrabold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>പുനരാരംഭിക്കുക (Install & Restart)</span>
+                <span>പുനരാരംഭിക്കുക (Restart)</span>
               </button>
               <button
                 onClick={handleLater}
-                className="py-2 px-3 bg-[#241E30] hover:bg-[#2F273E] text-[#EDE5F7] text-xs font-bold rounded-xl transition-all active:scale-95"
+                className="py-2.5 px-3 bg-[#211F28] hover:bg-[#2B2836] border border-[#2E2A38] text-[#EDE5F7] text-xs font-bold rounded-xl transition-colors cursor-pointer"
               >
                 പിന്നീട് (Later)
               </button>
@@ -290,12 +290,12 @@ export const UpdateNotification: React.FC = () => {
         {status === 'error' && (
           <div className="space-y-2 py-1">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-xl bg-rose-500/15 text-rose-400 mt-0.5">
+              <div className="p-2 rounded-lg bg-[#FF8066]/15 text-[#FF8066] mt-0.5">
                 <AlertCircle className="w-5 h-5" />
               </div>
               <div className="flex-1">
-                <h4 className="text-sm font-bold text-white font-malayalam">അപ്‌ഡേറ്റ് പരിശോധിക്കാൻ കഴിഞ്ഞില്ല</h4>
-                <p className="text-xs text-[#A59CB5] mt-0.5">
+                <h4 className="text-sm font-bold text-[#EDE5F7] font-malayalam">അപ്‌ഡേറ്റ് പരിശോധിക്കാൻ കഴിഞ്ഞില്ല</h4>
+                <p className="text-xs text-[#BDB4CC] mt-0.5">
                   Unable to reach update server. Please check your internet connection.
                 </p>
               </div>
@@ -303,7 +303,7 @@ export const UpdateNotification: React.FC = () => {
             <div className="flex justify-end pt-1">
               <button
                 onClick={handleDismiss}
-                className="py-1.5 px-3 bg-[#241E30] hover:bg-[#2F273E] text-[#EDE5F7] text-xs font-bold rounded-xl transition-all active:scale-95"
+                className="py-1.5 px-3 bg-[#211F28] hover:bg-[#2B2836] border border-[#2E2A38] text-[#EDE5F7] text-xs font-bold rounded-lg transition-colors cursor-pointer"
               >
                 Dismiss
               </button>

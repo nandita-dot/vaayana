@@ -46,7 +46,7 @@ export const triggerSuccessCelebration = (options: CelebrationOptions = {}) => {
       particleCount: count,
       spread: intensity === 'milestone' ? 95 : 70,
       origin: { x, y },
-      colors: ['#22D3EE', '#10B981', '#F59E0B', '#8B5CF6', '#F472B6', '#FFFFFF'],
+      colors: ['#7950B8', '#FFD166', '#FF8066', '#65C7F7', '#72D6B0', '#F5F0E6'],
       disableForReducedMotion: true
     });
 
@@ -58,7 +58,7 @@ export const triggerSuccessCelebration = (options: CelebrationOptions = {}) => {
             spread: 80,
             angle: 60,
             origin: { x: Math.max(0.1, x - 0.2), y },
-            colors: ['#22D3EE', '#10B981', '#FFD166'],
+            colors: ['#72D6B0', '#65C7F7', '#FFD166'],
             disableForReducedMotion: true
           });
           confetti({
@@ -66,7 +66,7 @@ export const triggerSuccessCelebration = (options: CelebrationOptions = {}) => {
             spread: 80,
             angle: 120,
             origin: { x: Math.min(0.9, x + 0.2), y },
-            colors: ['#F59E0B', '#8B5CF6', '#FFFFFF'],
+            colors: ['#FF8066', '#7950B8', '#F5F0E6'],
             disableForReducedMotion: true
           });
         } catch (_) {}
@@ -127,37 +127,27 @@ export const CelebrationBanner: React.FC<CelebrationBannerProps> = ({
         exit={{ opacity: 0, scale: 0.9, y: -8 }}
         transition={{ type: 'spring', damping: 20, stiffness: 350 }}
         onClick={onDismiss}
-        className={`relative overflow-hidden rounded-2xl select-none ${
+        className={`relative overflow-hidden rounded-2xl select-none border ${
           isSuccess
-            ? 'bg-gradient-to-r from-emerald-950/95 via-[#0B251E] to-emerald-950/95 border-2 border-emerald-400/60 shadow-[0_0_35px_rgba(16,185,129,0.35)] text-white'
+            ? 'bg-[#F5F0E6] border-[#72D6B0] text-[#1B1922] shadow-paper'
             : isWrong
-            ? 'bg-gradient-to-r from-rose-950/95 via-[#251015] to-rose-950/95 border-2 border-rose-500/50 shadow-[0_0_30px_rgba(244,63,94,0.3)] text-rose-100'
-            : 'bg-[#121630] border-2 border-violet-500/40 text-violet-100'
+            ? 'bg-[#F5F0E6] border-[#FF8066] text-[#1B1922] shadow-paper'
+            : 'bg-[#18171D] border-[#7950B8]/50 text-[#EDE5F7]'
         } ${compact ? 'p-3' : 'p-4 sm:p-5'} ${className}`}
       >
-        {/* Animated background celebratory shimmer */}
-        {isSuccess && (
-          <motion.div
-            initial={{ x: '-100%' }}
-            animate={{ x: '200%' }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1 }}
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none"
-          />
-        )}
-
         <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
-          {/* Animated Icon Emblem */}
+          {/* Icon Emblem */}
           <motion.div
-            animate={isSuccess ? { scale: [1, 1.25, 1], rotate: [0, -8, 8, 0] } : { x: [-3, 3, -3, 3, 0] }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className={`shrink-0 rounded-2xl flex items-center justify-center ${
+            animate={isSuccess ? { scale: [1, 1.15, 1] } : { x: [-3, 3, -3, 3, 0] }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className={`shrink-0 rounded-xl flex items-center justify-center ${
               compact ? 'w-10 h-10' : 'w-12 h-12 sm:w-14 sm:h-14'
             } ${
               isSuccess
-                ? 'bg-gradient-to-br from-emerald-400 to-teal-500 text-[#070A14] shadow-lg shadow-emerald-500/50'
+                ? 'bg-[#72D6B0] text-[#124D37]'
                 : isWrong
-                ? 'bg-rose-500 text-white shadow-lg shadow-rose-900/60'
-                : 'bg-violet-600 text-white'
+                ? 'bg-[#FF8066] text-[#6B2416]'
+                : 'bg-[#7950B8] text-white'
             }`}
           >
             {isSuccess ? (
@@ -172,22 +162,28 @@ export const CelebrationBanner: React.FC<CelebrationBannerProps> = ({
           {/* Text Content */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className={`font-black tracking-wide ${compact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} ${
-                isSuccess ? 'text-emerald-300' : isWrong ? 'text-rose-300' : 'text-violet-200'
+              <h4 className={`font-extrabold tracking-tight ${compact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} ${
+                isSuccess ? 'text-[#124D37]' : isWrong ? 'text-[#6B2416]' : 'text-[#EDE5F7]'
               } font-malayalam`}>
                 {messageMl || defaultTitleMl}
               </h4>
-              <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
-                isSuccess ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30' : 'bg-rose-500/20 text-rose-200'
+              <span className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
+                isSuccess
+                  ? 'bg-[#DFF7ED] text-[#124D37] border border-[#72D6B0]/60'
+                  : isWrong
+                  ? 'bg-[#FFE3DD] text-[#6B2416] border border-[#FF8066]/60'
+                  : 'bg-[#261D35] text-[#EDE5F7]'
               }`}>
                 {messageEn || defaultTitleEn}
               </span>
             </div>
 
             {(subtextMl || subtextEn) && (
-              <div className="mt-1 space-y-0.5 text-xs sm:text-sm text-slate-200/90 leading-snug">
+              <div className={`mt-1 space-y-0.5 text-xs sm:text-sm leading-snug ${
+                isSuccess || isWrong ? 'text-[#524B63]' : 'text-[#BDB4CC]'
+              }`}>
                 {subtextMl && <p className="font-malayalam font-semibold">{subtextMl}</p>}
-                {subtextEn && <p className="font-medium text-slate-300/80">{subtextEn}</p>}
+                {subtextEn && <p className="font-medium">{subtextEn}</p>}
               </div>
             )}
           </div>
@@ -195,12 +191,12 @@ export const CelebrationBanner: React.FC<CelebrationBannerProps> = ({
           {/* Celebratory Badge on Right */}
           {isSuccess && (
             <motion.div
-              initial={{ scale: 0, rotate: -20 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ delay: 0.1, type: 'spring', stiffness: 400 }}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 font-black text-xs shrink-0 shadow-sm"
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.1, type: 'spring', stiffness: 350 }}
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFD166] border border-[#D8CBB5] text-[#5C4308] font-extrabold text-xs shrink-0"
             >
-              <Trophy className="w-4 h-4 text-amber-300" />
+              <Trophy className="w-4 h-4" />
               <span>100%</span>
             </motion.div>
           )}

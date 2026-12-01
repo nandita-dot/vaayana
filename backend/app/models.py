@@ -63,9 +63,9 @@ class VocabularyItem(BaseModel):
     id: Optional[str] = None
     word: str
     meaningEn: str
-    meaningMl: str
-    exampleEn: str
-    exampleMl: str
+    meaningMl: Optional[str] = ""
+    exampleEn: Optional[str] = ""
+    exampleMl: Optional[str] = ""
     synonyms: List[str] = Field(default_factory=list)
     suggestedVisual: Optional[str] = ""
     emphasisEffect: Optional[EmphasisEffect] = "none"
@@ -210,6 +210,15 @@ class QuizQuestion(BaseModel):
     explanationMl: str
     sourcePageRef: Optional[str] = ""
 
+class ReadingSection(BaseModel):
+    id: str
+    order: int
+    sectionType: Literal["paragraph", "stanza"] = "paragraph"
+    title: Optional[str] = ""
+    text: str
+    visualRef: Optional[str] = ""
+    audioRef: Optional[str] = ""
+
 class Lesson(BaseModel):
     id: str
     chapterId: Optional[str] = None
@@ -217,7 +226,12 @@ class Lesson(BaseModel):
     titleMl: str
     subject: SubjectType = "Environmental Studies"
     grade: GradeType = "Class 4"
+    unit: Optional[str] = None
+    lessonNumber: Optional[int] = None
+    lessonType: Optional[str] = None
+    author: Optional[str] = None
     chapter: str
+    readingSections: List[ReadingSection] = Field(default_factory=list)
     languagePreference: Optional[str] = "malayalam"
     descriptionEn: str
     descriptionMl: str

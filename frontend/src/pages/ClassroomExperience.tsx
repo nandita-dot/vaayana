@@ -150,7 +150,9 @@ export const ClassroomExperience: React.FC = () => {
   ];
 
   const filteredLessons = lessons.filter(l => 
-    !isUnwantedChapter(l) && (activeSubject === 'all' || l.subject === activeSubject)
+    !isUnwantedChapter(l) &&
+    l.approvalStatus !== 'draft' &&
+    (activeSubject === 'all' || l.subject === activeSubject)
   );
 
   /**
@@ -587,14 +589,23 @@ export const ClassroomExperience: React.FC = () => {
                         </div>
 
                         <div className="space-y-2.5">
-                          <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center justify-between text-xs gap-2">
                             <span className={`px-2.5 py-0.5 rounded-full font-bold text-[11px] border ${badgeColor}`}>
                               {lesson.subject}
                             </span>
-                            <span className="font-bold text-slate-300 text-xs">
-                              {lesson.grade || 'Class 4'}
+                            <span className="font-bold text-slate-300 text-xs truncate">
+                              {lesson.unit ? `Unit: ${lesson.unit}` : (lesson.grade || 'Class 4')}
                             </span>
                           </div>
+
+                          {lesson.unit && (
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-amber-300">
+                              <span>{lesson.unit}</span>
+                              {lesson.lessonNumber && <span>• Lesson {lesson.lessonNumber}</span>}
+                              {lesson.lessonType && <span>• {lesson.lessonType}</span>}
+                              {lesson.author && <span className="text-emerald-300">• by {lesson.author}</span>}
+                            </div>
+                          )}
 
                           <h3 className={`text-base sm:text-lg font-bold text-white group-hover:text-white transition-colors line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
                             {title}

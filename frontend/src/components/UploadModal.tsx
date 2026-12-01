@@ -51,6 +51,8 @@ import {
   Volume2
 } from 'lucide-react';
 import { pronounceWord, syllabifyWord } from '../services/phonicsService';
+import { VocabularyIllustration2D } from './illustrations/VocabularyIllustration2D';
+import { extractOrderedReadingSections } from '../utils/readingSections';
 
 interface UploadModalProps {
   isOpen: boolean;
@@ -58,6 +60,7 @@ interface UploadModalProps {
   onLessonCreated?: (lesson: Lesson) => void;
   defaultSubject?: Subject;
   defaultGrade?: Grade;
+  editingLesson?: Lesson | null;
 }
 
 const KERALA_PRESETS: Array<{ grade: Grade; subject: Subject; chapter: string }> = [
@@ -80,13 +83,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
   onLessonCreated,
   defaultSubject = 'Mathematics',
   defaultGrade = 'Class 4',
+  editingLesson = null,
 }) => {
   const { language } = useLanguage();
   const navigate = useNavigate();
 
   // Mode: 'input' -> 'generating' -> 'review'
   const [modalMode, setModalMode] = useState<'input' | 'generating' | 'review'>('input');
-  const [reviewTab, setReviewTab] = useState<'overview' | 'concepts' | 'vocabulary' | 'activities' | 'quiz'>('overview');
+  const [reviewTab, setReviewTab] = useState<'overview' | 'story' | 'concepts' | 'vocabulary' | 'activities' | 'quiz'>('overview');
 
   const [activeInputTab, setActiveInputTab] = useState<'upload' | 'text' | 'preset'>('upload');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -132,6 +136,23 @@ export const UploadModal: React.FC<UploadModalProps> = ({
       checkAiStatus().then(status => {
         setAiStatus(status);
       });
+
+      if (editingLesson) {
+        const cloned: Lesson = JSON.parse(JSON.stringify(editingLesson));
+        if (cloned.subject === 'English' && (!cloned.readingSections || cloned.readingSections.length === 0)) {
+          cloned.readingSections = extractOrderedReadingSections(cloned);
+        }
+        setReviewLesson(cloned);
+        setModalMode('review');
+        setReviewTab(editingLesson.subject === 'English' ? 'story' : 'overview');
+        setErrorMessage(null);
+      } else {
+        setReviewLesson(null);
+        setModalMode('input');
+        setReviewTab('overview');
+        setErrorMessage(null);
+      }
+
       // Lock background scrolling and navigation interference while modal is open
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
@@ -139,7 +160,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
         document.body.style.overflow = originalOverflow;
       };
     }
-  }, [isOpen]);
+  }, [isOpen, editingLesson]);
 
   if (!isOpen) return null;
 
@@ -375,14 +396,18 @@ export const UploadModal: React.FC<UploadModalProps> = ({
       setIsLoading(true);
       const updatedLesson: Lesson = {
         ...reviewLesson,
+        chapterId: reviewLesson.chapterId || reviewLesson.id,
         grade: 'Class 4',
+        version: editingLesson ? (reviewLesson.version || 1) + 1 : (reviewLesson.version || 1),
         approvalStatus: asApproved ? 'approved' : 'draft',
         updatedAt: new Date().toISOString()
       };
 
       // 1. Persist to authoritative SQLite backend
       const backendRes = await approveLessonOnBackend(updatedLesson, asApproved ? 'approved' : 'draft');
-      if (!backendRes.success) {
+      if (backendRes.success && backendRes.version) {
+        updatedLesson.version = backendRes.version;
+      } else if (!backendRes.success) {
         console.warn('Backend SQLite save notice:', backendRes.message);
       }
 
@@ -851,6 +876,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   >
                     <option value="Mathematics">Mathematics (ഗണിതം)</option>
                     <option value="Environmental Studies">Environmental Studies (പരിസരപഠനം)</option>
+                    <option value="English">English (ഇംഗ്ലീഷ്)</option>
                   </select>
                 </div>
               </div>
@@ -937,104 +963,181 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               )}
 
               {/* Review Tabs */}
-              <div className="flex border-b border-slate-200 gap-1 text-xs sm:text-sm font-semibold overflow-x-auto pb-1">
+              <div className="flex border-b border-[#2E263B] gap-1.5 text-xs sm:text-sm font-semibold overflow-x-auto pb-2">
                 <button
                   onClick={() => setReviewTab('overview')}
-                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap ${
+                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
                     reviewTab === 'overview'
-                      ? 'bg-navy-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-navy-900 hover:bg-slate-100'
+                      ? 'bg-[#563580] text-white shadow-sm'
+                      : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
                   }`}
                 >
-                  Overview & Objectives
+                  Overview & Unit
                 </button>
                 <button
-                  onClick={() => setReviewTab('concepts')}
-                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
-                    reviewTab === 'concepts'
-                      ? 'bg-navy-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-navy-900 hover:bg-slate-100'
+                  onClick={() => setReviewTab('story')}
+                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                    reviewTab === 'story'
+                      ? 'bg-[#563580] text-white shadow-sm'
+                      : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
                   }`}
                 >
-                  <span>Concepts</span>
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>{reviewLesson.subject === 'English' ? 'Story Content' : 'Slides / Story'}</span>
                   <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">
-                    {reviewLesson.concepts?.length || 0}
+                    {reviewLesson.subject === 'English'
+                      ? (reviewLesson.readingSections?.length || reviewLesson.slides?.length || 0)
+                      : (reviewLesson.slides?.length || 0)}
                   </span>
                 </button>
                 <button
                   onClick={() => setReviewTab('vocabulary')}
-                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                     reviewTab === 'vocabulary'
-                      ? 'bg-navy-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-navy-900 hover:bg-slate-100'
+                      ? 'bg-[#563580] text-white shadow-sm'
+                      : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
                   }`}
                 >
-                  <span>Glossary</span>
+                  <span>Vocabulary</span>
                   <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">
                     {reviewLesson.vocabulary?.length || 0}
                   </span>
                 </button>
-                <button
-                  onClick={() => setReviewTab('activities')}
-                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
-                    reviewTab === 'activities'
-                      ? 'bg-navy-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-navy-900 hover:bg-slate-100'
-                  }`}
-                >
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>Manipulatives</span>
-                </button>
-                <button
-                  onClick={() => setReviewTab('quiz')}
-                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
-                    reviewTab === 'quiz'
-                      ? 'bg-navy-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-navy-900 hover:bg-slate-100'
-                  }`}
-                >
-                  <HelpCircle className="w-3.5 h-3.5" />
-                  <span>Quiz ({reviewLesson.quiz?.length || 0})</span>
-                </button>
+                {reviewLesson.subject !== 'English' && (
+                  <>
+                    <button
+                      onClick={() => setReviewTab('concepts')}
+                      className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                        reviewTab === 'concepts'
+                          ? 'bg-[#563580] text-white shadow-sm'
+                          : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                      }`}
+                    >
+                      <span>Concepts</span>
+                      <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">
+                        {reviewLesson.concepts?.length || 0}
+                      </span>
+                    </button>
+                    <button
+                      onClick={() => setReviewTab('activities')}
+                      className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                        reviewTab === 'activities'
+                          ? 'bg-[#563580] text-white shadow-sm'
+                          : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                      }`}
+                    >
+                      <Layers className="w-3.5 h-3.5" />
+                      <span>Manipulatives</span>
+                    </button>
+                    <button
+                      onClick={() => setReviewTab('quiz')}
+                      className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                        reviewTab === 'quiz'
+                          ? 'bg-[#563580] text-white shadow-sm'
+                          : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                      }`}
+                    >
+                      <HelpCircle className="w-3.5 h-3.5" />
+                      <span>Quiz ({reviewLesson.quiz?.length || 0})</span>
+                    </button>
+                  </>
+                )}
               </div>
 
-              {/* TAB 1: OVERVIEW & OBJECTIVES */}
+              {/* TAB 1: OVERVIEW & METADATA */}
               {reviewTab === 'overview' && (
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
                         Title (English)
                       </label>
                       <input
                         type="text"
                         value={reviewLesson.titleEn}
                         onChange={(e) => setReviewLesson({ ...reviewLesson, titleEn: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Title (മലയാളം)
+                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                        Title (മലയാളം / Subtitle)
                       </label>
                       <input
                         type="text"
                         value={reviewLesson.titleMl}
                         onChange={(e) => setReviewLesson({ ...reviewLesson, titleMl: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-slate-200 text-sm font-malayalam font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-malayalam font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
                       />
                     </div>
                   </div>
 
+                  {/* Unit, Lesson Number, Lesson Type */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                        Unit / Chapter
+                      </label>
+                      <input
+                        type="text"
+                        value={reviewLesson.unit || reviewLesson.chapter || ''}
+                        onChange={(e) => setReviewLesson({ ...reviewLesson, unit: e.target.value, chapter: e.target.value })}
+                        placeholder="e.g. Delightful Bites"
+                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                        Lesson Number
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        value={reviewLesson.lessonNumber || 1}
+                        onChange={(e) => setReviewLesson({ ...reviewLesson, lessonNumber: parseInt(e.target.value, 10) || 1 })}
+                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                        Lesson Type
+                      </label>
+                      <select
+                        value={reviewLesson.lessonType || 'Story'}
+                        onChange={(e) => setReviewLesson({ ...reviewLesson, lessonType: e.target.value as any })}
+                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                      >
+                        <option value="Story">Story</option>
+                        <option value="Poem">Poem</option>
+                        <option value="Activity">Activity</option>
+                        <option value="Concept">Concept</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Author / Poet Name */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                      Author / Poet (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={reviewLesson.author || ''}
+                      onChange={(e) => setReviewLesson({ ...reviewLesson, author: e.target.value })}
+                      placeholder="e.g. Gillian Craig"
+                      className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
                       Description (English)
                     </label>
                     <textarea
                       rows={2}
                       value={reviewLesson.descriptionEn}
                       onChange={(e) => setReviewLesson({ ...reviewLesson, descriptionEn: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-700 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                      className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
                     />
                   </div>
 
@@ -1106,6 +1209,182 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                       ))}
                     </div>
                   </div>
+                </div>
+              )}
+
+              {/* TAB 1B: STORY CONTENT / READING SECTIONS EDITOR */}
+              {reviewTab === 'story' && (
+                <div className="space-y-4">
+                  {(reviewLesson.subject === 'English' || (reviewLesson.readingSections && reviewLesson.readingSections.length > 0)) ? (
+                    <>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs text-[#A59CB5]">
+                          Edit ordered reading sections ({reviewLesson.lessonType === 'Poem' ? 'complete stanzas with line breaks' : 'one paragraph per reading section'}).
+                        </span>
+                      </div>
+
+                      <div className="space-y-3">
+                        {(reviewLesson.readingSections || []).map((sec, sIdx) => (
+                          <div key={sec.id || sIdx} className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2.5 text-slate-900">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 flex-1">
+                                <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-black">
+                                  #{sIdx + 1}
+                                </span>
+                                <select
+                                  value={sec.sectionType || 'paragraph'}
+                                  onChange={(e) => {
+                                    const next = [...(reviewLesson.readingSections || [])];
+                                    next[sIdx] = { ...next[sIdx], sectionType: e.target.value as 'paragraph' | 'stanza' };
+                                    setReviewLesson({ ...reviewLesson, readingSections: next });
+                                  }}
+                                  className="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1"
+                                >
+                                  <option value="paragraph">Paragraph</option>
+                                  <option value="stanza">Stanza</option>
+                                </select>
+                                <input
+                                  type="text"
+                                  value={sec.title || ''}
+                                  onChange={(e) => {
+                                    const next = [...(reviewLesson.readingSections || [])];
+                                    next[sIdx] = { ...next[sIdx], title: e.target.value };
+                                    setReviewLesson({ ...reviewLesson, readingSections: next });
+                                  }}
+                                  placeholder={`Section ${sIdx + 1} label (optional)`}
+                                  className="font-bold text-xs text-navy-900 border-b border-slate-200 focus:border-kerala-blue focus:outline-none flex-1 pb-0.5"
+                                />
+                              </div>
+
+                              {(reviewLesson.readingSections || []).length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const next = (reviewLesson.readingSections || [])
+                                      .filter((_, i) => i !== sIdx)
+                                      .map((item, idx) => ({ ...item, order: idx + 1 }));
+                                    setReviewLesson({ ...reviewLesson, readingSections: next });
+                                  }}
+                                  className="text-slate-400 hover:text-rose-600 cursor-pointer p-1"
+                                  title="Remove section"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              )}
+                            </div>
+
+                            <textarea
+                              rows={sec.sectionType === 'stanza' ? 4 : 3}
+                              value={sec.text}
+                              onChange={(e) => {
+                                const next = [...(reviewLesson.readingSections || [])];
+                                next[sIdx] = { ...next[sIdx], text: e.target.value };
+                                setReviewLesson({ ...reviewLesson, readingSections: next });
+                              }}
+                              className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 leading-relaxed focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const current = reviewLesson.readingSections || [];
+                          const nextOrder = current.length + 1;
+                          const newSec = {
+                            id: `sec-${Date.now()}`,
+                            order: nextOrder,
+                            sectionType: (reviewLesson.lessonType === 'Poem' ? 'stanza' : 'paragraph') as 'paragraph' | 'stanza',
+                            title: `${reviewLesson.lessonType === 'Poem' ? 'Stanza' : 'Paragraph'} ${nextOrder}`,
+                            text: ''
+                          };
+                          setReviewLesson({
+                            ...reviewLesson,
+                            readingSections: [...current, newSec]
+                          });
+                        }}
+                        className="w-full py-2.5 border-2 border-dashed border-[#2E263B] rounded-2xl text-xs font-bold text-[#EDE5F7] hover:border-cyan-400 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      >
+                        <Plus className="w-4 h-4" /> Add Reading Section
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs text-[#A59CB5]">
+                          Edit story sections and slides directly.
+                        </span>
+                      </div>
+
+                      <div className="space-y-4">
+                        {(reviewLesson.slides || []).map((slide, sIdx) => (
+                          <div key={slide.id || sIdx} className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3 text-slate-900">
+                            <div className="flex items-center justify-between gap-2">
+                              <input
+                                type="text"
+                                value={slide.titleEn}
+                                onChange={(e) => {
+                                  const nextSlides = [...(reviewLesson.slides || [])];
+                                  nextSlides[sIdx] = { ...nextSlides[sIdx], titleEn: e.target.value };
+                                  setReviewLesson({ ...reviewLesson, slides: nextSlides });
+                                }}
+                                placeholder={`Section ${sIdx + 1} Title`}
+                                className="font-bold text-sm text-navy-900 border-b border-slate-200 focus:border-kerala-blue focus:outline-none flex-1 pb-1"
+                              />
+                              {(reviewLesson.slides || []).length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const nextSlides = (reviewLesson.slides || []).filter((_, i) => i !== sIdx);
+                                    setReviewLesson({ ...reviewLesson, slides: nextSlides });
+                                  }}
+                                  className="text-slate-400 hover:text-rose-600 cursor-pointer p-1"
+                                  title="Remove this section"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              )}
+                            </div>
+
+                            <textarea
+                              rows={6}
+                              value={slide.contentEn}
+                              onChange={(e) => {
+                                const nextSlides = [...(reviewLesson.slides || [])];
+                                nextSlides[sIdx] = { ...nextSlides[sIdx], contentEn: e.target.value };
+                                setReviewLesson({ ...reviewLesson, slides: nextSlides });
+                              }}
+                              className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-800 leading-relaxed focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const nextIdx = (reviewLesson.slides || []).length + 1;
+                          const newSlide = {
+                            id: `story-part-${Date.now()}`,
+                            slideType: 'concept_intro' as const,
+                            visualType: 'illustration' as const,
+                            titleEn: `Part ${nextIdx}`,
+                            titleMl: `Part ${nextIdx}`,
+                            contentEn: '',
+                            contentMl: ''
+                          };
+                          setReviewLesson({
+                            ...reviewLesson,
+                            slides: [...(reviewLesson.slides || []), newSlide]
+                          });
+                        }}
+                        className="w-full py-2.5 border-2 border-dashed border-[#2E263B] rounded-2xl text-xs font-bold text-[#EDE5F7] hover:border-cyan-400 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      >
+                        <Plus className="w-4 h-4" /> Add Slide Section
+                      </button>
+                    </>
+                  )}
                 </div>
               )}
 
@@ -1288,35 +1567,93 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {(reviewLesson.vocabulary || []).map((voc, idx) => (
-                      <div key={voc.id || idx} className="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 text-xs">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="text"
-                              value={voc.word}
+                      <div key={voc.id || idx} className="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 text-xs text-slate-900">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-300 p-1 shrink-0">
+                            <VocabularyIllustration2D
+                              visualKey={voc.suggestedVisual || voc.word}
+                              word={voc.word}
+                              className="w-full h-full"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                type="text"
+                                value={voc.word}
+                                onChange={(e) => {
+                                  const list = [...(reviewLesson.vocabulary || [])];
+                                  list[idx] = { ...list[idx], word: e.target.value };
+                                  setReviewLesson({ ...reviewLesson, vocabulary: list });
+                                }}
+                                className="font-bold text-sm text-navy-900 border-b border-transparent hover:border-slate-300 focus:outline-none w-full"
+                                placeholder="Word / പദം"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => pronounceWord(voc.word)}
+                                className="p-1 rounded-lg bg-cyan-100 hover:bg-cyan-200 text-cyan-800 transition-colors cursor-pointer shrink-0"
+                                title="Listen to pronunciation"
+                              >
+                                <Volume2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                            <select
+                              value={voc.suggestedVisual || ''}
                               onChange={(e) => {
                                 const list = [...(reviewLesson.vocabulary || [])];
-                                list[idx].word = e.target.value;
+                                list[idx] = { ...list[idx], suggestedVisual: e.target.value };
                                 setReviewLesson({ ...reviewLesson, vocabulary: list });
                               }}
-                              className="font-bold text-sm text-navy-900 border-b border-transparent hover:border-slate-300 focus:outline-none"
-                              placeholder="Word / പദം"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => pronounceWord(voc.word)}
-                              className="p-1 rounded-lg bg-cyan-100 hover:bg-cyan-200 text-cyan-800 transition-colors cursor-pointer"
-                              title="Listen to pronunciation"
+                              className="mt-1 text-[10px] text-slate-600 bg-slate-100 rounded px-1.5 py-0.5 border border-slate-200"
                             >
-                              <Volume2 className="w-3.5 h-3.5" />
-                            </button>
+                              <option value="">Auto Illustration</option>
+                              <option value="aroma">Aroma (Soup Steam)</option>
+                              <option value="cottage">Cottage (Small House)</option>
+                              <option value="curiosity">Curiosity</option>
+                              <option value="delicious">Delicious (Soup Bowl)</option>
+                              <option value="exhausted">Exhausted</option>
+                              <option value="fulfilling">Fulfilling (Meal)</option>
+                              <option value="giggle">Giggle</option>
+                              <option value="hum">Hum (Musical Notes)</option>
+                              <option value="irritated">Irritated</option>
+                              <option value="ordinary">Ordinary (Stone)</option>
+                              <option value="peek">Peek (Open Door)</option>
+                              <option value="sliced">Sliced (Vegetables)</option>
+                              <option value="stir">Stir (Spoon & Pot)</option>
+                              <option value="healthy">Healthy (Vitality)</option>
+                              <option value="brush">Brush (Toothbrush & Tooth)</option>
+                              <option value="bath">Bath (Bubbles & Clean)</option>
+                              <option value="fresh">Fresh (Clean & Cool)</option>
+                              <option value="wash_hands">Wash Hands / Between</option>
+                              <option value="vegetables">Vegetables (Greens & Carrot)</option>
+                              <option value="energy">Energy (Active Spark)</option>
+                              <option value="console">Console (Raindrop Comfort)</option>
+                              <option value="flutter">Flutter (Bird Wings)</option>
+                              <option value="fur">Fur (Soft Cat Fur)</option>
+                              <option value="pierce">Pierce (Light in Cloud)</option>
+                              <option value="puddle">Puddle (Pool of Water)</option>
+                              <option value="refreshing">Refreshing (Rain & Leaf)</option>
+                              <option value="rumble">Rumble (Thunder Cloud)</option>
+                              <option value="rustle">Rustle (Leaves & Wind)</option>
+                              <option value="seep">Seep (Soil & Roots)</option>
+                              <option value="shone">Shone (Bright Sun)</option>
+                              <option value="sigh">Sigh (Relieved Breath)</option>
+                              <option value="splash">Splash (Water Splash)</option>
+                              <option value="splat">Splat (Drop on Surface)</option>
+                              <option value="sunbeam">Sunbeam (Sun Rays)</option>
+                              <option value="trickle">Trickle (Drop by Drop)</option>
+                              <option value="vanish">Vanish (Fading Cloud)</option>
+                              <option value="whee">Whee (Happy Raindrop)</option>
+                            </select>
                           </div>
                           <button
                             onClick={() => {
                               const list = (reviewLesson.vocabulary || []).filter((_, i) => i !== idx);
                               setReviewLesson({ ...reviewLesson, vocabulary: list });
                             }}
-                            className="text-slate-400 hover:text-rose-600"
+                            className="text-slate-400 hover:text-rose-600 cursor-pointer shrink-0"
+                            title="Remove vocabulary word"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1334,29 +1671,29 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                         <div className="space-y-1">
                           <div>
-                            <span className="text-[11px] text-slate-400 block">English Meaning:</span>
+                            <span className="text-[11px] text-slate-400 block">Meaning:</span>
                             <input
                               type="text"
                               value={voc.meaningEn}
                               onChange={(e) => {
                                 const list = [...(reviewLesson.vocabulary || [])];
-                                list[idx].meaningEn = e.target.value;
+                                list[idx] = { ...list[idx], meaningEn: e.target.value };
                                 setReviewLesson({ ...reviewLesson, vocabulary: list });
                               }}
-                              className="w-full text-slate-700 border-b border-transparent hover:border-slate-300 focus:outline-none"
+                              className="w-full text-slate-800 font-medium border-b border-slate-200 focus:border-kerala-blue focus:outline-none py-0.5"
                             />
                           </div>
                           <div>
-                            <span className="text-[11px] text-slate-400 block">അർത്ഥം (മലയാളം):</span>
+                            <span className="text-[11px] text-slate-400 block">മലയാളം അർത്ഥം (Optional):</span>
                             <input
                               type="text"
                               value={voc.meaningMl}
                               onChange={(e) => {
                                 const list = [...(reviewLesson.vocabulary || [])];
-                                list[idx].meaningMl = e.target.value;
+                                list[idx] = { ...list[idx], meaningMl: e.target.value };
                                 setReviewLesson({ ...reviewLesson, vocabulary: list });
                               }}
-                              className="w-full font-malayalam text-slate-700 border-b border-transparent hover:border-slate-300 focus:outline-none"
+                              className="w-full font-malayalam text-slate-700 border-b border-slate-200 focus:border-kerala-blue focus:outline-none py-0.5"
                             />
                           </div>
                         </div>
@@ -1365,23 +1702,24 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => {
                       const newV: VocabularyItem = {
                         id: `v-${Date.now()}`,
                         word: 'New Word',
-                        meaningEn: 'Meaning in English',
-                        meaningMl: 'മലയാളത്തിലെ അർത്ഥം',
-                        exampleEn: 'Example sentence in class.',
-                        exampleMl: 'ക്ലാസ്സിൽ നിന്നുള്ള ഉദാഹരണം.'
+                        meaningEn: 'Meaning',
+                        meaningMl: '',
+                        exampleEn: '',
+                        exampleMl: ''
                       };
                       setReviewLesson({
                         ...reviewLesson,
                         vocabulary: [...(reviewLesson.vocabulary || []), newV]
                       });
                     }}
-                    className="w-full py-2.5 border-2 border-dashed border-slate-200 rounded-2xl text-xs font-bold text-slate-600 hover:text-navy-900 hover:border-kerala-blue/50 flex items-center justify-center gap-1.5 transition-all"
+                    className="w-full py-2.5 border-2 border-dashed border-[#2E263B] rounded-2xl text-xs font-bold text-[#EDE5F7] hover:border-cyan-400 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
-                    <Plus className="w-4 h-4" /> Add Glossary Word
+                    <Plus className="w-4 h-4" /> Add Vocabulary Word
                   </button>
                 </div>
               )}
@@ -1649,10 +1987,10 @@ export const UploadModal: React.FC<UploadModalProps> = ({
           ) : modalMode === 'review' ? (
             <>
               <button
-                onClick={() => setModalMode('input')}
-                className="px-4 py-2 text-xs font-bold text-[#A59CB5] hover:text-[#EDE5F7]"
+                onClick={() => (editingLesson ? onClose() : setModalMode('input'))}
+                className="px-4 py-2 text-xs font-bold text-[#A59CB5] hover:text-[#EDE5F7] cursor-pointer"
               >
-                Back to Source
+                {editingLesson ? 'Cancel Edit' : 'Back to Source'}
               </button>
 
               <div className="flex flex-wrap items-center gap-2">

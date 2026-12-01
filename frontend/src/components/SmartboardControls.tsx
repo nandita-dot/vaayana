@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { 
-  Maximize2, 
-  Minimize2, 
-  Type, 
-  Volume2, 
-  VolumeX, 
-  PenTool, 
-  RefreshCcw 
+import {
+  Maximize2,
+  Minimize2,
+  Type,
+  Volume2,
+  VolumeX,
+  PenTool
 } from 'lucide-react';
 
 interface SmartboardControlsProps {
@@ -30,7 +29,6 @@ export const SmartboardControls: React.FC<SmartboardControlsProps> = ({
   const [fontScale, setFontScale] = useState(1);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
 
-  // Fullscreen toggle for classroom smartboards
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
@@ -52,7 +50,6 @@ export const SmartboardControls: React.FC<SmartboardControlsProps> = ({
     onFontSizeChange(newScale);
   };
 
-  // Browser offline speech synthesis (Bilingual Malayalam & English fallback)
   const toggleAudioNarration = () => {
     if (!('speechSynthesis' in window)) {
       alert('Speech synthesis is not supported on this browser.');
@@ -65,8 +62,8 @@ export const SmartboardControls: React.FC<SmartboardControlsProps> = ({
       return;
     }
 
-    const textToSpeak = language === 'ml' 
-      ? (audioTextMl || audioTextEn) 
+    const textToSpeak = language === 'ml'
+      ? (audioTextMl || audioTextEn)
       : (audioTextEn || audioTextMl);
 
     if (!textToSpeak) return;
@@ -74,7 +71,7 @@ export const SmartboardControls: React.FC<SmartboardControlsProps> = ({
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(textToSpeak);
     utterance.lang = language === 'ml' ? 'ml-IN' : 'en-IN';
-    utterance.rate = 0.9; // Clear, comfortable teaching pace for primary students
+    utterance.rate = 0.9;
 
     utterance.onend = () => setIsPlayingAudio(false);
     utterance.onerror = () => setIsPlayingAudio(false);
@@ -84,75 +81,77 @@ export const SmartboardControls: React.FC<SmartboardControlsProps> = ({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2 bg-[#121630]/90 p-2 rounded-2xl border border-violet-500/25 shadow-xl backdrop-blur-xl">
-      
-      {/* Fullscreen Smartboard Mode */}
+    <div className="flex flex-wrap items-center gap-2 bg-[#18171D] p-2 rounded-xl border border-[#2E2A38]">
       <button
         onClick={toggleFullscreen}
-        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
-          isFullscreen 
-            ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-900/50 border border-violet-400/40' 
-            : 'bg-[#070A14] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20'
+        className={`flex items-center gap-2 px-3.5 min-h-[42px] rounded-lg text-sm font-bold transition-colors cursor-pointer ${
+          isFullscreen
+            ? 'bg-[#7950B8] text-white border border-[#8B62CC]'
+            : 'bg-[#211F28] text-[#EDE5F7] hover:bg-[#2B2836] border border-[#2E2A38]'
         }`}
         title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
       >
-        {isFullscreen ? <Minimize2 className="w-4 h-4 text-cyan-300" /> : <Maximize2 className="w-4 h-4 text-cyan-300" />}
+        {isFullscreen ? <Minimize2 className="w-4 h-4 text-[#65C7F7]" /> : <Maximize2 className="w-4 h-4 text-[#65C7F7]" />}
         <span className="hidden sm:inline">
           {isFullscreen ? t('exitFullscreen') : t('fullscreen')}
         </span>
       </button>
 
-      {/* Font Size Scaling for Classroom Projectors */}
       <button
         onClick={cycleFontSize}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold bg-[#070A14] hover:bg-[#1A2044] text-[#F1F4FF] border border-violet-500/20 transition-all cursor-pointer active:scale-95"
+        className={`flex items-center gap-1.5 px-3.5 min-h-[42px] rounded-lg text-sm font-bold border transition-colors cursor-pointer ${
+          fontScale > 1
+            ? 'bg-[#F5F0E6] text-[#1B1922] border-[#D8CBB5]'
+            : 'bg-[#211F28] hover:bg-[#2B2836] text-[#EDE5F7] border-[#2E2A38]'
+        }`}
         title="Cycle Text Size (100% -> 115% -> 130%) for back-row visibility"
       >
-        <Type className="w-4 h-4 text-violet-300" />
-        <span className="font-mono text-xs text-cyan-300 font-black">{Math.round(fontScale * 100)}%</span>
+        <Type className={`w-4 h-4 ${fontScale > 1 ? 'text-[#563580]' : 'text-[#FFD166]'}`} />
+        <span className="font-mono text-xs font-extrabold">{Math.round(fontScale * 100)}%</span>
       </button>
 
-      {/* Offline Speech Narration Toggle */}
       <button
         onClick={toggleAudioNarration}
-        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
-          isPlayingAudio 
-            ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-950/60 border border-emerald-400/40 animate-pulse' 
-            : 'bg-[#070A14] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20'
+        className={`flex items-center gap-2 px-3.5 min-h-[42px] rounded-lg text-sm font-bold transition-colors cursor-pointer border ${
+          isPlayingAudio
+            ? 'bg-[#72D6B0] text-[#1B1922] border-[#72D6B0]'
+            : 'bg-[#211F28] text-[#EDE5F7] hover:bg-[#2B2836] border-[#2E2A38]'
         }`}
         title="Offline Audio Read-Aloud / ശബ്ദ വായന"
       >
         {isPlayingAudio ? (
           <>
-            <VolumeX className="w-4 h-4 text-white" />
-            <span className="hidden md:inline font-malayalam text-xs">{language === 'ml' ? 'നിർത്തുക' : 'Stop Narration'}</span>
+            <VolumeX className="w-4 h-4" />
+            <span className="hidden md:inline font-malayalam text-xs font-bold">
+              {language === 'ml' ? 'നിർത്തുക' : 'Stop Audio'}
+            </span>
           </>
         ) : (
           <>
-            <Volume2 className="w-4 h-4 text-emerald-300" />
-            <span className="hidden md:inline font-malayalam text-xs">{language === 'ml' ? 'വായിക്കുക' : 'Read Aloud'}</span>
+            <Volume2 className="w-4 h-4 text-[#72D6B0]" />
+            <span className="hidden md:inline font-malayalam text-xs font-bold">
+              {language === 'ml' ? 'വായിക്കുക' : 'Read Aloud'}
+            </span>
           </>
         )}
       </button>
 
-      {/* Smartboard Pen / Highlighter Tool */}
       {onToggleDrawing && (
         <button
           onClick={onToggleDrawing}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
-            isDrawingEnabled 
-              ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-950/60 border border-cyan-400/50' 
-              : 'bg-[#070A14] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20'
+          className={`flex items-center gap-2 px-3.5 min-h-[42px] rounded-lg text-sm font-bold transition-colors cursor-pointer border ${
+            isDrawingEnabled
+              ? 'bg-[#FFD166] text-[#1B1922] border-[#FFD166]'
+              : 'bg-[#211F28] text-[#EDE5F7] hover:bg-[#2B2836] border-[#2E2A38]'
           }`}
           title="Annotate on screen / സ്ക്രീനിൽ വരയ്ക്കുക"
         >
-          <PenTool className={`w-4 h-4 ${isDrawingEnabled ? 'text-white' : 'text-cyan-300'}`} />
+          <PenTool className={`w-4 h-4 ${isDrawingEnabled ? 'text-[#1B1922]' : 'text-[#FFD166]'}`} />
           <span className="hidden md:inline text-xs font-bold">
-            {isDrawingEnabled ? 'Highlighter ON' : 'Highlighter'}
+            {isDrawingEnabled ? 'Pen ON' : 'Pen'}
           </span>
         </button>
       )}
-
     </div>
   );
 };

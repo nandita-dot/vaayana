@@ -13,7 +13,10 @@ const routes = [
   '/lesson/scert-std4-maths-ch1-lines-and-shapes',
   '/lesson/scert-std4-maths-ch5-its-time',
   '/lesson/scert-std4-maths-ch6-decreasing-numbers',
-  '/lesson/scert-std4-english-ch1-the-seed-of-truth'
+  '/lesson/scert-std4-english-ch1-the-seed-of-truth',
+  '/lesson/scert-std4-english-delightful-bites-the-stone-soup',
+  '/lesson/scert-std4-english-delightful-bites-being-healthy',
+  '/lesson/scert-std4-english-melody-of-rain-journey-of-the-raindrop'
 ];
 
 async function run() {

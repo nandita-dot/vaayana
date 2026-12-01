@@ -54,9 +54,9 @@ export const HomepageDoodleCanvas: React.FC = () => {
           {/* Cloud */}
           <path 
             d="M20 40 C 12 40 8 32 14 26 C 13 18 22 13 30 17 C 36 9 50 9 56 16 C 64 11 75 15 75 23 C 83 25 84 35 76 40 Z" 
-            fill="#D4BEE4" 
-            fillOpacity="0.15" 
-            stroke="#D4BEE4" 
+            fill="#F5F0E6" 
+            fillOpacity="0.14" 
+            stroke="#EDE5F7" 
             strokeWidth="1.8" 
             strokeLinejoin="round" 
           />
@@ -67,20 +67,20 @@ export const HomepageDoodleCanvas: React.FC = () => {
       <div className="absolute top-64 left-3 sm:left-6 lg:left-10 hidden lg:block">
         <svg width="75" height="75" viewBox="0 0 90 90" fill="none" className="opacity-28">
           {/* Bottom Book */}
-          <rect x="15" y="55" width="55" height="15" rx="3" fill="#7950B8" fillOpacity="0.25" stroke="#A881E6" strokeWidth="1.8" />
-          <line x1="20" y1="62" x2="65" y2="62" stroke="#EDE5F7" strokeWidth="1.4" opacity="0.6" />
+          <rect x="15" y="55" width="55" height="15" rx="3" fill="#7950B8" fillOpacity="0.25" stroke="#8B62CC" strokeWidth="1.8" />
+          <line x1="20" y1="62" x2="65" y2="62" stroke="#F5F0E6" strokeWidth="1.4" opacity="0.6" />
           {/* Middle Book */}
           <rect x="20" y="40" width="50" height="14" rx="3" fill="#72D6B0" fillOpacity="0.22" stroke="#72D6B0" strokeWidth="1.8" />
           <line x1="25" y1="47" x2="65" y2="47" stroke="#72D6B0" strokeWidth="1.4" opacity="0.6" />
           {/* Top Book */}
-          <rect x="25" y="27" width="44" height="13" rx="3" fill="#F497B6" fillOpacity="0.22" stroke="#F497B6" strokeWidth="1.8" />
+          <rect x="25" y="27" width="44" height="13" rx="3" fill="#FF8066" fillOpacity="0.22" stroke="#FF8066" strokeWidth="1.8" />
           {/* Bookmark Ribbon */}
           <path d="M55 27 L55 38 L60 35 L65 38 L65 27" fill="#FFD166" fillOpacity="0.6" stroke="#FFD166" strokeWidth="1.2" />
           {/* Tilting Pencil */}
           <g transform="translate(68, 15) rotate(25)">
             <rect x="0" y="0" width="8" height="38" rx="2" fill="#FFD166" fillOpacity="0.3" stroke="#FFD166" strokeWidth="1.6" />
-            <polygon points="0,0 8,0 4,-8" fill="#E8DDC8" stroke="#FFD166" strokeWidth="1.4" />
-            <polygon points="2,-4 6,-4 4,-8" fill="#282136" />
+            <polygon points="0,0 8,0 4,-8" fill="#F5F0E6" stroke="#FFD166" strokeWidth="1.4" />
+            <polygon points="2,-4 6,-4 4,-8" fill="#18171D" />
           </g>
         </svg>
       </div>
@@ -89,10 +89,10 @@ export const HomepageDoodleCanvas: React.FC = () => {
       <div className="absolute top-96 left-4 sm:left-8 hidden xl:block">
         <svg width="60" height="70" viewBox="0 0 70 80" fill="none" className="opacity-30">
           <text x="10" y="25" fill="#65C7F7" fontSize="22" fontWeight="bold" fontFamily="sans-serif">+</text>
-          <text x="38" y="45" fill="#F497B6" fontSize="20" fontWeight="bold" fontFamily="sans-serif">×</text>
+          <text x="38" y="45" fill="#FF8066" fontSize="20" fontWeight="bold" fontFamily="sans-serif">×</text>
           <text x="14" y="68" fill="#FFD166" fontSize="18" fontWeight="bold" fontFamily="sans-serif">÷</text>
           <circle cx="50" cy="65" r="3" fill="#72D6B0" fillOpacity="0.5" />
-          <path d="M48 15 Q 52 10 56 15 Q 60 20 48 20" stroke="#D4BEE4" strokeWidth="1.5" fill="none" />
+          <path d="M48 15 Q 52 10 56 15 Q 60 20 48 20" stroke="#EDE5F7" strokeWidth="1.5" fill="none" />
         </svg>
       </div>
 
@@ -134,7 +134,7 @@ export const HomepageDoodleCanvas: React.FC = () => {
           {[16, 26, 36, 46, 56].map((y) => (
             <g key={y}>
               <ellipse cx="18" cy={y} rx="5" ry="2.5" stroke="#FAF6EE" strokeWidth="1.4" opacity="0.6" />
-              <circle cx="18" cy={y} r="1.5" fill="#09080F" />
+              <circle cx="18" cy={y} r="1.5" fill="#18171D" />
             </g>
           ))}
           <line x1="30" y1="28" x2="56" y2="28" stroke="#FAF6EE" strokeWidth="1.4" opacity="0.4" />
@@ -160,10 +160,10 @@ export const HomepageDoodleCanvas: React.FC = () => {
           <circle cx="56" cy="48" r="2.2" fill="#65C7F7" fillOpacity="0.5" />
           {/* Tiny Flying Rocket */}
           <g transform="translate(68, 12) rotate(35)">
-            <path d="M0 16 L0 6 Q0 0 5 0 Q10 0 10 6 L10 16 Z" fill="#F497B6" fillOpacity="0.3" stroke="#F497B6" strokeWidth="1.6" />
+            <path d="M0 16 L0 6 Q0 0 5 0 Q10 0 10 6 L10 16 Z" fill="#FF8066" fillOpacity="0.3" stroke="#FF8066" strokeWidth="1.6" />
             <circle cx="5" cy="7" r="2" fill="#65C7F7" />
-            <polygon points="-3,16 0,11 0,16" fill="#F497B6" stroke="#F497B6" strokeWidth="1.2" />
-            <polygon points="13,16 10,11 10,16" fill="#F497B6" stroke="#F497B6" strokeWidth="1.2" />
+            <polygon points="-3,16 0,11 0,16" fill="#FF8066" stroke="#FF8066" strokeWidth="1.2" />
+            <polygon points="13,16 10,11 10,16" fill="#FF8066" stroke="#FF8066" strokeWidth="1.2" />
             <path d="M2 16 L5 21 L8 16 Z" fill="#FFD166" fillOpacity="0.6" />
           </g>
         </svg>
@@ -227,11 +227,11 @@ export const HomepageDoodleCanvas: React.FC = () => {
         <svg width="75" height="90" viewBox="0 0 85 100" fill="none" className="opacity-28">
           {/* Wrapped Candy */}
           <g transform="translate(18, 12)">
-            <ellipse cx="28" cy="18" rx="16" ry="11" fill="#F497B6" fillOpacity="0.25" stroke="#F497B6" strokeWidth="1.8" />
-            <path d="M12 18 L0 9 L2 27 Z" fill="#F497B6" fillOpacity="0.3" stroke="#F497B6" strokeWidth="1.4" strokeLinejoin="round" />
-            <path d="M44 18 L56 9 L54 27 Z" fill="#F497B6" fillOpacity="0.3" stroke="#F497B6" strokeWidth="1.4" strokeLinejoin="round" />
-            <path d="M22 10 Q28 18 22 26" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" opacity="0.6" />
-            <path d="M30 10 Q36 18 30 26" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" opacity="0.6" />
+            <ellipse cx="28" cy="18" rx="16" ry="11" fill="#FF8066" fillOpacity="0.25" stroke="#FF8066" strokeWidth="1.8" />
+            <path d="M12 18 L0 9 L2 27 Z" fill="#FF8066" fillOpacity="0.3" stroke="#FF8066" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d="M44 18 L56 9 L54 27 Z" fill="#FF8066" fillOpacity="0.3" stroke="#FF8066" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d="M22 10 Q28 18 22 26" stroke="#F5F0E6" strokeWidth="1.4" strokeLinecap="round" opacity="0.6" />
+            <path d="M30 10 Q36 18 30 26" stroke="#F5F0E6" strokeWidth="1.4" strokeLinecap="round" opacity="0.6" />
           </g>
           {/* Living Botanic Sprout */}
           <g transform="translate(20, 52)">
@@ -253,7 +253,7 @@ export const HomepageDoodleCanvas: React.FC = () => {
           <path d="M14 24 L32 8 L60 24 Z" fill="#FFD166" fillOpacity="0.3" stroke="#FFD166" strokeWidth="1.6" />
           {/* Sparkles */}
           <path d="M68 18 Q 68 24 74 24 Q 68 24 68 30 Q 68 24 62 24 Q 68 24 68 18 Z" fill="#FFD166" fillOpacity="0.7" />
-          <circle cx="12" cy="18" r="2.5" fill="#F497B6" />
+          <circle cx="12" cy="18" r="2.5" fill="#FF8066" />
         </svg>
       </div>
 
@@ -266,11 +266,11 @@ export const HomepageDoodleCanvas: React.FC = () => {
         <svg width="75" height="85" viewBox="0 0 85 95" fill="none" className="opacity-28">
           {/* Atom Nucleus & Orbitals */}
           <ellipse cx="40" cy="40" rx="30" ry="11" stroke="#65C7F7" strokeWidth="1.6" transform="rotate(30 40 40)" />
-          <ellipse cx="40" cy="40" rx="30" ry="11" stroke="#F497B6" strokeWidth="1.6" transform="rotate(-30 40 40)" />
+          <ellipse cx="40" cy="40" rx="30" ry="11" stroke="#FF8066" strokeWidth="1.6" transform="rotate(-30 40 40)" />
           <ellipse cx="40" cy="40" rx="30" ry="11" stroke="#72D6B0" strokeWidth="1.6" transform="rotate(90 40 40)" />
           <circle cx="40" cy="40" r="4.5" fill="#FFD166" fillOpacity="0.7" />
           <circle cx="62" cy="28" r="2.2" fill="#65C7F7" />
-          <circle cx="18" cy="52" r="2.2" fill="#F497B6" />
+          <circle cx="18" cy="52" r="2.2" fill="#FF8066" />
         </svg>
       </div>
 

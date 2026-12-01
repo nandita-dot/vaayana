@@ -260,6 +260,16 @@ export interface QuizQuestion {
   sourcePageRef?: string;
 }
 
+export interface ReadingSection {
+  id: string;
+  order: number;
+  sectionType: 'paragraph' | 'stanza';
+  title?: string;
+  text: string;
+  visualRef?: string;
+  audioRef?: string;
+}
+
 export interface Lesson {
   id: string;
   chapterId?: string;
@@ -267,7 +277,12 @@ export interface Lesson {
   titleMl: string;
   subject: Subject;
   grade: Grade;
+  unit?: string;
+  lessonNumber?: number;
+  lessonType?: 'Story' | 'Poem' | 'Activity' | 'Concept';
+  author?: string;
   chapter: string;
+  readingSections?: ReadingSection[];
   languagePreference?: 'malayalam' | 'bilingual' | 'english';
   descriptionEn: string;
   descriptionMl: string;

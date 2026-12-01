@@ -7,65 +7,105 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Immersive Universe Theme Tokens (Midnight Navy #0B1020 & Deep Indigo #171B38)
+        // Consolidated Warm Chalkboard & Storybook Studio Tokens
+        studio: {
+          canvas: '#111114',        // Matte charcoal shell background
+          surface: '#18171D',       // Cards, header bar, panels
+          elevated: '#211F28',      // Inputs, tabs, hovered charcoal controls
+          border: '#2E2A38',        // Crisp 1px charcoal border
+          borderStrong: '#453F54',  // Emphasized border on focus/hover
+          text: '#EDE5F7',          // Primary warm light text on charcoal
+          muted: '#BDB4CC',         // High-contrast secondary text on charcoal
+          paper: '#F5F0E6',         // Warm beige paper surface for reading & learning cards
+          paperWarm: '#EFE6D5',     // Nested warm paper strip / table header
+          paperBorder: '#D8CBB5',   // Tactile paper divider & card outline
+          ink: '#1B1922',           // Deep charcoal ink on warm paper
+          inkMuted: '#524B63',      // Muted ink on warm paper
+        },
+        // Primary Purple Identity & Supporting Classroom Accents
+        brand: {
+          DEFAULT: '#7950B8',
+          hover: '#8B62CC',
+          deep: '#563580',
+          tint: '#261D35',
+          soft: '#EDE5F7',
+        },
+        classroom: {
+          yellow: '#FFD166',
+          yellowSoft: '#FFF3D1',
+          yellowInk: '#5C4308',
+          coral: '#FF8066',
+          coralSoft: '#FFE3DD',
+          coralInk: '#6B2416',
+          sky: '#65C7F7',
+          skySoft: '#DFF3FD',
+          skyInk: '#0D4363',
+          mint: '#72D6B0',
+          mintSoft: '#DFF7ED',
+          mintInk: '#124D37',
+        },
+        // Semantic feedback colors
+        feedback: {
+          success: '#72D6B0',
+          error: '#FF8066',
+          warning: '#FFD166',
+          info: '#65C7F7',
+        },
+        // Legacy aliases preserved for incremental phase migration (Phases B-F)
         universe: {
-          void: '#070A14',          // Deepest space void
-          navy: '#0B1020',          // Canonical midnight navy
-          indigo: '#121630',        // Deep indigo surface
-          elevated: '#171B38',      // Deep indigo card container
-          surface: '#1A2044',       // Raised panel
-          border: 'rgba(139, 92, 246, 0.18)',
-          borderBright: 'rgba(167, 139, 250, 0.45)',
-          text: '#F1F4FF',
-          textMuted: '#CBD5E1',     // High-contrast secondary text
+          void: '#111114',
+          navy: '#18171D',
+          indigo: '#18171D',
+          elevated: '#211F28',
+          surface: '#211F28',
+          border: '#2E2A38',
+          borderBright: '#7950B8',
+          text: '#EDE5F7',
+          textMuted: '#BDB4CC',
         },
-        // Cosmic Realms (Cyan for Math, Emerald for EVS, Amber for English, Violet for Magic)
         realm: {
-          math: '#00F2FE',
-          mathDark: '#0284C7',
-          evs: '#10B981',
-          evsDark: '#047857',
-          english: '#F59E0B',
-          englishDark: '#B45309',
-          magic: '#8B5CF6',
-          magicDark: '#6D28D9',
+          math: '#65C7F7',
+          mathDark: '#0D4363',
+          evs: '#72D6B0',
+          evsDark: '#124D37',
+          english: '#FFD166',
+          englishDark: '#5C4308',
+          magic: '#7950B8',
+          magicDark: '#563580',
         },
-        // Cohesive Dark Theme with Purple Identity & Warm Beige Patterns
         vaayana: {
-          dark: '#563580',          // Deep purple for important actions & headers
-          darkSurface: '#17151B',   // Dark charcoal card / panel
-          darkElevated: '#1D1A24',  // Elevated dark charcoal container / pill
-          darkBorder: '#2E263B',    // Subtle dark purple border
-          darkMuted: '#CBD5E1',     // Secondary muted text (high contrast)
-          soft: '#111114',          // Near-black section surface
-          softSurface: '#17151B',   // Dark card surface
-          softBorder: '#2E263B',    // Subtle purple-tinted border
-          softMuted: '#1D1A24',     // Elevated dark surface
-          lime: '#7950B8',          // Primary purple accent
-          limeHover: '#8C63D0',     // Bright purple interactive hover
-          limeDark: '#563580',      // Deep purple
-          limeLight: '#1D1A24',     // Dark lavender-purple container
-          limeGlow: 'rgba(121, 80, 184, 0.45)',
-          textDark: '#EDE5F7',      // Primary main text on dark surfaces
-          textDarkMuted: '#CBD5E1', // Secondary muted text (high contrast)
-          textLight: '#EDE5F7',     // Main text
-          textLightMuted: '#CBD5E1',// Secondary text
-          // Deep Black & Warm Beige tokens
-          blackBg: '#090909',
-          blackSurface: '#111114',
-          blackElevated: '#17151B',
+          dark: '#563580',
+          darkSurface: '#18171D',
+          darkElevated: '#211F28',
+          darkBorder: '#2E2A38',
+          darkMuted: '#BDB4CC',
+          soft: '#111114',
+          softSurface: '#18171D',
+          softBorder: '#2E2A38',
+          softMuted: '#211F28',
+          lime: '#7950B8',
+          limeHover: '#8B62CC',
+          limeDark: '#563580',
+          limeLight: '#211F28',
+          limeGlow: 'rgba(121, 80, 184, 0.3)',
+          textDark: '#EDE5F7',
+          textDarkMuted: '#BDB4CC',
+          textLight: '#EDE5F7',
+          textLightMuted: '#BDB4CC',
+          blackBg: '#111114',
+          blackSurface: '#18171D',
+          blackElevated: '#211F28',
           purple: '#7950B8',
           deepPurple: '#563580',
           softLavender: '#EDE5F7',
           warmBeige: '#F5F0E6',
-          warmIvory: '#E8DDC8',
+          warmIvory: '#EFE6D5',
           sandBeige: '#D8CBB5',
-          mutedGreen: '#8FAF91',
+          mutedGreen: '#72D6B0',
           softGreen: '#A8BFA5',
-          deepGreen: '#728D73',
-          tenderGreen: '#DCE8D8',
+          deepGreen: '#124D37',
+          tenderGreen: '#DFF7ED',
         },
-        // Playful Child-Friendly Accents (Selective pops of colour on dark canvas)
         playful: {
           yellow: '#FFD166',
           coral: '#FF8066',
@@ -74,43 +114,36 @@ export default {
           pink: '#F5A6C8',
           orange: '#FFA552',
         },
-        // Semantic status feedback (PRESERVED)
-        feedback: {
-          success: '#16A34A',
-          error: '#EF4444',
-          warning: '#F59E0B',
-          info: '#3B82F6',
-        },
-        // True Navy tokens for deep classroom backgrounds
         navy: {
-          700: '#1E293B',
-          800: '#0F172A',
-          900: '#0B1020',
-          950: '#070A14',
-        }
+          700: '#2E2A38',
+          800: '#211F28',
+          900: '#18171D',
+          950: '#111114',
+        },
       },
       fontFamily: {
-        sans: ['"Noto Sans Malayalam"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        malayalam: ['"Noto Sans Malayalam"', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Noto Sans Malayalam"', 'system-ui', '-apple-system', 'sans-serif'],
+        reading: ['"Lora"', '"Noto Sans Malayalam"', 'Georgia', 'serif'],
+        serif: ['"Lora"', '"Noto Sans Malayalam"', 'Georgia', 'serif'],
+        malayalam: ['"Noto Sans Malayalam"', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       borderRadius: {
+        'lg': '0.5rem',
         'xl': '0.75rem',
         '2xl': '1rem',
-        '3xl': '1.5rem',
-        '4xl': '2rem',
+        '3xl': '1.25rem',
+        '4xl': '1.5rem',
       },
       boxShadow: {
-        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.5)',
-        'darkCard': '0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 2px 6px -1px rgba(121, 80, 184, 0.1)',
-        'lifted': '0 16px 32px -4px rgba(0, 0, 0, 0.7), 0 4px 10px -2px rgba(121, 80, 184, 0.15)',
-        'limeGlow': '0 0 25px -2px rgba(121, 80, 184, 0.45)',
+        'soft': '0 2px 10px -2px rgba(0, 0, 0, 0.35)',
+        'paper': '0 4px 16px -4px rgba(0, 0, 0, 0.28)',
+        'darkCard': '0 4px 16px -4px rgba(0, 0, 0, 0.4)',
+        'lifted': '0 10px 24px -6px rgba(0, 0, 0, 0.48)',
+        'card': '0 2px 12px -2px rgba(0, 0, 0, 0.32)',
+        'limeGlow': '0 0 0 2px rgba(121, 80, 184, 0.35)',
         'limeBorder': '0 0 0 2px #7950B8',
-        'glow-math': '0 0 28px -4px rgba(0, 242, 254, 0.55)',
-        'glow-evs': '0 0 28px -4px rgba(16, 185, 129, 0.55)',
-        'glow-english': '0 0 28px -4px rgba(245, 158, 11, 0.55)',
-        'glow-magic': '0 0 32px -4px rgba(139, 92, 246, 0.65)',
-        'cosmic-card': '0 12px 36px -6px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)',
-        'cosmic-hover': '0 20px 44px -8px rgba(0, 0, 0, 0.9), 0 0 24px -2px rgba(139, 92, 246, 0.25)',
+        'cosmic-card': '0 4px 16px -4px rgba(0, 0, 0, 0.45)',
+        'cosmic-hover': '0 10px 24px -6px rgba(0, 0, 0, 0.55)',
       }
     },
   },

@@ -1,10 +1,14 @@
 import React from 'react';
+import { ILLUSTRATION_PALETTE as P } from './illustrationPalette';
 
 export interface SubjectIllustration2DProps {
   subject: 'Mathematics' | 'Environmental Studies' | 'English' | string;
   className?: string;
 }
 
+/**
+ * Hand-drawn, warm-paper 2D subject illustrations for VAAYANA.
+ */
 export const SubjectIllustration2D: React.FC<SubjectIllustration2DProps> = ({
   subject,
   className = 'w-full h-full'
@@ -15,41 +19,32 @@ export const SubjectIllustration2D: React.FC<SubjectIllustration2DProps> = ({
   if (s.includes('math') || s.includes('ഗണിത')) {
     return (
       <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-        <defs>
-          <linearGradient id="mathCubeGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#9C6BDB" />
-            <stop offset="100%" stopColor="#563580" />
-          </linearGradient>
-        </defs>
-        {/* Soft backdrop circle */}
-        <circle cx="120" cy="80" r="55" fill="#563580" fillOpacity="0.12" />
-        
-        {/* 2D Isometric Cube */}
-        <g transform="translate(90, 40)">
-          {/* Top Face */}
-          <polygon points="30,0 55,14 30,28 5,14" fill="#B39DDB" stroke="#4A267A" strokeWidth="1.5" />
-          {/* Left Face */}
-          <polygon points="5,14 30,28 30,60 5,46" fill="#7E57C2" stroke="#4A267A" strokeWidth="1.5" />
-          {/* Right Face */}
-          <polygon points="30,28 55,14 55,46 30,60" fill="#5E35B1" stroke="#4A267A" strokeWidth="1.5" />
-          {/* Pips */}
-          <circle cx="30" cy="14" r="2.5" fill="#FAF6EE" />
-          <circle cx="18" cy="38" r="2.5" fill="#FAF6EE" />
-          <circle cx="42" cy="32" r="2.5" fill="#FAF6EE" />
+        {/* Soft warm paper wash */}
+        <circle cx="120" cy="82" r="56" fill={P.sky} fillOpacity="0.14" stroke={P.sky} strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="5 5" />
+
+        {/* Wooden Ruler Set-Square */}
+        <polygon points="154,116 206,116 176,66" fill={P.yellow} stroke={P.ink} strokeWidth="2" strokeLinejoin="round" />
+        <polygon points="166,108 193,108 176,81" fill={P.paper} stroke={P.ink} strokeWidth="1.5" strokeLinejoin="round" />
+
+        {/* Hand-drawn Geometry Cube */}
+        <g transform="translate(88, 40)">
+          <polygon points="32,2 59,17 32,32 5,17" fill={P.paper} stroke={P.ink} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="5,17 32,32 32,64 5,49" fill={P.sky} stroke={P.ink} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="32,32 59,17 59,49 32,64" fill={P.purple} stroke={P.ink} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="32" cy="17" r="2.6" fill={P.ink} />
+          <circle cx="18" cy="40" r="2.6" fill={P.paper} />
+          <circle cx="46" cy="36" r="2.6" fill={P.paper} />
         </g>
 
-        {/* Abacus Rings on the side */}
-        <circle cx="50" cy="95" r="14" fill="#8FAF91" stroke="#5E8A5A" strokeWidth="2.5" />
-        <circle cx="50" cy="95" r="6" fill="#17151B" />
+        {/* Abacus Rod & Beads */}
+        <line x1="28" y1="98" x2="78" y2="98" stroke={P.ink} strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="43" cy="98" r="10" fill={P.mint} stroke={P.ink} strokeWidth="2" />
+        <circle cx="62" cy="98" r="10" fill={P.coral} stroke={P.ink} strokeWidth="2" />
 
-        {/* Ruler triangle */}
-        <polygon points="175,70 205,115 155,115" fill="#FFD166" stroke="#FFA000" strokeWidth="2" />
-        <polygon points="175,85 195,110 165,110" fill="#17151B" />
-
-        {/* Math Symbol Doodles */}
-        <text x="50" y="55" fill="#EDE5F7" fontSize="16" fontWeight="bold" opacity="0.6">+</text>
-        <text x="180" y="55" fill="#FFD166" fontSize="16" fontWeight="bold" opacity="0.6">×</text>
-        <text x="110" y="130" fill="#8FAF91" fontSize="14" fontWeight="bold" opacity="0.6">1/2</text>
+        {/* Chalk Math Symbols */}
+        <text x="48" y="54" fill={P.sky} fontSize="18" fontWeight="800" fontFamily="sans-serif">+</text>
+        <text x="184" y="52" fill={P.yellow} fontSize="18" fontWeight="800" fontFamily="sans-serif">×</text>
+        <text x="108" y="135" fill={P.mint} fontSize="14" fontWeight="800" fontFamily="sans-serif">½</text>
       </svg>
     );
   }
@@ -58,87 +53,68 @@ export const SubjectIllustration2D: React.FC<SubjectIllustration2DProps> = ({
   if (s.includes('env') || s.includes('evs') || s.includes('പരിസര')) {
     return (
       <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-        <defs>
-          <linearGradient id="evsGlobeGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#64B5F6" />
-            <stop offset="100%" stopColor="#1E88E5" />
-          </linearGradient>
-          <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#8FAF91" />
-            <stop offset="100%" stopColor="#5E8A5A" />
-          </linearGradient>
-        </defs>
-        {/* Soft backdrop circle */}
-        <circle cx="120" cy="80" r="55" fill="#8FAF91" fillOpacity="0.12" />
+        <circle cx="120" cy="82" r="56" fill={P.mint} fillOpacity="0.14" stroke={P.mint} strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="5 5" />
 
-        {/* Central Planet / Earth Globe */}
-        <circle cx="115" cy="80" r="32" fill="url(#evsGlobeGrad)" stroke="#1565C0" strokeWidth="1.5" />
-        <path d="M 102 70 Q 110 65 120 68 Q 128 75 122 84 Q 112 88 100 80 Z" fill="#81C784" />
-        <path d="M 125 80 Q 132 78 138 85 Q 132 94 125 90 Z" fill="#81C784" />
+        {/* Hand-drawn Earth Globe */}
+        <circle cx="115" cy="80" r="33" fill={P.sky} stroke={P.ink} strokeWidth="2" />
+        <path d="M 98 69 Q 110 62 121 67 Q 128 76 120 86 Q 108 90 96 80 Z" fill={P.mint} stroke={P.ink} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M 124 81 Q 134 79 140 87 Q 133 97 123 92 Z" fill={P.mint} stroke={P.ink} strokeWidth="1.5" strokeLinejoin="round" />
 
-        {/* Botanical Sprout Rising */}
-        <g transform="translate(155, 60)">
-          <path d="M 10 45 Q 12 25 22 15" stroke="#5D4037" strokeWidth="2.5" strokeLinecap="round" />
-          {/* Leaf 1 */}
-          <path d="M 22 15 Q 12 5 28 0 Q 34 10 22 15 Z" fill="url(#leafGrad)" stroke="#4A7046" strokeWidth="1" />
-          {/* Leaf 2 */}
-          <path d="M 18 25 Q 5 20 10 32 Q 22 30 18 25 Z" fill="url(#leafGrad)" stroke="#4A7046" strokeWidth="1" />
+        {/* Botanical Sprout */}
+        <g transform="translate(154, 56)">
+          <path d="M 10 48 Q 12 26 23 15" stroke={P.mint} strokeWidth="3" strokeLinecap="round" />
+          <path d="M 23 15 Q 11 4 29 0 Q 36 11 23 15 Z" fill={P.mint} stroke={P.ink} strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M 18 28 Q 4 22 9 35 Q 21 33 18 28 Z" fill={P.mint} stroke={P.ink} strokeWidth="1.6" strokeLinejoin="round" />
         </g>
 
-        {/* Compass Needle (Directions chapter) */}
-        <g transform="translate(60, 65)">
-          <circle cx="15" cy="15" r="14" fill="#FAF6EE" stroke="#C4B495" strokeWidth="1.5" />
-          <polygon points="15,6 18,15 15,18 12,15" fill="#E63946" />
-          <polygon points="15,24 18,15 15,18 12,15" fill="#563580" />
-          <circle cx="15" cy="15" r="2" fill="#FFA000" />
+        {/* Field Compass Badge */}
+        <g transform="translate(52, 66)">
+          <circle cx="17" cy="17" r="15" fill={P.paper} stroke={P.ink} strokeWidth="2" />
+          <polygon points="17,6 21,17 17,19 13,17" fill={P.coral} stroke={P.ink} strokeWidth="1.2" strokeLinejoin="round" />
+          <polygon points="17,28 21,17 17,19 13,17" fill={P.purple} stroke={P.ink} strokeWidth="1.2" strokeLinejoin="round" />
+          <circle cx="17" cy="17" r="2.2" fill={P.yellow} />
         </g>
       </svg>
     );
   }
 
-  // 3. ENGLISH — ഇംഗ്ലീഷ് (Default)
+  // 3. ENGLISH — ഇംഗ്ലീഷ്
   return (
     <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <defs>
-        <linearGradient id="englishBookGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7950B8" />
-          <stop offset="100%" stopColor="#4A267A" />
-        </linearGradient>
-      </defs>
-      {/* Soft backdrop circle */}
-      <circle cx="120" cy="80" r="55" fill="#FFD166" fillOpacity="0.12" />
+      <circle cx="120" cy="82" r="56" fill={P.yellow} fillOpacity="0.14" stroke={P.yellow} strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="5 5" />
 
       {/* Open Storybook */}
-      <g transform="translate(70, 50)">
-        {/* Book Cover */}
-        <path d="M 0 45 C 20 48 45 42 50 36 C 55 42 80 48 100 45 L 100 52 C 80 55 55 49 50 43 C 45 49 20 55 0 52 Z" fill="url(#englishBookGrad)" />
-        {/* Pages */}
-        <path d="M 5 42 C 22 45 46 40 50 35 L 50 10 C 46 15 22 18 5 15 Z" fill="#FAF7F2" stroke="#E4DCCB" strokeWidth="1" />
-        <path d="M 95 42 C 78 45 54 40 50 35 L 50 10 C 54 15 78 18 95 15 Z" fill="#FAF7F2" stroke="#E4DCCB" strokeWidth="1" />
-        {/* Page text lines */}
-        <line x1="15" y1="20" x2="40" y2="20" stroke="#D1C4E9" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="15" y1="26" x2="38" y2="26" stroke="#D1C4E9" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="15" y1="32" x2="35" y2="32" stroke="#D1C4E9" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="60" y1="20" x2="85" y2="20" stroke="#D1C4E9" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="60" y1="26" x2="82" y2="26" stroke="#D1C4E9" strokeWidth="1.5" strokeLinecap="round" />
+      <g transform="translate(68, 52)">
+        <path d="M 0 44 C 20 48 45 42 52 36 C 59 42 84 48 104 44 L 104 52 C 84 56 59 50 52 44 C 45 50 20 56 0 52 Z" fill={P.purple} stroke={P.ink} strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M 5 41 C 22 44 46 39 52 34 L 52 9 C 46 14 22 17 5 14 Z" fill={P.paper} stroke={P.ink} strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M 99 41 C 82 44 58 39 52 34 L 52 9 C 58 14 82 17 99 14 Z" fill={P.paper} stroke={P.ink} strokeWidth="1.8" strokeLinejoin="round" />
+        <line x1="15" y1="21" x2="41" y2="21" stroke={P.deepPurple} strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
+        <line x1="15" y1="27" x2="39" y2="27" stroke={P.deepPurple} strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
+        <line x1="15" y1="33" x2="35" y2="33" stroke={P.deepPurple} strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
+        <line x1="63" y1="21" x2="88" y2="21" stroke={P.deepPurple} strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
+        <line x1="63" y1="27" x2="85" y2="27" stroke={P.deepPurple} strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
       </g>
 
-      {/* Golden Feather Quill Pen */}
+      {/* Hand-drawn Quill Feather */}
       <path
-        d="M 155 70 Q 165 40 185 25 Q 175 45 170 60 L 150 72 Z"
-        fill="#FFD166"
-        stroke="#FFA000"
-        strokeWidth="1.5"
+        d="M 157 70 Q 168 38 190 24 Q 180 46 173 60 L 151 73 Z"
+        fill={P.yellow}
+        stroke={P.ink}
+        strokeWidth="1.8"
+        strokeLinejoin="round"
       />
-      <line x1="150" y1="72" x2="185" y2="25" stroke="#FFFFFF" strokeWidth="1" strokeLinecap="round" />
+      <line x1="151" y1="73" x2="188" y2="26" stroke={P.ink} strokeWidth="1.4" strokeLinecap="round" />
 
-      {/* Floating Alphabet & Speech Bubble */}
-      <circle cx="55" cy="55" r="14" fill="#FAF7F2" stroke="#7950B8" strokeWidth="1.5" />
-      <text x="50" y="60" fill="#563580" fontSize="13" fontWeight="bold">A</text>
-      
-      <circle cx="185" cy="95" r="12" fill="#FAF7F2" stroke="#8FAF91" strokeWidth="1.5" />
-      <text x="180" y="100" fill="#5E8A5A" fontSize="11" fontWeight="bold">📖</text>
+      {/* Paper Alphabet Badge */}
+      <circle cx="52" cy="54" r="14" fill={P.paper} stroke={P.purple} strokeWidth="2" />
+      <text x="52" y="59" textAnchor="middle" fill={P.deepPurple} fontSize="14" fontWeight="800" fontFamily="sans-serif">A</text>
+
+      {/* Hand-drawn Mini Book Icon Badge */}
+      <g transform="translate(174, 86)">
+        <circle cx="14" cy="14" r="13" fill={P.paper} stroke={P.mint} strokeWidth="2" />
+        <path d="M 7 10 L 14 12 L 21 10 L 21 19 L 14 21 L 7 19 Z" fill={P.mint} fillOpacity="0.35" stroke={P.ink} strokeWidth="1.4" strokeLinejoin="round" />
+        <line x1="14" y1="12" x2="14" y2="21" stroke={P.ink} strokeWidth="1.4" />
+      </g>
     </svg>
   );
 };
-

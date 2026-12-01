@@ -1,4 +1,4 @@
-const CACHE_NAME = 'drishti-cache-v1';
+const CACHE_NAME = 'vaayana-cache-v2';
 const CORE_SHELL_ASSETS = [
   '/',
   '/index.html',

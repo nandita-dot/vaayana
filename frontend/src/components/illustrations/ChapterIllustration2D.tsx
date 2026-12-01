@@ -460,7 +460,92 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
     );
   }
 
-  // 11. ENGLISH / THE SEED OF TRUTH / STORIES
+  // 11a. ENGLISH: JOURNEY OF THE RAINDROP / MELODY OF RAIN
+  if (
+    combined.includes('raindrop') ||
+    combined.includes('melody of rain')
+  ) {
+    return (
+      <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+        <circle cx="100" cy="60" r="46" fill="#0EA5E9" fillOpacity="0.14" />
+        {/* Fluffy Cloud */}
+        <path d="M56 54 C46 54 42 44 48 36 C50 26 64 20 74 26 C82 16 102 18 108 30 C118 28 126 36 124 46 C124 52 118 54 110 54 Z" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="2" />
+        {/* Sun & Rainbow Arc */}
+        <circle cx="146" cy="34" r="12" fill="#FACC15" />
+        <path d="M126 56 A26 26 0 0 1 174 56" stroke="#EF4444" strokeWidth="2.5" fill="none" />
+        <path d="M130 56 A22 22 0 0 1 170 56" stroke="#38BDF8" strokeWidth="2.5" fill="none" />
+        <path d="M134 56 A18 18 0 0 1 166 56" stroke="#22C55E" strokeWidth="2.5" fill="none" />
+        {/* Smiling Raindrops */}
+        <path d="M74 64 C74 64 66 76 66 82 C66 87 70 90 74 90 C78 90 82 87 82 82 C82 76 74 64 74 64 Z" fill="#38BDF8" stroke="#BAE6FD" strokeWidth="1.5" />
+        <path d="M98 70 C98 70 92 80 92 85 C92 89 95 92 98 92 C101 92 104 89 104 85 C104 80 98 70 98 70 Z" fill="#0EA5E9" stroke="#BAE6FD" strokeWidth="1.5" />
+        {/* Green Paddy Field Curve */}
+        <path d="M24 96 Q100 84 176 98" stroke="#22C55E" strokeWidth="4" strokeLinecap="round" fill="none" />
+      </svg>
+    );
+  }
+
+  // 11b. ENGLISH: BEING HEALTHY (Poem — Toothbrush, Bubbles, Vegetables, Energy)
+  if (
+    combined.includes('being healthy') ||
+    combined.includes('being-healthy') ||
+    combined.includes('gillian craig')
+  ) {
+    return (
+      <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+        <circle cx="100" cy="60" r="44" fill="#10B981" fillOpacity="0.14" />
+        {/* Toothbrush & Sparkle (Left) */}
+        <g transform="translate(28, 36)">
+          <rect x="0" y="34" width="44" height="7" rx="3.5" transform="rotate(-22 0 34)" fill="#06B6D4" />
+          <rect x="24" y="19" width="16" height="8" rx="2" transform="rotate(-22 24 19)" fill="#FFFFFF" />
+          <path d="M25 17 Q32 10 38 14" stroke="#4ADE80" strokeWidth="3" strokeLinecap="round" />
+        </g>
+        {/* Clean Bubbles & Heart Center */}
+        <circle cx="96" cy="54" r="22" fill="#0F172A" stroke="#34D399" strokeWidth="2.5" />
+        <path d="M96 44 C92 38 83 40 83 47 C83 55 96 64 96 64 C96 64 109 55 109 47 C109 40 100 38 96 44 Z" fill="#FB7185" />
+        <circle cx="78" cy="30" r="5" fill="#E0F2FE" fillOpacity="0.7" stroke="#38BDF8" strokeWidth="1.5" />
+        <circle cx="114" cy="28" r="4" fill="#E0F2FE" fillOpacity="0.7" stroke="#38BDF8" strokeWidth="1.5" />
+        {/* Crunchy Carrot & Energy Bolt (Right) */}
+        <g transform="translate(136, 42)">
+          <path d="M4 18 L24 38 L10 42 L0 22 Z" fill="#F97316" stroke="#EA580C" strokeWidth="1.5" />
+          <path d="M2 18 Q0 10 6 8 M4 18 Q8 9 13 12" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" />
+          <polygon points="34,0 24,18 32,18 28,34 42,14 34,14" fill="#FACC15" stroke="#F59E0B" strokeWidth="1.2" />
+        </g>
+      </svg>
+    );
+  }
+
+  // 11b. ENGLISH: THE STONE SOUP / DELIGHTFUL BITES
+  if (
+    combined.includes('stone soup') ||
+    combined.includes('delightful bites') ||
+    combined.includes('stone-soup')
+  ) {
+    return (
+      <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+        <circle cx="100" cy="60" r="44" fill="#F59E0B" fillOpacity="0.14" />
+        {/* Warm aroma steam swirls */}
+        <path d="M84 36 Q80 26 86 18" stroke="#FCD34D" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+        <path d="M100 32 Q95 20 102 12" stroke="#FBBF24" strokeWidth="3" strokeLinecap="round" fill="none" />
+        <path d="M116 36 Q112 26 118 18" stroke="#FCD34D" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+        {/* Wooden Spoon */}
+        <line x1="104" y1="54" x2="128" y2="20" stroke="#D97706" strokeWidth="4.5" strokeLinecap="round" />
+        {/* Big Cooking Pot */}
+        <path d="M62 52 H138 L130 88 C128 96 116 98 100 98 C84 98 72 96 70 88 Z" fill="#334155" stroke="#94A3B8" strokeWidth="2" />
+        {/* Pot Handles */}
+        <path d="M62 58 H54 C52 58 52 65 54 65 H63" stroke="#94A3B8" strokeWidth="2.5" fill="none" />
+        <path d="M138 58 H146 C148 58 148 65 146 65 H137" stroke="#94A3B8" strokeWidth="2.5" fill="none" />
+        {/* Golden Soup Surface & Round Soup Stone */}
+        <ellipse cx="100" cy="52" rx="37" ry="8" fill="#F59E0B" stroke="#FDE68A" strokeWidth="1.5" />
+        <ellipse cx="100" cy="52" rx="10" ry="6" fill="#94A3B8" stroke="#E2E8F0" strokeWidth="1.2" />
+        {/* Fresh Carrot & Greens around pot */}
+        <path d="M32 82 L48 74 L52 80 L36 88 Z" fill="#F97316" stroke="#EA580C" strokeWidth="1.2" />
+        <circle cx="158" cy="80" r="7" fill="#A855F7" stroke="#F3E8FF" strokeWidth="1.2" />
+        <circle cx="168" cy="84" r="5" fill="#22C55E" />
+      </svg>
+    );
+  }
+
+  // 11b. ENGLISH / THE SEED OF TRUTH / STORIES
   if (
     combined.includes('seed') ||
     combined.includes('truth') ||

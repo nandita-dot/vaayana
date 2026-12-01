@@ -5,6 +5,7 @@ from typing import Optional, List, Dict, Any, Tuple
 
 from app.models import (
     Lesson,
+    ReadingSection,
     ConceptItem,
     VocabularyItem,
     ActivityItem,
@@ -298,39 +299,96 @@ def generate_manual_template_lesson(
             )
         ]
 
-    # Build interactive slides from concepts
+    # Build interactive slides from concepts (or full preserved story text for English reading lessons)
     slides: List[Slide] = []
-    for idx, c in enumerate(concepts):
-        vocab_item = vocabulary[idx % len(vocabulary)] if vocabulary else None
-        emp_word = None
-        if vocab_item:
-            emp_word = EmphasisWord(
-                word=vocab_item.word,
-                meaningMl=vocab_item.meaningMl,
-                phoneticMl="",
-                definitionEn=vocab_item.exampleEn or ""
+    reading_sections: List[ReadingSection] = []
+    if subject == "English":
+        # Preserve original story paragraphs cleanly into ordered reading sections & slides for Kalari Studio
+        english_paragraphs = [
+            p.strip() for p in re.split(r'\n{2,}', re.sub(r'---\s*\[?\s*Page\s*\d+\s*\]?\s*---', '', chapter_text))
+            if p.strip()
+        ]
+        if english_paragraphs:
+            for p_idx, p_text in enumerate(english_paragraphs):
+                reading_sections.append(
+                    ReadingSection(
+                        id=f"sec-{p_idx+1}",
+                        order=p_idx + 1,
+                        sectionType="paragraph",
+                        title=f"Paragraph {p_idx+1}",
+                        text=p_text
+                    )
+                )
+            chunk_size = max(1, (len(english_paragraphs) + 3) // 4) if len(english_paragraphs) > 8 else len(english_paragraphs)
+            for p_idx in range(0, len(english_paragraphs), chunk_size):
+                part_num = (p_idx // chunk_size) + 1
+                chunk_text = "\n\n".join(english_paragraphs[p_idx:p_idx + chunk_size])
+                slides.append(
+                    Slide(
+                        id=f"eng-slide-{part_num}",
+                        slideType="concept_intro",
+                        visualType="illustration",
+                        titleEn=f"{chapter_title or 'Story'} — Part {part_num}" if len(english_paragraphs) > chunk_size else (chapter_title or "Complete Story"),
+                        titleMl=f"{chapter_title or 'കഥ'} — ഭാഗം {part_num}",
+                        contentEn=chunk_text,
+                        contentMl="",
+                        audioNarrationEn=chunk_text
+                    )
+                )
+        else:
+            fallback_txt = chapter_text or f"Reading lesson: {chapter_title}"
+            reading_sections.append(
+                ReadingSection(
+                    id="sec-1",
+                    order=1,
+                    sectionType="paragraph",
+                    title="Paragraph 1",
+                    text=fallback_txt
+                )
+            )
+            slides.append(
+                Slide(
+                    id="eng-slide-1",
+                    slideType="concept_intro",
+                    visualType="illustration",
+                    titleEn=chapter_title or "English Reading Passage",
+                    titleMl=chapter_title or "ഇംഗ്ലീഷ് വായന",
+                    contentEn=fallback_txt,
+                    contentMl=""
+                )
+            )
+    else:
+        for idx, c in enumerate(concepts):
+            vocab_item = vocabulary[idx % len(vocabulary)] if vocabulary else None
+            emp_word = None
+            if vocab_item:
+                emp_word = EmphasisWord(
+                    word=vocab_item.word,
+                    meaningMl=vocab_item.meaningMl,
+                    phoneticMl="",
+                    definitionEn=vocab_item.exampleEn or ""
+                )
+
+            slides.append(
+                Slide(
+                    id=f"slide-{idx+1}",
+                    slideType="concept_intro",
+                    visualType="interactive_card",
+                    titleEn=c.titleEn,
+                    titleMl=c.titleMl,
+                    contentEn=c.explanationEn,
+                    contentMl=c.explanationMl,
+                    keyPointsEn=[c.realLifeExampleEn, "Discuss with your teacher and classmates."],
+                    keyPointsMl=[c.realLifeExampleMl, "അധ്യാപികയോടും കൂട്ടുകാരോടും ചർച്ച ചെയ്യുക."],
+                    sourcePageRef=c.sourcePage,
+                    evidenceSnippet=c.evidenceSnippet,
+                    interactiveModule=matched_module,
+                    emphasisWord=emp_word
+                )
             )
 
-        slides.append(
-            Slide(
-                id=f"slide-{idx+1}",
-                slideType="concept_intro",
-                visualType="interactive_card",
-                titleEn=c.titleEn,
-                titleMl=c.titleMl,
-                contentEn=c.explanationEn,
-                contentMl=c.explanationMl,
-                keyPointsEn=[c.realLifeExampleEn, "Discuss with your teacher and classmates."],
-                keyPointsMl=[c.realLifeExampleMl, "അധ്യാപികയോടും കൂട്ടുകാരോടും ചർച്ച ചെയ്യുക."],
-                sourcePageRef=c.sourcePage,
-                evidenceSnippet=c.evidenceSnippet,
-                interactiveModule=matched_module,
-                emphasisWord=emp_word
-            )
-        )
-
-    # Build classroom quiz questions
-    quiz: List[QuizQuestion] = [
+    # Build classroom quiz questions (do not invent exercises/quizzes for English reading stories)
+    quiz: List[QuizQuestion] = [] if subject == "English" else [
         QuizQuestion(
             id="q1",
             questionEn=f"What is the core focus of {chapter_title or 'this lesson'}?",
@@ -355,11 +413,14 @@ def generate_manual_template_lesson(
 
     return Lesson(
         id=lesson_id,
+        chapterId=lesson_id,
         titleEn=chapter_title or f"{subject} Class 4 Lesson",
         titleMl=f"{chapter_title} (ദൃശ്യപാഠം)" if chapter_title else f"{subject} നാലാം ക്ലാസ്സ് പാഠം",
         subject=subject,
         grade=grade,
+        lessonType="Story" if subject == "English" else "Concept",
         chapter=chapter_title or f"Unit: {subject}",
+        readingSections=reading_sections,
         descriptionEn=f"Interactive SCERT Class 4 learning module on {chapter_title or subject} engineered for smartboards.",
         descriptionMl=f"{chapter_title or subject} സംബന്ധിച്ച നാലാം ക്ലാസ്സ് പാഠം. സ്മാർട്ട്ബോർഡിലും ടാബ്‌ലെറ്റിലും ഉപയോഗിക്കാൻ അനുയോജ്യം.",
         learningObjectivesEn=[

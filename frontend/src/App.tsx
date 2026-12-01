@@ -60,8 +60,8 @@ const Layout: React.FC = () => {
   const isClassroom = location.pathname.startsWith('/lesson/') || location.pathname.startsWith('/classroom/');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070A14] text-[#F1F4FF] font-sans antialiased selection:bg-[#8B5CF6] selection:text-white relative">
-      {/* Universal Fixed Background Layer */}
+    <div className="min-h-screen flex flex-col bg-[#111114] text-[#EDE5F7] font-sans antialiased selection:bg-[#7950B8] selection:text-white relative">
+      {/* Universal Subtle Classroom Chalkboard Texture */}
       <MotionBackground classroomMode={isClassroom} />
 
       {/* Hide global navbar during active classroom presentation to prevent double-header conflict */}
@@ -69,10 +69,10 @@ const Layout: React.FC = () => {
       
       <main className={`flex-1 w-full mx-auto relative z-10 ${
         isLessonMode 
-          ? 'max-w-7xl px-2 sm:px-4 py-2 sm:py-3' 
+          ? 'max-w-7xl px-3 sm:px-5 py-3 sm:py-4' 
           : isLanding 
           ? 'w-full' 
-          : 'max-w-7xl px-4 sm:px-6 lg:px-8 py-6'
+          : 'max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8'
       }`}>
         <AnimatedRoutes />
       </main>

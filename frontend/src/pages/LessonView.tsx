@@ -345,11 +345,18 @@ export const LessonView: React.FC = () => {
                   {language === 'ml' ? 'കളരി വായനാ സ്റ്റുഡിയോ' : 'Kalari Reading Studio'}
                 </span>
                 <span className="text-xs text-indigo-300/80 font-bold truncate hidden sm:inline">
-                  {lesson.grade} • {lesson.chapter}
+                  {lesson.grade} • {lesson.unit ? `Unit: ${lesson.unit}` : lesson.chapter}
+                  {lesson.lessonNumber ? ` • Lesson ${lesson.lessonNumber}` : ''}
+                  {lesson.lessonType ? ` (${lesson.lessonType})` : ''}
                 </span>
               </div>
               <h1 className={`text-base sm:text-xl font-black text-white truncate mt-0.5 ${language === 'ml' ? 'font-malayalam' : ''}`}>
                 {language === 'ml' ? lesson.titleMl : lesson.titleEn}
+                {lesson.author && (
+                  <span className="text-xs sm:text-sm font-bold text-emerald-300 ml-2">
+                    by {lesson.author}
+                  </span>
+                )}
               </h1>
             </div>
           </div>

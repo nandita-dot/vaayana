@@ -266,7 +266,7 @@ export const LibraryPage: React.FC = () => {
                         {lesson.subject}
                       </span>
                       <span className="font-bold text-indigo-300/70">
-                        v{lesson.version || 1} • {lesson.slides?.length || 0} Slides
+                        v{lesson.version || 1} • {lesson.readingSections?.length || lesson.slides?.length || 0} {lesson.lessonType === 'Poem' ? 'Stanzas' : lesson.subject === 'English' ? 'Sections' : 'Slides'}
                       </span>
                     </div>
 

@@ -5,6 +5,43 @@ import { fetchDbLessons, fetchDbLessonById, deleteDbLesson } from './api';
 const DB_NAME = 'drishti_educational_db';
 const DB_VERSION = 1;
 const STORE_NAME = 'lessons';
+const DELETED_IDS_KEY = 'vaayana_deleted_lesson_ids';
+
+function getDeletedLessonIds(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = localStorage.getItem(DELETED_IDS_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function addDeletedLessonId(id: string): void {
+  if (typeof window === 'undefined' || !id) return;
+  try {
+    const set = getDeletedLessonIds();
+    set.add(id);
+    localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
+  } catch {}
+}
+
+function removeDeletedLessonId(id: string): void {
+  if (typeof window === 'undefined' || !id) return;
+  try {
+    const set = getDeletedLessonIds();
+    if (set.delete(id)) {
+      localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
+    }
+  } catch {}
+}
+
+function clearDeletedLessonIds(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.removeItem(DELETED_IDS_KEY);
+  } catch {}
+}
 
 /**
  * Detects whether a lesson or chapter corresponds to deprecated/unwanted legacy entries:
@@ -21,8 +58,19 @@ export function isUnwantedChapter(lesson?: Partial<Lesson> | { id?: string; titl
   if (signature.includes('cnr interactive') || signature.includes('cnr')) return true;
   if (signature.includes('04 english reader') || signature.includes('04_english reader')) return true;
   
-  // Specific legacy IDs
-  const legacyIds = ['lesson-f6cd3799', 'lesson-10e22c9c', 'lesson-6aa2afdb', 'lesson-audit-actual', 'chap-audit-actual', 'chap-1e00f8e7e7'];
+  // Specific legacy IDs & synthetic test-suite lesson IDs that must not appear in catalogues
+  const legacyIds = [
+    'lesson-f6cd3799', 'lesson-10e22c9c', 'lesson-6aa2afdb',
+    'lesson-audit-actual', 'chap-audit-actual', 'chap-1e00f8e7e7',
+    'scert-std4-maths-fractions', 'scert-std4-evs-wings-of-life', 'scert-std4-evs-water-cycle',
+    'lesson-dd1033fe', 'lesson-9a58b6a9', 'lesson-1e86bfb0', 'lesson-d5997e7d', 'lesson-be322a49',
+    'lesson-f605055a', 'lesson-f73a3413', 'lesson-8c43cfa0', 'lesson-6598ad4b', 'lesson-f196c19f',
+    'lesson-c44d9528', 'lesson-04ab23bf', 'lesson-4aace019', 'lesson-383eb9b8', 'lesson-1db0281f',
+    'lesson-cc71a0e1', 'lesson-55c059ad', 'lesson-68bfc80f', 'lesson-8f0d2f3f', 'lesson-f0b4a1a0',
+    'lesson-cab72f0b', 'lesson-0a6225a5', 'lesson-b0755039', 'lesson-27443c27', 'lesson-95921088',
+    'lesson-32ac3b8f', 'lesson-29b9d11c', 'lesson-40539df5', 'lesson-c5fe0572', 'lesson-6b78aeb2',
+    'lesson-cb82f9b2'
+  ];
   if (lesson.id && legacyIds.some(lid => lesson.id!.toLowerCase().includes(lid))) return true;
 
   return false;
@@ -117,16 +165,18 @@ export async function initializeStorage(): Promise<void> {
       };
     } catch (_) {}
     
+    const deletedIds = getDeletedLessonIds();
+
     if (count === 0) {
       for (const lesson of INITIAL_LESSONS) {
-        if (!isUnwantedChapter(lesson)) {
+        if (!isUnwantedChapter(lesson) && !deletedIds.has(lesson.id)) {
           store.put(lesson);
         }
       }
     } else {
-      // Check and seed only missing canonical sample lessons
+      // Check and seed only missing canonical sample lessons (unless explicitly deleted by teacher)
       for (const lesson of INITIAL_LESSONS) {
-        if (!isUnwantedChapter(lesson)) {
+        if (!isUnwantedChapter(lesson) && !deletedIds.has(lesson.id)) {
           const checkReq = store.get(lesson.id);
           checkReq.onsuccess = () => {
             if (!checkReq.result) {
@@ -177,8 +227,17 @@ export async function getAllLessons(): Promise<Lesson[]> {
     });
 
     localLessons.forEach(l => {
-      if (l && l.id && !lessonMap.has(l.id) && !isUnwantedChapter(l)) {
-        lessonMap.set(l.id, l);
+      if (l && l.id && !isUnwantedChapter(l)) {
+        const existing = lessonMap.get(l.id);
+        if (!existing) {
+          lessonMap.set(l.id, l);
+        } else {
+          const existingTime = existing.updatedAt ? Date.parse(existing.updatedAt) : 0;
+          const localTime = l.updatedAt ? Date.parse(l.updatedAt) : 0;
+          if ((l.version || 1) > (existing.version || 1) || localTime > existingTime) {
+            lessonMap.set(l.id, l);
+          }
+        }
       }
     });
   } catch (err) {
@@ -187,8 +246,9 @@ export async function getAllLessons(): Promise<Lesson[]> {
 
   // 3. Fallback to initial lessons if empty
   if (lessonMap.size === 0) {
+    const deletedIds = getDeletedLessonIds();
     INITIAL_LESSONS.forEach(l => {
-      if (!isUnwantedChapter(l)) lessonMap.set(l.id, l);
+      if (!isUnwantedChapter(l) && !deletedIds.has(l.id)) lessonMap.set(l.id, l);
     });
   }
 
@@ -202,38 +262,49 @@ export async function getAllLessons(): Promise<Lesson[]> {
  * Retrieves a single lesson by ID from backend SQLite first, then IndexedDB.
  */
 export async function getLessonById(id: string): Promise<Lesson | undefined> {
-  if (!id || isUnwantedChapter({ id })) return undefined;
+  if (!id || isUnwantedChapter({ id }) || getDeletedLessonIds().has(id)) return undefined;
 
-  // 1. Check authoritative backend SQLite first
+  let dbLesson: Lesson | null = null;
+  let localLesson: Lesson | undefined = undefined;
+
+  // 1. Check authoritative backend SQLite
   try {
-    const dbLesson = await fetchDbLessonById(id);
-    if (dbLesson && !isUnwantedChapter(dbLesson)) {
-      // Synchronize to IndexedDB for offline access
-      try {
-        await saveLesson(dbLesson);
-      } catch (_) {}
-      return dbLesson;
-    }
+    dbLesson = await fetchDbLessonById(id);
   } catch (err) {
     console.warn('Backend lesson fetch error, checking IndexedDB:', err);
   }
 
-  // 2. Fall back to local IndexedDB
+  // 2. Check local IndexedDB
   try {
     await initializeStorage();
     const db = await openDatabase();
-    const local = await new Promise<Lesson | undefined>((resolve, reject) => {
+    localLesson = await new Promise<Lesson | undefined>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readonly');
       const store = tx.objectStore(STORE_NAME);
       const req = store.get(id);
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
-    if (local && !isUnwantedChapter(local)) {
-      return local;
-    }
   } catch (err) {
-    console.warn('IndexedDB lesson fetch error, checking fallback initial lessons:', err);
+    console.warn('IndexedDB lesson fetch error:', err);
+  }
+
+  if (dbLesson && !isUnwantedChapter(dbLesson)) {
+    if (localLesson && !isUnwantedChapter(localLesson)) {
+      const dbTime = dbLesson.updatedAt ? Date.parse(dbLesson.updatedAt) : 0;
+      const localTime = localLesson.updatedAt ? Date.parse(localLesson.updatedAt) : 0;
+      if ((localLesson.version || 1) > (dbLesson.version || 1) || localTime > dbTime) {
+        return localLesson;
+      }
+    }
+    try {
+      await saveLesson(dbLesson);
+    } catch (_) {}
+    return dbLesson;
+  }
+
+  if (localLesson && !isUnwantedChapter(localLesson)) {
+    return localLesson;
   }
 
   // 3. Fallback to initial lessons
@@ -251,6 +322,8 @@ export async function saveLesson(lesson: Lesson): Promise<void> {
   if (!lesson || !lesson.id || !lesson.titleEn) {
     throw new Error('Cannot save invalid lesson: Lesson must have an ID and a title.');
   }
+
+  removeDeletedLessonId(lesson.id);
 
   try {
     const db = await openDatabase();
@@ -277,6 +350,8 @@ export async function saveLesson(lesson: Lesson): Promise<void> {
  * Deletes a lesson by ID from both SQLite backend and IndexedDB.
  */
 export async function deleteLesson(id: string): Promise<void> {
+  addDeletedLessonId(id);
+
   // 1. Delete from SQLite backend
   try {
     await deleteDbLesson(id);
@@ -303,6 +378,7 @@ export async function deleteLesson(id: string): Promise<void> {
  * Resets local lessons back to the default SCERT sample pack.
  */
 export async function resetLessonsToDefault(): Promise<void> {
+  clearDeletedLessonIds();
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -379,19 +455,27 @@ export async function importLessonsFromJson(jsonString: string): Promise<{ impor
       errors.push(`Lesson #${i + 1} (${item.id}) skipped: Missing lesson title.`);
       continue;
     }
-    if (!Array.isArray(item.slides) || item.slides.length === 0) {
-      errors.push(`Lesson #${i + 1} (${item.id}) skipped: Lesson must contain at least one slide.`);
+    const hasSlides = Array.isArray(item.slides) && item.slides.length > 0;
+    const hasSections = Array.isArray(item.readingSections) && item.readingSections.length > 0;
+    if (!hasSlides && !hasSections) {
+      errors.push(`Lesson #${i + 1} (${item.id}) skipped: Lesson must contain at least one slide or reading section.`);
       continue;
     }
 
     // Ensure safe defaults for optional fields while preserving activity modules
     const validatedLesson: Lesson = {
       id: item.id,
+      chapterId: item.chapterId || item.id,
       titleEn: item.titleEn || item.titleMl || 'Untitled Lesson',
       titleMl: item.titleMl || item.titleEn || 'പാഠം',
       subject: item.subject || 'General',
       grade: item.grade || 'Class 4',
+      unit: item.unit,
+      lessonNumber: item.lessonNumber,
+      lessonType: item.lessonType,
+      author: item.author,
       chapter: item.chapter || item.titleEn || 'Chapter',
+      readingSections: hasSections ? item.readingSections : undefined,
       languagePreference: item.languagePreference || 'bilingual',
       descriptionEn: item.descriptionEn || '',
       descriptionMl: item.descriptionMl || '',
@@ -400,7 +484,7 @@ export async function importLessonsFromJson(jsonString: string): Promise<{ impor
       concepts: Array.isArray(item.concepts) ? item.concepts : [],
       vocabulary: Array.isArray(item.vocabulary) ? item.vocabulary : [],
       durationMinutes: typeof item.durationMinutes === 'number' ? item.durationMinutes : 20,
-      slides: item.slides,
+      slides: Array.isArray(item.slides) ? item.slides : [],
       activities: Array.isArray(item.activities) ? item.activities : [],
       quiz: Array.isArray(item.quiz) ? item.quiz : [],
       tags: Array.isArray(item.tags) ? item.tags : ['Imported'],

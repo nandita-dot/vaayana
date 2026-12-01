@@ -26,7 +26,7 @@ console.log('   ✓ Algorithmic syllabification and phonetic pronouncing engine 
 console.log('\n2. Verifying Echo & Shadow Reading in Kalari Reading Studio...');
 const kalariSrc = fs.readFileSync(path.join(__dirname, 'src/components/activities/VaayanaKalariStudio.tsx'), 'utf-8');
 
-assert(kalariSrc.includes("'studio' | 'echo' | 'shadow'"), 'All three Kalari modes defined');
+assert(kalariSrc.includes("'studio' | 'echo' | 'shadow' | 'vocabulary'"), 'All Kalari modes defined');
 assert(kalariSrc.includes('കൂടെ വായിക്കാം (Echo)'), 'Echo reading mode label verified');
 assert(kalariSrc.includes('നിഴൽ വായന (Shadow)'), 'Shadow reading mode label verified');
 assert(kalariSrc.includes('playEchoModelSentence'), 'Echo model playback engine verified');

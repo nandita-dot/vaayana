@@ -9,6 +9,7 @@ export interface WordPhonicsInfo {
   syllables: string[];
   phonetic: string;
   ipa?: string;
+  meaningEn?: string;
   meaningMl?: string;
   exampleEn?: string;
   partOfSpeech?: string;
@@ -240,6 +241,498 @@ const CURATED_PHONICS_DICT: Record<string, WordPhonicsInfo> = {
     meaningMl: 'മന്ത്രിച്ചു / പതുക്കെ പറഞ്ഞു',
     exampleEn: 'The crowd whispered as the boy walked by.',
     partOfSpeech: 'verb'
+  },
+  // The Stone Soup (Unit: Delightful Bites) vocabulary & key story words
+  aroma: {
+    word: 'aroma',
+    syllables: ['a', 'ro', 'ma'],
+    phonetic: 'uh-ROH-muh',
+    ipa: '/əˈroʊ.mə/',
+    partOfSpeech: 'noun'
+  },
+  cottage: {
+    word: 'cottage',
+    syllables: ['cot', 'tage'],
+    phonetic: 'KOT-ij',
+    ipa: '/ˈkɒt.ɪdʒ/',
+    partOfSpeech: 'noun'
+  },
+  curiosity: {
+    word: 'curiosity',
+    syllables: ['cu', 'ri', 'os', 'i', 'ty'],
+    phonetic: 'kyoor-ee-OS-uh-tee',
+    ipa: '/ˌkjʊə.riˈɒs.ə.ti/',
+    partOfSpeech: 'noun'
+  },
+  delicious: {
+    word: 'delicious',
+    syllables: ['de', 'li', 'cious'],
+    phonetic: 'dih-LISH-uhs',
+    ipa: '/dɪˈlɪʃ.əs/',
+    partOfSpeech: 'adjective'
+  },
+  exhausted: {
+    word: 'exhausted',
+    syllables: ['ex', 'haus', 'ted'],
+    phonetic: 'ig-ZAWS-tid',
+    ipa: '/ɪɡˈzɔː.stɪd/',
+    partOfSpeech: 'adjective'
+  },
+  fulfilling: {
+    word: 'fulfilling',
+    syllables: ['ful', 'fill', 'ing'],
+    phonetic: 'fuhl-FIL-ing',
+    ipa: '/fʊlˈfɪl.ɪŋ/',
+    partOfSpeech: 'adjective'
+  },
+  giggle: {
+    word: 'giggle',
+    syllables: ['gig', 'gle'],
+    phonetic: 'GIG-uhl',
+    ipa: '/ˈɡɪɡ.əl/',
+    partOfSpeech: 'verb'
+  },
+  giggled: {
+    word: 'giggled',
+    syllables: ['gig', 'gled'],
+    phonetic: 'GIG-uhld',
+    ipa: '/ˈɡɪɡ.əld/',
+    partOfSpeech: 'verb'
+  },
+  hum: {
+    word: 'hum',
+    syllables: ['hum'],
+    phonetic: 'HUM',
+    ipa: '/hʌm/',
+    partOfSpeech: 'verb'
+  },
+  hummed: {
+    word: 'hummed',
+    syllables: ['hummed'],
+    phonetic: 'HUMD',
+    ipa: '/hʌmd/',
+    partOfSpeech: 'verb'
+  },
+  irritated: {
+    word: 'irritated',
+    syllables: ['ir', 'ri', 'ta', 'ted'],
+    phonetic: 'IR-uh-tay-tid',
+    ipa: '/ˈɪr.ɪ.teɪ.tɪd/',
+    partOfSpeech: 'adjective'
+  },
+  ordinary: {
+    word: 'ordinary',
+    syllables: ['or', 'di', 'na', 'ry'],
+    phonetic: 'OR-duh-nair-ee',
+    ipa: '/ˈɔː.dɪn.ər.i/',
+    partOfSpeech: 'adjective'
+  },
+  peek: {
+    word: 'peek',
+    syllables: ['peek'],
+    phonetic: 'PEEK',
+    ipa: '/piːk/',
+    partOfSpeech: 'verb'
+  },
+  peeked: {
+    word: 'peeked',
+    syllables: ['peeked'],
+    phonetic: 'PEEKT',
+    ipa: '/piːkt/',
+    partOfSpeech: 'verb'
+  },
+  sliced: {
+    word: 'sliced',
+    syllables: ['sliced'],
+    phonetic: 'SLYST',
+    ipa: '/slaɪst/',
+    partOfSpeech: 'verb'
+  },
+  stir: {
+    word: 'stir',
+    syllables: ['stir'],
+    phonetic: 'STUR',
+    ipa: '/stɜːr/',
+    partOfSpeech: 'verb'
+  },
+  stirred: {
+    word: 'stirred',
+    syllables: ['stirred'],
+    phonetic: 'STURD',
+    ipa: '/stɜːd/',
+    partOfSpeech: 'verb'
+  },
+  traveller: {
+    word: 'traveller',
+    syllables: ['trav', 'el', 'ler'],
+    phonetic: 'TRAV-uh-ler',
+    ipa: '/ˈtræv.əl.ər/',
+    partOfSpeech: 'noun'
+  },
+  villagers: {
+    word: 'villagers',
+    syllables: ['vil', 'la', 'gers'],
+    phonetic: 'VIL-uh-jerz',
+    ipa: '/ˈvɪl.ɪ.dʒəz/',
+    partOfSpeech: 'noun'
+  },
+  neighbour: {
+    word: 'neighbour',
+    syllables: ['neigh', 'bour'],
+    phonetic: 'NAY-ber',
+    ipa: '/ˈneɪ.bər/',
+    partOfSpeech: 'noun'
+  },
+  exclaimed: {
+    word: 'exclaimed',
+    syllables: ['ex', 'claimed'],
+    phonetic: 'ik-SKLAYMD',
+    ipa: '/ɪkˈskleɪmd/',
+    partOfSpeech: 'verb'
+  },
+  surprised: {
+    word: 'surprised',
+    syllables: ['sur', 'prised'],
+    phonetic: 'ser-PRYZD',
+    ipa: '/səˈpraɪzd/',
+    partOfSpeech: 'adjective'
+  },
+  announced: {
+    word: 'announced',
+    syllables: ['an', 'nounced'],
+    phonetic: 'uh-NOWNST',
+    ipa: '/əˈnaʊnst/',
+    partOfSpeech: 'verb'
+  },
+  // Being Healthy (Poem — Unit: Delightful Bites)
+  healthy: {
+    word: 'healthy',
+    syllables: ['heal', 'thy'],
+    phonetic: 'HEL-thee',
+    ipa: '/ˈhel.θi/',
+    partOfSpeech: 'adjective'
+  },
+  brush: {
+    word: 'brush',
+    syllables: ['brush'],
+    phonetic: 'BRUSH',
+    ipa: '/brʌʃ/',
+    partOfSpeech: 'verb'
+  },
+  fresh: {
+    word: 'fresh',
+    syllables: ['fresh'],
+    phonetic: 'FRESH',
+    ipa: '/freʃ/',
+    partOfSpeech: 'adjective'
+  },
+  between: {
+    word: 'between',
+    syllables: ['be', 'tween'],
+    phonetic: 'bih-TWEEN',
+    ipa: '/bɪˈtwiːn/',
+    partOfSpeech: 'preposition'
+  },
+  vegetables: {
+    word: 'vegetables',
+    syllables: ['veg', 'e', 'ta', 'bles'],
+    phonetic: 'VEJ-tuh-buhlz',
+    ipa: '/ˈvedʒ.tə.bəlz/',
+    partOfSpeech: 'noun'
+  },
+  energy: {
+    word: 'energy',
+    syllables: ['en', 'er', 'gy'],
+    phonetic: 'EN-er-jee',
+    ipa: '/ˈen.ə.dʒi/',
+    partOfSpeech: 'noun'
+  },
+  morning: {
+    word: 'morning',
+    syllables: ['mor', 'ning'],
+    phonetic: 'MOR-ning',
+    ipa: '/ˈmɔː.nɪŋ/',
+    partOfSpeech: 'noun'
+  },
+  fingers: {
+    word: 'fingers',
+    syllables: ['fin', 'gers'],
+    phonetic: 'FING-gerz',
+    ipa: '/ˈfɪŋ.ɡəz/',
+    partOfSpeech: 'noun'
+  },
+  without: {
+    word: 'without',
+    syllables: ['with', 'out'],
+    phonetic: 'with-OWT',
+    ipa: '/wɪðˈaʊt/',
+    partOfSpeech: 'preposition'
+  },
+  brother: {
+    word: 'brother',
+    syllables: ['broth', 'er'],
+    phonetic: 'BRUTH-er',
+    ipa: '/ˈbrʌð.ər/',
+    partOfSpeech: 'noun'
+  },
+  sister: {
+    word: 'sister',
+    syllables: ['sis', 'ter'],
+    phonetic: 'SIS-ter',
+    ipa: '/ˈsɪs.tər/',
+    partOfSpeech: 'noun'
+  },
+  // Journey of the Raindrop (Unit: Melody of Rain)
+  console: {
+    word: 'console',
+    syllables: ['con', 'sole'],
+    phonetic: 'kuhn-SOHL',
+    ipa: '/kənˈsəʊl/',
+    meaningMl: 'ആശ്വസിപ്പിക്കുക',
+    partOfSpeech: 'verb'
+  },
+  consoled: {
+    word: 'consoled',
+    syllables: ['con', 'soled'],
+    phonetic: 'kuhn-SOHLD',
+    ipa: '/kənˈsəʊld/',
+    meaningMl: 'ആശ്വസിപ്പിച്ചു',
+    partOfSpeech: 'verb'
+  },
+  flutter: {
+    word: 'flutter',
+    syllables: ['flut', 'ter'],
+    phonetic: 'FLUT-er',
+    ipa: '/ˈflʌt.ər/',
+    meaningMl: 'വേഗത്തിൽ ലഘുവായി ചലിക്കുക',
+    partOfSpeech: 'verb'
+  },
+  fluttering: {
+    word: 'fluttering',
+    syllables: ['flut', 'ter', 'ing'],
+    phonetic: 'FLUT-er-ing',
+    ipa: '/ˈflʌt.ər.ɪŋ/',
+    meaningMl: 'ചിറകടിച്ചു പറക്കുക',
+    partOfSpeech: 'verb'
+  },
+  fur: {
+    word: 'fur',
+    syllables: ['fur'],
+    phonetic: 'FUR',
+    ipa: '/fɜːr/',
+    meaningMl: 'മൃഗങ്ങളുടെ ശരീരത്തെ മൂടുന്ന കട്ടിയുള്ള മൃദുവായ രോമം',
+    partOfSpeech: 'noun'
+  },
+  pierce: {
+    word: 'pierce',
+    syllables: ['pierce'],
+    phonetic: 'PEERS',
+    ipa: '/pɪəs/',
+    meaningMl: 'തുളച്ചുകടക്കുക',
+    partOfSpeech: 'verb'
+  },
+  pierced: {
+    word: 'pierced',
+    syllables: ['pierced'],
+    phonetic: 'PEERST',
+    ipa: '/pɪəst/',
+    meaningMl: 'തുളച്ചുകടന്നു',
+    partOfSpeech: 'verb'
+  },
+  puddle: {
+    word: 'puddle',
+    syllables: ['pud', 'dle'],
+    phonetic: 'PUD-uhl',
+    ipa: '/ˈpʌd.əl/',
+    meaningMl: 'ചെറിയ വെള്ളക്കെട്ട്',
+    partOfSpeech: 'noun'
+  },
+  puddles: {
+    word: 'puddles',
+    syllables: ['pud', 'dles'],
+    phonetic: 'PUD-uhlz',
+    ipa: '/ˈpʌd.əlz/',
+    meaningMl: 'ചെറിയ വെള്ളക്കെട്ടുകൾ',
+    partOfSpeech: 'noun'
+  },
+  refreshing: {
+    word: 'refreshing',
+    syllables: ['re', 'fresh', 'ing'],
+    phonetic: 'rih-FRESH-ing',
+    ipa: '/rɪˈfreʃ.ɪŋ/',
+    meaningMl: 'ഉന്മേഷം നൽകുന്ന',
+    partOfSpeech: 'adjective'
+  },
+  rumble: {
+    word: 'rumble',
+    syllables: ['rum', 'ble'],
+    phonetic: 'RUM-buhl',
+    ipa: '/ˈrʌm.bəl/',
+    meaningMl: 'ഇടിമുഴക്കം',
+    partOfSpeech: 'noun'
+  },
+  rumbled: {
+    word: 'rumbled',
+    syllables: ['rum', 'bled'],
+    phonetic: 'RUM-buhld',
+    ipa: '/ˈrʌm.bəld/',
+    meaningMl: 'മുഴങ്ങി',
+    partOfSpeech: 'verb'
+  },
+  rustle: {
+    word: 'rustle',
+    syllables: ['rus', 'tle'],
+    phonetic: 'RUS-uhl',
+    ipa: '/ˈrʌs.əl/',
+    meaningMl: 'ഇലകളുടെ മർമരം',
+    partOfSpeech: 'verb'
+  },
+  rustled: {
+    word: 'rustled',
+    syllables: ['rus', 'tled'],
+    phonetic: 'RUS-uhld',
+    ipa: '/ˈrʌs.əld/',
+    meaningMl: 'മർമരം ഉണ്ടാക്കി',
+    partOfSpeech: 'verb'
+  },
+  seep: {
+    word: 'seep',
+    syllables: ['seep'],
+    phonetic: 'SEEP',
+    ipa: '/siːp/',
+    meaningMl: 'മണ്ണിലേക്ക് പതുക്കെ ഊർന്നിറങ്ങുക',
+    partOfSpeech: 'verb'
+  },
+  seeped: {
+    word: 'seeped',
+    syllables: ['seeped'],
+    phonetic: 'SEEPT',
+    ipa: '/siːpt/',
+    meaningMl: 'ഊർന്നിറങ്ങി',
+    partOfSpeech: 'verb'
+  },
+  shone: {
+    word: 'shone',
+    syllables: ['shone'],
+    phonetic: 'SHON',
+    ipa: '/ʃɒn/',
+    meaningMl: 'പ്രകാശിച്ചു',
+    partOfSpeech: 'verb'
+  },
+  sigh: {
+    word: 'sigh',
+    syllables: ['sigh'],
+    phonetic: 'SY',
+    ipa: '/saɪ/',
+    meaningMl: 'ആശ്വാസം പ്രകടിപ്പിക്കുന്ന നെടുവീർപ്പ്',
+    partOfSpeech: 'noun'
+  },
+  sighed: {
+    word: 'sighed',
+    syllables: ['sighed'],
+    phonetic: 'SYD',
+    ipa: '/saɪd/',
+    meaningMl: 'നെടുവീർപ്പിട്ടു',
+    partOfSpeech: 'verb'
+  },
+  splash: {
+    word: 'splash',
+    syllables: ['splash'],
+    phonetic: 'SPLASH',
+    ipa: '/splæʃ/',
+    meaningMl: 'ദ്രാവകത്തിലേക്ക് എന്തെങ്കിലും വീഴുമ്പോഴുണ്ടാകുന്ന വെള്ളം തെറിക്കുന്ന ശബ്ദം',
+    partOfSpeech: 'noun'
+  },
+  splat: {
+    word: 'splat',
+    syllables: ['splat'],
+    phonetic: 'SPLAT',
+    ipa: '/splæt/',
+    meaningMl: 'നനഞ്ഞ എന്തെങ്കിലും പ്രതലത്തിൽ പതിക്കുമ്പോഴുണ്ടാകുന്ന ശബ്ദം',
+    partOfSpeech: 'noun'
+  },
+  sunbeam: {
+    word: 'sunbeam',
+    syllables: ['sun', 'beam'],
+    phonetic: 'SUN-beem',
+    ipa: '/ˈsʌn.biːm/',
+    meaningMl: 'സൂര്യകിരണം',
+    partOfSpeech: 'noun'
+  },
+  sunbeams: {
+    word: 'sunbeams',
+    syllables: ['sun', 'beams'],
+    phonetic: 'SUN-beemz',
+    ipa: '/ˈsʌn.biːmz/',
+    meaningMl: 'സൂര്യകിരണങ്ങൾ',
+    partOfSpeech: 'noun'
+  },
+  trickle: {
+    word: 'trickle',
+    syllables: ['trick', 'le'],
+    phonetic: 'TRIK-uhl',
+    ipa: '/ˈtrɪk.əl/',
+    meaningMl: 'തുള്ളിതുള്ളിയായി പതുക്കെ ഒഴുകുക',
+    partOfSpeech: 'verb'
+  },
+  trickling: {
+    word: 'trickling',
+    syllables: ['trick', 'ling'],
+    phonetic: 'TRIK-ling',
+    ipa: '/ˈtrɪk.lɪŋ/',
+    meaningMl: 'തുള്ളിതുള്ളിയായി ഒഴുകുന്നു',
+    partOfSpeech: 'verb'
+  },
+  vanish: {
+    word: 'vanish',
+    syllables: ['van', 'ish'],
+    phonetic: 'VAN-ish',
+    ipa: '/ˈvæn.ɪʃ/',
+    meaningMl: 'പെട്ടെന്ന് അപ്രത്യക്ഷമാകുക',
+    partOfSpeech: 'verb'
+  },
+  whee: {
+    word: 'whee',
+    syllables: ['whee'],
+    phonetic: 'WEE',
+    ipa: '/wiː/',
+    meaningMl: 'ആഹ്ലാദം പ്രകടിപ്പിക്കുന്ന ശബ്ദം',
+    partOfSpeech: 'interjection'
+  },
+  raindrop: {
+    word: 'raindrop',
+    syllables: ['rain', 'drop'],
+    phonetic: 'RAYN-drop',
+    ipa: '/ˈreɪn.drɒp/',
+    partOfSpeech: 'noun'
+  },
+  raindrops: {
+    word: 'raindrops',
+    syllables: ['rain', 'drops'],
+    phonetic: 'RAYN-drops',
+    ipa: '/ˈreɪn.drɒps/',
+    partOfSpeech: 'noun'
+  },
+  adventure: {
+    word: 'adventure',
+    syllables: ['ad', 'ven', 'ture'],
+    phonetic: 'ad-VEN-cher',
+    ipa: '/ədˈven.tʃər/',
+    partOfSpeech: 'noun'
+  },
+  lightning: {
+    word: 'lightning',
+    syllables: ['light', 'ning'],
+    phonetic: 'LYT-ning',
+    ipa: '/ˈlaɪt.nɪŋ/',
+    partOfSpeech: 'noun'
+  },
+  rainbow: {
+    word: 'rainbow',
+    syllables: ['rain', 'bow'],
+    phonetic: 'RAYN-boh',
+    ipa: '/ˈreɪn.bəʊ/',
+    partOfSpeech: 'noun'
   }
 };
 

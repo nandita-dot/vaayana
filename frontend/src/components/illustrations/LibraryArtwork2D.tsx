@@ -1,32 +1,32 @@
 import React from 'react';
+import { ILLUSTRATION_PALETTE as P } from './illustrationPalette';
 
 export const LibraryArtwork2D: React.FC<{ className?: string }> = ({ className = 'w-full h-full' }) => {
   return (
     <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <circle cx="60" cy="60" r="48" fill="#563580" fillOpacity="0.12" />
-      
-      {/* Stack of colorful books */}
-      <g transform="translate(25, 40)">
-        {/* Book 1 (Bottom): Deep Purple */}
-        <rect x="0" y="32" width="70" height="14" rx="2.5" fill="#563580" stroke="#3D2060" strokeWidth="1.2" />
-        <rect x="8" y="34" width="60" height="10" fill="#FAF6EE" />
-        <line x1="12" y1="36" x2="12" y2="42" stroke="#FFD166" strokeWidth="1.5" />
+      <circle cx="60" cy="60" r="46" fill={P.purple} fillOpacity="0.14" stroke={P.purple} strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="4 4" />
 
-        {/* Book 2 (Middle): Muted Green */}
-        <rect x="5" y="18" width="62" height="14" rx="2.5" fill="#5E8A5A" stroke="#3E633B" strokeWidth="1.2" />
-        <rect x="12" y="20" width="53" height="10" fill="#FAF6EE" />
-        <line x1="16" y1="22" x2="16" y2="28" stroke="#FFE082" strokeWidth="1.5" />
+      {/* Hand-drawn stack of classroom textbooks */}
+      <g transform="translate(24, 38)">
+        {/* Bottom Book */}
+        <rect x="0" y="34" width="72" height="15" rx="3" fill={P.purple} stroke={P.ink} strokeWidth="1.8" />
+        <rect x="8" y="36" width="60" height="10" rx="1.5" fill={P.paper} />
+        <line x1="13" y1="38" x2="13" y2="44" stroke={P.yellow} strokeWidth="2" strokeLinecap="round" />
 
-        {/* Book 3 (Top): Golden Orange */}
-        <rect x="10" y="4" width="54" height="14" rx="2.5" fill="#FFA726" stroke="#D87A00" strokeWidth="1.2" />
-        <rect x="16" y="6" width="46" height="10" fill="#FAF6EE" />
-        <line x1="20" y1="8" x2="20" y2="14" stroke="#563580" strokeWidth="1.5" />
+        {/* Middle Book */}
+        <rect x="5" y="19" width="64" height="15" rx="3" fill={P.mint} stroke={P.ink} strokeWidth="1.8" />
+        <rect x="12" y="21" width="53" height="10" rx="1.5" fill={P.paper} />
+        <line x1="17" y1="23" x2="17" y2="29" stroke={P.coral} strokeWidth="2" strokeLinecap="round" />
+
+        {/* Top Book */}
+        <rect x="10" y="4" width="56" height="15" rx="3" fill={P.yellow} stroke={P.ink} strokeWidth="1.8" />
+        <rect x="16" y="6" width="46" height="10" rx="1.5" fill={P.paper} />
+        <line x1="21" y1="8" x2="21" y2="14" stroke={P.purple} strokeWidth="2" strokeLinecap="round" />
       </g>
 
-      {/* Floating Golden Star */}
-      <circle cx="85" cy="30" r="3" fill="#FFD166" />
-      <circle cx="35" cy="32" r="2" fill="#8FAF91" />
+      {/* Hand-drawn dots */}
+      <circle cx="88" cy="29" r="3" fill={P.yellow} />
+      <circle cx="32" cy="31" r="2.5" fill={P.mint} />
     </svg>
   );
 };
-

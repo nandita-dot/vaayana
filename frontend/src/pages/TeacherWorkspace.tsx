@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
-import { getAllLessons, isUnwantedChapter } from '../services/storage';
-import { checkAiStatus, fetchDbLessons } from '../services/api';
+import { getAllLessons, deleteLesson, isUnwantedChapter } from '../services/storage';
+import { checkAiStatus } from '../services/api';
 import { Lesson, AiStatusResponse } from '../types';
 import { UploadModal } from '../components/UploadModal';
 import { LibraryArtwork2D } from '../components/illustrations/LibraryArtwork2D';
@@ -20,7 +20,9 @@ import {
   Clock, 
   Layers, 
   Info,
-  GraduationCap
+  GraduationCap,
+  Edit3,
+  Trash2
 } from 'lucide-react';
 
 export const TeacherWorkspace: React.FC = () => {
@@ -29,6 +31,8 @@ export const TeacherWorkspace: React.FC = () => {
 
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingLesson, setEditingLesson] = useState<Lesson | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<string>('all');
   const [selectedGrade, setSelectedGrade] = useState<string>('Class 4');
   const [searchQuery, setSearchQuery] = useState('');
@@ -40,22 +44,10 @@ export const TeacherWorkspace: React.FC = () => {
 
   const loadLessons = async () => {
     try {
-      const localList = await getAllLessons();
-      const dbList = await fetchDbLessons();
-      
-      const lessonMap = new Map<string, Lesson>();
-      dbList.forEach(l => {
-        if (!isUnwantedChapter(l)) lessonMap.set(l.id, l);
-      });
-      localList.forEach(l => {
-        if (!isUnwantedChapter(l)) lessonMap.set(l.id, l);
-      });
-      
-      setLessons(Array.from(lessonMap.values()));
-    } catch (e) {
-      console.warn('Error loading lessons:', e);
       const list = await getAllLessons();
       setLessons(list.filter(l => !isUnwantedChapter(l)));
+    } catch (e) {
+      console.warn('Error loading lessons:', e);
     }
   };
 
@@ -66,6 +58,16 @@ export const TeacherWorkspace: React.FC = () => {
 
   const handleLessonCreated = () => {
     loadLessons();
+  };
+
+  const handleDeleteLesson = async (id: string) => {
+    try {
+      await deleteLesson(id);
+      setConfirmDeleteId(null);
+      await loadLessons();
+    } catch (e) {
+      console.warn('Delete lesson error:', e);
+    }
   };
 
   const filteredLessons = lessons.filter(lesson => {
@@ -114,7 +116,10 @@ export const TeacherWorkspace: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <button
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => {
+                setEditingLesson(null);
+                setIsModalOpen(true);
+              }}
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-black text-sm sm:text-base shadow-xl shadow-violet-950/80 transition-all hover:scale-105 active:scale-95 border border-cyan-400/40 cursor-pointer"
             >
               <Upload className="w-5 h-5 text-white" />
@@ -186,7 +191,10 @@ export const TeacherWorkspace: React.FC = () => {
             {language === 'ml' ? 'ക്ലാസ്സ് 4 പാഠങ്ങൾ' : 'Class 4 Prepared Lessons'}
           </h2>
           <button
-            onClick={() => setIsModalOpen(true)}
+            onClick={() => {
+              setEditingLesson(null);
+              setIsModalOpen(true);
+            }}
             className="flex items-center gap-1.5 text-xs font-black text-cyan-300 hover:text-cyan-200 cursor-pointer transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -257,8 +265,8 @@ export const TeacherWorkspace: React.FC = () => {
                       <h3 className={`text-xl font-black text-white group-hover:text-cyan-300 transition-colors line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
                         {title}
                       </h3>
-                      <p className="text-xs font-bold text-indigo-300/70 mt-1">
-                        {lesson.chapter}
+                      <p className="text-xs font-bold text-indigo-300/80 mt-1">
+                        {lesson.unit ? `${lesson.unit}${lesson.lessonNumber ? ` • Lesson ${lesson.lessonNumber}` : ''}${lesson.lessonType ? ` • ${lesson.lessonType}` : ''}` : lesson.chapter}
                       </p>
                     </div>
 
@@ -270,26 +278,73 @@ export const TeacherWorkspace: React.FC = () => {
                     <div className="flex items-center gap-3 pt-2 text-xs font-bold text-indigo-300/70 border-t border-violet-500/20">
                       <span className="flex items-center gap-1">
                         <Layers className="w-3.5 h-3.5 text-cyan-300" />
-                        {lesson.slides?.length || 0} Slides
+                        {lesson.readingSections?.length || lesson.slides?.length || 0} {lesson.lessonType === 'Poem' ? 'Stanzas' : lesson.subject === 'English' ? 'Sections' : 'Slides'}
                       </span>
-                      {lesson.concepts && (
-                        <span className="text-amber-300">• {lesson.concepts.length} Concepts</span>
-                      )}
-                      {lesson.quiz && (
-                        <span className="text-cyan-300">• {lesson.quiz.length} Questions</span>
+                      {lesson.subject === 'English' ? (
+                        <span className="text-amber-300">• {lesson.vocabulary?.length || 0} Vocabulary Words</span>
+                      ) : (
+                        <>
+                          {lesson.concepts && lesson.concepts.length > 0 && (
+                            <span className="text-amber-300">• {lesson.concepts.length} Concepts</span>
+                          )}
+                          {lesson.quiz && lesson.quiz.length > 0 && (
+                            <span className="text-cyan-300">• {lesson.quiz.length} Questions</span>
+                          )}
+                        </>
                       )}
                     </div>
                   </div>
 
                   {/* Card Bottom Actions */}
-                  <div className="pt-6 flex items-center gap-2">
-                    <button
-                      onClick={() => navigate(`/lesson/${lesson.id}`)}
-                      className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl ${btnClass} text-white font-black text-xs sm:text-sm shadow-lg transition-all active:scale-95 cursor-pointer`}
-                    >
-                      <Tv className="w-4 h-4 text-white" />
-                      <span>{language === 'ml' ? 'ക്ലാസ്സിൽ കാണിക്കുക' : 'Present in Classroom'}</span>
-                    </button>
+                  <div className="pt-6 space-y-2.5">
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => navigate(`/lesson/${lesson.id}`)}
+                        className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl ${btnClass} text-white font-black text-xs sm:text-sm shadow-lg transition-all active:scale-95 cursor-pointer`}
+                      >
+                        <Tv className="w-4 h-4 text-white" />
+                        <span>{language === 'ml' ? 'ക്ലാസ്സിൽ കാണിക്കുക' : 'Present in Classroom'}</span>
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          setEditingLesson(lesson);
+                          setIsModalOpen(true);
+                        }}
+                        className="p-3 rounded-2xl bg-[#1A2044] hover:bg-violet-700 text-cyan-200 hover:text-white border border-violet-500/30 transition-all cursor-pointer active:scale-95"
+                        title="Edit Lesson Title, Story & Vocabulary"
+                      >
+                        <Edit3 className="w-4 h-4" />
+                      </button>
+
+                      <button
+                        onClick={() => setConfirmDeleteId(confirmDeleteId === lesson.id ? null : lesson.id)}
+                        className="p-3 rounded-2xl bg-[#1A2044] hover:bg-rose-700 text-slate-300 hover:text-white border border-violet-500/30 transition-all cursor-pointer active:scale-95"
+                        title="Remove Lesson"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    {confirmDeleteId === lesson.id && (
+                      <div className="p-2.5 rounded-xl bg-rose-950/90 border border-rose-500/40 flex items-center justify-between text-xs">
+                        <span className="text-rose-200 font-bold">Remove this lesson?</span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => handleDeleteLesson(lesson.id)}
+                            className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-black cursor-pointer"
+                          >
+                            Confirm
+                          </button>
+                          <button
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="text-slate-300 hover:text-white cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               );
@@ -298,11 +353,15 @@ export const TeacherWorkspace: React.FC = () => {
         )}
       </div>
 
-      {/* Upload & AI Extraction Modal */}
+      {/* Upload & Edit Modal */}
       <UploadModal 
         isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)}
+        onClose={() => {
+          setIsModalOpen(false);
+          setEditingLesson(null);
+        }}
         onLessonCreated={handleLessonCreated}
+        editingLesson={editingLesson}
       />
 
     </div>

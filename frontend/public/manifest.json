@@ -5,8 +5,8 @@
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F1F4EE",
-  "theme_color": "#111713",
+  "background_color": "#111114",
+  "theme_color": "#111114",
   "lang": "ml",
   "categories": ["education"],
   "icons": [
