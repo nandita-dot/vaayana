@@ -150,81 +150,81 @@ export const EmphasisWordAnimator: React.FC<EmphasisWordAnimatorProps> = ({
     icon: React.ReactNode;
   }> = {
     enormous: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#FFD166]',
-      textColor: 'text-[#1B1922]',
-      badgeBg: 'bg-[#FFF3D1] text-[#5C4308] border-[#FFD166]',
-      icon: <Sparkles className="w-5 h-5 text-[#B45309]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#EBCB78]',
+      textColor: 'text-[#172D2A]',
+      badgeBg: 'bg-[#FAF1D6] text-[#4A3809] border-[#EBCB78]',
+      icon: <Sparkles className="w-5 h-5 text-[#7A5D12]" />
     },
     huge: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#7950B8]',
-      textColor: 'text-[#563580]',
-      badgeBg: 'bg-[#EDE5F7] text-[#563580] border-[#7950B8]/40',
-      icon: <Sparkles className="w-5 h-5 text-[#7950B8]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#B9A4E8]',
+      textColor: 'text-[#2B1F4E]',
+      badgeBg: 'bg-[#EFEAF9] text-[#2B1F4E] border-[#B9A4E8]',
+      icon: <Sparkles className="w-5 h-5 text-[#4D3C7A]" />
     },
     tiny: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#72D6B0]',
-      textColor: 'text-[#124D37]',
-      badgeBg: 'bg-[#DFF7ED] text-[#124D37] border-[#72D6B0]',
-      icon: <Sparkles className="w-4 h-4 text-[#124D37]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#9BC9AE]',
+      textColor: 'text-[#143326]',
+      badgeBg: 'bg-[#E2F1E8] text-[#143326] border-[#9BC9AE]',
+      icon: <Sparkles className="w-4 h-4 text-[#143326]" />
     },
     fast: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#FF8066]',
-      textColor: 'text-[#6B2416]',
-      badgeBg: 'bg-[#FFE3DD] text-[#6B2416] border-[#FF8066]',
-      icon: <Zap className="w-5 h-5 text-[#C2410C]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#E99A83]',
+      textColor: 'text-[#592316]',
+      badgeBg: 'bg-[#FBE6DF] text-[#592316] border-[#E99A83]',
+      icon: <Zap className="w-5 h-5 text-[#8A3622]" />
     },
     slow: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#65C7F7]',
-      textColor: 'text-[#0D4363]',
-      badgeBg: 'bg-[#DFF3FD] text-[#0D4363] border-[#65C7F7]',
-      icon: <Clock className="w-5 h-5 text-[#0D4363]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#9BC9AE]',
+      textColor: 'text-[#172D2A]',
+      badgeBg: 'bg-[#E2F1E8] text-[#143326] border-[#9BC9AE]',
+      icon: <Clock className="w-5 h-5 text-[#143326]" />
     },
     up: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#72D6B0]',
-      textColor: 'text-[#124D37]',
-      badgeBg: 'bg-[#DFF7ED] text-[#124D37] border-[#72D6B0]',
-      icon: <ArrowUp className="w-5 h-5 text-[#124D37]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#9BC9AE]',
+      textColor: 'text-[#143326]',
+      badgeBg: 'bg-[#E2F1E8] text-[#143326] border-[#9BC9AE]',
+      icon: <ArrowUp className="w-5 h-5 text-[#143326]" />
     },
     down: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#FFD166]',
-      textColor: 'text-[#5C4308]',
-      badgeBg: 'bg-[#FFF3D1] text-[#5C4308] border-[#FFD166]',
-      icon: <ArrowDown className="w-5 h-5 text-[#5C4308]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#EBCB78]',
+      textColor: 'text-[#4A3809]',
+      badgeBg: 'bg-[#FAF1D6] text-[#4A3809] border-[#EBCB78]',
+      icon: <ArrowDown className="w-5 h-5 text-[#4A3809]" />
     },
     hot: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#FF8066]',
-      textColor: 'text-[#6B2416]',
-      badgeBg: 'bg-[#FFE3DD] text-[#6B2416] border-[#FF8066]',
-      icon: <Flame className="w-5 h-5 text-[#C2410C]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#E99A83]',
+      textColor: 'text-[#592316]',
+      badgeBg: 'bg-[#FBE6DF] text-[#592316] border-[#E99A83]',
+      icon: <Flame className="w-5 h-5 text-[#8A3622]" />
     },
     cold: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#65C7F7]',
-      textColor: 'text-[#0D4363]',
-      badgeBg: 'bg-[#DFF3FD] text-[#0D4363] border-[#65C7F7]',
-      icon: <Snowflake className="w-5 h-5 text-[#0D4363]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#9BC9AE]',
+      textColor: 'text-[#172D2A]',
+      badgeBg: 'bg-[#E2F1E8] text-[#143326] border-[#9BC9AE]',
+      icon: <Snowflake className="w-5 h-5 text-[#143326]" />
     },
     bounce: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#7950B8]',
-      textColor: 'text-[#563580]',
-      badgeBg: 'bg-[#EDE5F7] text-[#563580] border-[#7950B8]/40',
-      icon: <Sparkles className="w-5 h-5 text-[#7950B8]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#B9A4E8]',
+      textColor: 'text-[#2B1F4E]',
+      badgeBg: 'bg-[#EFEAF9] text-[#2B1F4E] border-[#B9A4E8]',
+      icon: <Sparkles className="w-5 h-5 text-[#4D3C7A]" />
     },
     none: {
-      bg: 'bg-[#F5F0E6]',
-      border: 'border-[#D8CBB5]',
-      textColor: 'text-[#1B1922]',
-      badgeBg: 'bg-[#EFE6D5] text-[#1B1922] border-[#D8CBB5]',
-      icon: <Sparkles className="w-5 h-5 text-[#524B63]" />
+      bg: 'bg-[#F4EEDC]',
+      border: 'border-[#CFC6B0]',
+      textColor: 'text-[#172D2A]',
+      badgeBg: 'bg-[#EAE2CC] text-[#172D2A] border-[#CFC6B0]',
+      icon: <Sparkles className="w-5 h-5 text-[#4A5954]" />
     }
   };
 
@@ -232,21 +232,21 @@ export const EmphasisWordAnimator: React.FC<EmphasisWordAnimatorProps> = ({
   const variants = getEffectVariants(emphasisWord.effect);
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl p-6 sm:p-8 border-2 ${style.border} ${style.bg} shadow-paper flex flex-col items-center justify-center min-h-[280px] text-center select-none`}>
+    <div className={`relative overflow-hidden rounded-2xl p-6 sm:p-8 border-2 ${style.border} ${style.bg} shadow-paper flex flex-col items-center justify-center min-h-[260px] text-center select-none`}>
       
       {/* Top Tag & Effect Badge */}
       <div className="w-full flex items-center justify-between gap-2 pb-4">
-        <span className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-[#EFE6D5] text-[#1B1922] border border-[#D8CBB5] flex items-center gap-1.5">
+        <span className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-[#EAE2CC] text-[#172D2A] border border-[#CFC6B0] flex items-center gap-1.5">
           {style.icon}
           <span>Word Power: {emphasisWord.effect.toUpperCase()}</span>
         </span>
 
         <button
           onClick={replay}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#18171D] hover:bg-[#211F28] text-[#EDE5F7] font-bold text-xs border border-[#2E2A38] transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#20252C] hover:bg-[#2B323B] text-[#F4EEDC] font-bold text-xs border border-[#3D4652] transition-colors cursor-pointer"
           title="Replay animation"
         >
-          <RotateCcw className="w-3.5 h-3.5 text-[#FFD166]" />
+          <RotateCcw className="w-3.5 h-3.5 text-[#EBCB78]" />
           <span>Replay</span>
         </button>
       </div>
@@ -260,7 +260,7 @@ export const EmphasisWordAnimator: React.FC<EmphasisWordAnimatorProps> = ({
             animate={variants.animate}
             className="flex flex-col items-center justify-center"
           >
-            <h1 className={`font-extrabold tracking-tight ${style.textColor} leading-none font-reading ${
+            <h1 className={`font-bold tracking-tight ${style.textColor} leading-none font-serif ${
               emphasisWord.effect === 'enormous' || emphasisWord.effect === 'huge'
                 ? 'text-5xl sm:text-7xl'
                 : emphasisWord.effect === 'tiny'
@@ -283,12 +283,12 @@ export const EmphasisWordAnimator: React.FC<EmphasisWordAnimatorProps> = ({
             {emphasisWord.meaningMl}
           </div>
           {emphasisWord.exampleSentenceEn && (
-            <p className="text-base sm:text-lg font-reading font-medium text-[#1B1922] mt-2 italic max-w-xl">
+            <p className="text-base sm:text-lg font-serif font-medium text-[#172D2A] mt-2 italic max-w-xl">
               "{emphasisWord.exampleSentenceEn}"
             </p>
           )}
           {emphasisWord.exampleSentenceMl && (
-            <p className="text-sm font-malayalam text-[#524B63] max-w-xl">
+            <p className="text-sm font-malayalam text-[#4A5954] max-w-xl">
               {emphasisWord.exampleSentenceMl}
             </p>
           )}
@@ -296,7 +296,7 @@ export const EmphasisWordAnimator: React.FC<EmphasisWordAnimatorProps> = ({
       </div>
 
       {/* Bottom Hint */}
-      <div className="text-xs font-semibold text-[#524B63] mt-2">
+      <div className="text-xs font-semibold text-[#4A5954] mt-2">
         Touch the word to replay animation
       </div>
 

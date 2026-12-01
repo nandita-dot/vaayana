@@ -156,34 +156,34 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
   return (
     <div
-      className="bg-[#18171D] rounded-2xl p-5 sm:p-8 border border-[#2E2A38] shadow-darkCard space-y-6 select-none"
+      className="bg-[#203B35] rounded-2xl p-5 sm:p-8 border border-[#31544C] shadow-editorial space-y-6 select-none"
       style={{ '--slide-font-scale': fontScale } as React.CSSProperties}
     >
 
       {/* Slide Header & Bilingual Switch */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#2E2A38]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#31544C]">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg border ${(slide.slideType || '').includes('activity') || (slide.visualType || '').includes('activity') || (slide.interactiveModule || '') !== ''
-              ? 'bg-[#FFE3DD] text-[#6B2416] border-[#FF8066]/60'
+              ? 'bg-[#E99A83] text-[#172D2A] border-[#D98268]'
               : (slide.slideType || '').includes('grounding')
-                ? 'bg-[#FFF3D1] text-[#5C4308] border-[#FFD166]/60'
-                : 'bg-[#7950B8] text-white border-[#7950B8]'
+                ? 'bg-[#EBCB78] text-[#172D2A] border-[#D6B45B]'
+                : 'bg-[#B9A4E8] text-[#172D2A] border-[#9F86D8]'
               }`}>
               {slide.slideType ? slide.slideType.replace('_', ' ') : (slide.visualType || 'concept').replace('_', ' ')}
             </span>
             {slide.sourcePageRef && (
-              <span className="text-xs font-bold text-[#BDB4CC] bg-[#211F28] px-2.5 py-1 rounded-lg border border-[#2E2A38] flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-[#FFD166]" />
+              <span className="text-xs font-bold text-[#C5C9C3] bg-[#172D2A] px-2.5 py-1 rounded-lg border border-[#31544C] flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5 text-[#EBCB78]" />
                 <span>{slide.sourcePageRef}</span>
               </span>
             )}
           </div>
-          <h2 className={`slide-scaled-title font-extrabold text-[#EDE5F7] mt-2.5 tracking-tight ${language === 'ml' ? 'font-malayalam' : ''}`}>
+          <h2 className={`slide-scaled-title font-serif font-semibold text-[#F4EEDC] mt-2.5 tracking-tight ${language === 'ml' ? 'font-malayalam' : ''}`}>
             {title}
           </h2>
           {bilingualView && (
-            <h3 className="text-lg font-bold text-slate-300 mt-1 italic font-malayalam">
+            <h3 className="text-lg font-semibold text-[#C5C9C3] mt-1 italic font-malayalam">
               {language === 'ml' ? slide.titleEn : slide.titleMl}
             </h3>
           )}
@@ -191,27 +191,27 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
         <button
           onClick={() => setBilingualView(!bilingualView)}
-          className={`self-start sm:self-auto flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all ${bilingualView
-            ? 'bg-[#7950B8] text-white border-[#7950B8] shadow-sm'
-            : 'bg-[#17151B] text-[#EDE5F7] hover:bg-[#1D1A24] border-[#2E263B]'
+          className={`self-start sm:self-auto flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${bilingualView
+            ? 'bg-[#B9A4E8] text-[#172D2A] border-[#9F86D8]'
+            : 'bg-[#20252C] text-[#F4EEDC] hover:bg-[#2B323B] border-[#3D4652]'
             }`}
           title="Toggle side-by-side English/Malayalam translations"
         >
-          <Layers className="w-3.5 h-3.5" />
+          <Layers className="w-4 h-4" />
           <span>{bilingualView ? 'Side-by-Side Active' : 'Dual Language'}</span>
         </button>
       </div>
 
       {/* Grounded Evidence Snippet Banner */}
       {slide.evidenceSnippet && (
-        <div className="p-3.5 bg-amber-950/40 rounded-2xl border border-amber-600/40 text-xs text-amber-200 flex items-start gap-2.5 shadow-sm">
-          <BookOpen className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="p-4 bg-[#172D2A] rounded-2xl border border-[#EBCB78]/40 text-xs sm:text-sm text-[#F4EEDC] flex items-start gap-3">
+          <BookOpen className="w-4 h-4 text-[#EBCB78] shrink-0 mt-0.5" />
           <div>
-            <span className="font-extrabold text-amber-300 block text-[11px]">
+            <span className="font-bold text-[#EBCB78] block text-xs">
               {language === 'ml' ? 'പാഠപുസ്തക തെളിവ് (Textbook Grounding):' : 'Textbook Citation Quote:'}
-              {slide.sourcePageRef && <span className="ml-1 text-[10px] font-normal text-amber-300/80">({slide.sourcePageRef})</span>}
+              {slide.sourcePageRef && <span className="ml-1.5 text-xs font-normal text-[#C5C9C3]">({slide.sourcePageRef})</span>}
             </span>
-            <p className="italic text-amber-200 mt-0.5 leading-relaxed font-serif">"{slide.evidenceSnippet}"</p>
+            <p className="italic text-[#F4EEDC] mt-0.5 leading-relaxed font-serif">"{slide.evidenceSnippet}"</p>
           </div>
         </div>
       )}
@@ -298,23 +298,19 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
           {/* Left/Top: Interactive Visual Box */}
-          <div className="lg:col-span-5 bg-[#17151B] p-6 sm:p-7 rounded-3xl border border-[#2E263B] flex flex-col justify-between shadow-sm relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-              <Sparkles className="w-32 h-32 text-[#7950B8]" />
-            </div>
-
+          <div className="lg:col-span-5 bg-[#20252C] p-6 sm:p-7 rounded-2xl border border-[#3D4652] flex flex-col justify-between relative overflow-hidden">
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <span className="p-2 rounded-xl bg-[#1D1A24] text-[#A881E6] shadow-xs">
+                <span className="p-2 rounded-xl bg-[#172D2A] text-[#9BC9AE] border border-[#31544C]">
                   <Eye className="w-5 h-5" />
                 </span>
-                <span className="font-bold text-xs uppercase tracking-wider text-slate-300 font-mono">
+                <span className="font-bold text-xs uppercase tracking-wider text-[#C5C9C3] font-mono">
                   {language === 'ml' ? 'ദൃശ്യ സഹായി' : 'Smartboard Visual Concept'}
                 </span>
               </div>
 
               <div className="space-y-3">
-                <div className="w-full min-h-[190px] rounded-2xl bg-[#111114] border border-[#2E263B] p-4 flex flex-col items-center justify-center text-center shadow-inner relative overflow-hidden">
+                <div className="w-full min-h-[190px] rounded-xl bg-[#172D2A] border border-[#31544C] p-4 flex flex-col items-center justify-center text-center relative overflow-hidden">
                   <div className="w-full h-32 mb-2 flex items-center justify-center">
                     <ChapterIllustration2D
                       topic={slide.slideType || ''}
@@ -322,7 +318,7 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
                       className="w-full h-full"
                     />
                   </div>
-                  <p className="text-xs sm:text-sm font-bold text-white font-malayalam leading-relaxed">
+                  <p className="text-xs sm:text-sm font-bold text-[#F4EEDC] font-malayalam leading-relaxed">
                     {language === 'ml'
                       ? (slide.visualDescriptionMl || slide.visualDescriptionEn || 'ആശയത്തെ വ്യക്തമാക്കുന്ന ദൃശ്യം')
                       : (slide.visualDescriptionEn || slide.visualDescriptionMl || 'Diagram illustrating concept')}
@@ -333,9 +329,9 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
             {/* Teacher Notes Tip */}
             {slide.teacherNotesMl && (
-              <div className="mt-4 p-3.5 bg-[#111114] text-[#EDE5F7] rounded-2xl border border-[#2E263B] text-xs">
-                <span className="font-black text-[#A881E6] block mb-0.5">അധ്യാപക സഹായി (Teacher Note):</span>
-                <span className="font-malayalam text-slate-200">
+              <div className="mt-4 p-3.5 bg-[#172D2A] text-[#F4EEDC] rounded-xl border border-[#31544C] text-xs sm:text-sm">
+                <span className="font-bold text-[#EBCB78] block mb-0.5">അധ്യാപക സഹായി (Teacher Note):</span>
+                <span className="font-malayalam text-[#C5C9C3]">
                   {language === 'ml' ? slide.teacherNotesMl : (slide.teacherNotesEn || slide.teacherNotesMl)}
                 </span>
               </div>
@@ -343,15 +339,15 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
           </div>
 
           {/* Right/Bottom: Story Narrative & Key Insights on Warm Paper */}
-          <div className="lg:col-span-7 bg-[#F5F0E6] text-[#1B1922] p-6 sm:p-8 rounded-2xl border border-[#D8CBB5] shadow-paper flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-7 surface-paper text-[#172D2A] p-6 sm:p-8 rounded-2xl border border-[#CFC6B0] shadow-paper flex flex-col justify-between space-y-6">
 
             <div className="space-y-4">
-              <p className={`slide-scaled-body text-[#1B1922] font-medium ${language === 'ml' ? 'font-malayalam' : ''}`}>
+              <p className={`slide-scaled-body text-[#172D2A] font-medium ${language === 'ml' ? 'font-malayalam' : ''}`}>
                 {renderTextWithPronunciation(content, language === 'en' || subject === 'English')}
               </p>
 
               {bilingualView && (
-                <p className="slide-scaled-caption text-[#524B63] italic border-t border-[#D8CBB5] pt-3">
+                <p className="slide-scaled-caption text-[#4A5954] italic border-t border-[#CFC6B0] pt-3">
                   {renderTextWithPronunciation(
                     language === 'ml' ? slide.contentEn : slide.contentMl,
                     language === 'ml' || subject === 'English'
@@ -361,13 +357,13 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
               {/* Difficult Words Touch Pronunciation Bar (For English Lessons) */}
               {difficultWordsMap.size > 0 && (
-                <div className="mt-4 p-4 rounded-2xl bg-[#0D1226] border border-amber-500/30 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs font-bold text-amber-300">
+                <div className="mt-4 p-4 rounded-xl bg-[#EAE2CC] border border-[#CFC6B0] space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#172D2A]">
                     <span className="flex items-center gap-1.5">
-                      <Volume2 className="w-4 h-4 text-amber-300" />
+                      <Volume2 className="w-4 h-4 text-[#172D2A]" />
                       <span>{language === 'ml' ? 'പ്രയാസമുള്ള വാക്കുകൾ (ഉച്ചാരണം കേൾക്കാൻ തൊടുക):' : 'Difficult Words (Tap to Hear Pronunciation):'}</span>
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">{difficultWordsMap.size} words</span>
+                    <span className="text-xs text-[#4A5954] font-mono">{difficultWordsMap.size} words</span>
                   </div>
 
                   <div className="flex flex-wrap gap-2 pt-1">
@@ -380,16 +376,16 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
                             e.stopPropagation();
                             pronounceWord(vocab.word);
                           }}
-                          className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${isPronouncing
-                            ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md scale-105'
-                            : 'bg-[#070A14] hover:bg-amber-950/60 text-amber-200 border-amber-500/40 hover:border-amber-400'
+                          className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors cursor-pointer border ${isPronouncing
+                            ? 'bg-[#EBCB78] text-[#172D2A] border-[#D6B45B]'
+                            : 'bg-[#172D2A] hover:bg-[#203B35] text-[#F4EEDC] border-[#31544C]'
                             }`}
                           title={`Click to hear pronunciation of "${vocab.word}"`}
                         >
-                          <Volume2 className="w-3.5 h-3.5 text-amber-400" />
-                          <span className="font-mono font-black">{vocab.word}</span>
+                          <Volume2 className={`w-3.5 h-3.5 ${isPronouncing ? 'text-[#172D2A]' : 'text-[#9BC9AE]'}`} />
+                          <span className="font-mono font-bold">{vocab.word}</span>
                           {vocab.meaningMl && (
-                            <span className="text-xs text-slate-300 font-malayalam border-l border-white/20 pl-2">
+                            <span className={`text-xs font-malayalam border-l pl-2 ${isPronouncing ? 'text-[#172D2A] border-[#172D2A]/30' : 'text-[#C5C9C3] border-[#31544C]'}`}>
                               {vocab.meaningMl}
                             </span>
                           )}
@@ -403,8 +399,8 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
             {/* Smartboard Touch Reveal Points */}
             {(keyPoints || []).length > 0 && (
-              <div className="space-y-3 pt-2 border-t border-[#D8CBB5]">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#524B63] block">
+              <div className="space-y-3 pt-2 border-t border-[#CFC6B0]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4A5954] block">
                   {language === 'ml' ? 'പ്രധാന വസ്തുതകൾ (തൊട്ട് തുറക്കാം):' : 'Key Classroom Takeaways (Tap to Reveal):'}
                 </span>
 
@@ -417,17 +413,17 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
                         whileTap={{ scale: 0.99 }}
                         onClick={() => toggleReveal(idx)}
                         className={`p-3.5 rounded-xl border transition-colors cursor-pointer flex items-start gap-3.5 select-none ${isRevealed
-                          ? 'bg-[#DFF7ED] border-[#72D6B0] text-[#124D37]'
-                          : 'bg-[#EFE6D5] hover:bg-[#E7DBC5] border-[#D8CBB5] text-[#1B1922]'
+                          ? 'bg-[#E2F1E8] border-[#9BC9AE] text-[#172D2A]'
+                          : 'bg-[#EAE2CC] hover:bg-[#DFD5BA] border-[#CFC6B0] text-[#172D2A]'
                           }`}
                       >
-                        <div className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${isRevealed ? 'bg-[#72D6B0] text-[#124D37] font-extrabold' : 'bg-[#F5F0E6] text-[#563580] border border-[#D8CBB5]'
+                        <div className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${isRevealed ? 'bg-[#9BC9AE] text-[#172D2A] font-bold' : 'bg-[#F4EEDC] text-[#172D2A] border border-[#CFC6B0]'
                           }`}>
                           {isRevealed ? <CheckCircle2 className="w-4 h-4" /> : <span className="text-xs font-bold">{idx + 1}</span>}
                         </div>
 
                         <div className="flex-1">
-                          <p className={`slide-scaled-caption font-bold ${isRevealed ? 'text-[#124D37]' : 'text-[#1B1922]'} ${language === 'ml' ? 'font-malayalam' : ''}`}>
+                          <p className={`slide-scaled-caption font-bold text-[#172D2A] ${language === 'ml' ? 'font-malayalam' : ''}`}>
                             {point}
                           </p>
                         </div>
@@ -444,16 +440,16 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
 
       {/* Embedded Activity Prompt if present */}
       {slide.activity && (
-        <div className="p-6 bg-vaayana-softSurface border border-vaayana-softBorder rounded-3xl space-y-4 shadow-soft">
+        <div className="p-6 surface-paper border border-[#CFC6B0] rounded-2xl space-y-4 shadow-paper">
           <div className="flex items-center gap-3">
-            <span className="p-2.5 rounded-xl bg-vaayana-dark text-vaayana-lime font-bold">
+            <span className="p-2.5 rounded-xl bg-[#172D2A] text-[#9BC9AE] font-bold">
               <Sparkles className="w-5 h-5" />
             </span>
             <div>
-              <h4 className="font-black text-vaayana-textDark text-base sm:text-lg font-malayalam">
+              <h4 className="font-serif font-semibold text-[#172D2A] text-base sm:text-lg font-malayalam">
                 {language === 'ml' ? slide.activity.titleMl : slide.activity.titleEn}
               </h4>
-              <p className="text-xs sm:text-sm text-vaayana-textDarkMuted font-malayalam">
+              <p className="text-xs sm:text-sm text-[#4A5954] font-malayalam">
                 {language === 'ml' ? slide.activity.instructionMl : slide.activity.instructionEn}
               </p>
             </div>
@@ -463,12 +459,12 @@ export const InteractiveSlideView: React.FC<InteractiveSlideViewProps> = ({
             {slide.activity.items.map((item, idx) => (
               <div
                 key={idx}
-                className="p-4 bg-vaayana-soft rounded-2xl border border-vaayana-softBorder shadow-sm hover:shadow-card transition-all"
+                className="p-4 bg-[#EAE2CC] rounded-xl border border-[#CFC6B0]"
               >
-                <span className="font-extrabold text-sm text-vaayana-textDark block font-malayalam">
+                <span className="font-bold text-sm text-[#172D2A] block font-malayalam">
                   {language === 'ml' ? item.titleMl : item.titleEn}
                 </span>
-                <span className="text-xs text-vaayana-textDarkMuted mt-1 block">
+                <span className="text-xs text-[#4A5954] mt-1 block">
                   {language === 'ml' ? item.instructionMl : item.instructionEn}
                 </span>
               </div>

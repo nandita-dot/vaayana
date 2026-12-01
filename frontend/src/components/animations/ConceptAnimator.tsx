@@ -41,18 +41,18 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
   if (!steps.length) return null;
 
   return (
-    <div className="bg-[#F5F0E6] rounded-2xl p-6 sm:p-7 border border-[#D8CBB5] shadow-paper space-y-5 text-[#1B1922]">
+    <div className="bg-[#F4EEDC] rounded-2xl p-6 sm:p-7 border border-[#CFC6B0] shadow-paper space-y-5 text-[#172D2A]">
       
       {/* Header with Title and Step Dots */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#D8CBB5]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#CFC6B0]">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#563580] bg-[#EDE5F7] px-3 py-1 rounded-md border border-[#7950B8]/30 inline-block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#2B1F4E] bg-[#EFEAF9] px-3 py-1 rounded-md border border-[#B9A4E8] inline-block">
             Concept Visualizer
           </span>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-[#1B1922] mt-2 font-malayalam">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#172D2A] mt-2 font-malayalam">
             {conceptAnimation.titleMl || conceptAnimation.titleEn}
           </h3>
-          <p className="text-sm text-[#524B63]">{conceptAnimation.titleEn}</p>
+          <p className="text-sm text-[#4A5954]">{conceptAnimation.titleEn}</p>
         </div>
 
         {/* Step Progress Pills */}
@@ -63,10 +63,10 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
               onClick={() => setCurrentStepIndex(idx)}
               className={`transition-all cursor-pointer ${
                 idx === currentStepIndex
-                  ? 'w-7 h-3 bg-[#7950B8] rounded-full'
+                  ? 'w-7 h-3 bg-[#203B35] rounded-full'
                   : idx < currentStepIndex
-                  ? 'w-3 h-3 bg-[#72D6B0] rounded-full'
-                  : 'w-3 h-3 bg-[#D8CBB5] rounded-full'
+                  ? 'w-3 h-3 bg-[#9BC9AE] rounded-full'
+                  : 'w-3 h-3 bg-[#CFC6B0] rounded-full'
               }`}
               title={`Go to step ${idx + 1}`}
             />
@@ -75,7 +75,7 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
       </div>
 
       {/* Main Interactive Stage for the Animated Step */}
-      <div className="bg-[#EFE6D5] border border-[#D8CBB5] rounded-xl p-5 min-h-[200px] flex flex-col items-center justify-center text-center relative overflow-hidden">
+      <div className="bg-[#EAE2CC] border border-[#CFC6B0] rounded-xl p-5 min-h-[190px] flex flex-col items-center justify-center text-center relative overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStepIndex}
@@ -86,12 +86,12 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
             className="w-full space-y-4"
           >
             {/* Step Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F5F0E6] text-[#1B1922] font-bold text-xs border border-[#D8CBB5]">
-              <span className="w-5 h-5 rounded-md bg-[#FFD166] text-[#5C4308] flex items-center justify-center text-xs font-extrabold">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F4EEDC] text-[#172D2A] font-bold text-xs border border-[#CFC6B0]">
+              <span className="w-5 h-5 rounded-md bg-[#EBCB78] text-[#4A3809] flex items-center justify-center text-xs font-extrabold">
                 {currentStep.stepNumber}
               </span>
               <span className="font-malayalam">{currentStep.labelMl}</span>
-              <span className="text-[#524B63]">({currentStep.labelEn})</span>
+              <span className="text-[#4A5954]">({currentStep.labelEn})</span>
             </div>
 
             {/* Visual Subject Stage representation */}
@@ -107,11 +107,11 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
                     className="flex flex-col items-center"
                   >
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg border ${
-                      idx === currentStepIndex ? 'bg-[#72D6B0] text-[#124D37] border-[#124D37]/30' : 'bg-[#F5F0E6] text-[#524B63] border-[#D8CBB5]'
+                      idx === currentStepIndex ? 'bg-[#9BC9AE] text-[#143326] border-[#143326]/30' : 'bg-[#F4EEDC] text-[#4A5954] border-[#CFC6B0]'
                     }`}>
                       {idx === 0 ? '🌱' : idx === 1 ? '🌿' : idx === 2 ? '🪴' : '🌸'}
                     </div>
-                    <span className="text-xs font-bold text-[#524B63] mt-1 font-malayalam">{s.labelMl}</span>
+                    <span className="text-xs font-bold text-[#4A5954] mt-1 font-malayalam">{s.labelMl}</span>
                   </motion.div>
                 ))}
               </div>
@@ -128,15 +128,15 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
                       }}
                       className={`p-3 rounded-xl border font-bold text-xs flex items-center gap-2 ${
                         idx === currentStepIndex
-                          ? 'bg-[#F5F0E6] border-[#7950B8] text-[#1B1922]'
-                          : 'bg-[#F5F0E6]/70 border-[#D8CBB5] text-[#524B63]'
+                          ? 'bg-[#F4EEDC] border-[#203B35] text-[#172D2A]'
+                          : 'bg-[#F4EEDC]/70 border-[#CFC6B0] text-[#4A5954]'
                       }`}
                     >
                       <span className="text-base">{idx === 0 ? '🌾' : idx === 1 ? '🦗' : idx === 2 ? '🐸' : idx === 3 ? '🐍' : '🦅'}</span>
                       <span className="font-malayalam">{s.labelMl}</span>
                     </motion.div>
                     {idx < steps.length - 1 && (
-                      <ArrowRight className={`w-4 h-4 ${idx < currentStepIndex ? 'text-[#124D37]' : 'text-[#524B63]/40'}`} />
+                      <ArrowRight className={`w-4 h-4 ${idx < currentStepIndex ? 'text-[#143326]' : 'text-[#4A5954]/40'}`} />
                     )}
                   </React.Fragment>
                 ))}
@@ -150,12 +150,12 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
                     key={gIdx}
                     initial={{ scale: 0.9 }}
                     animate={{ scale: 1 }}
-                    className="p-3 bg-[#F5F0E6] rounded-xl border border-[#D8CBB5] flex items-center gap-2"
+                    className="p-3 bg-[#F4EEDC] rounded-xl border border-[#CFC6B0] flex items-center gap-2"
                   >
                     <span className="text-lg">🥥</span>
                     <span className="text-lg">🥥</span>
                     <span className="text-lg">🥥</span>
-                    <span className="text-xs font-bold text-[#1B1922]">3 nos</span>
+                    <span className="text-xs font-bold text-[#172D2A]">3 nos</span>
                   </motion.div>
                 ))}
               </div>
@@ -163,10 +163,10 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
 
             {/* Malayalam and English Explanation */}
             <div className="space-y-1.5 max-w-xl mx-auto pt-2">
-              <p className="text-base sm:text-lg font-bold text-[#1B1922] font-malayalam leading-relaxed">
+              <p className="text-base sm:text-lg font-bold text-[#172D2A] font-malayalam leading-relaxed">
                 {currentStep.descriptionMl}
               </p>
-              <p className="text-sm text-[#524B63]">
+              <p className="text-sm text-[#4A5954]">
                 {currentStep.descriptionEn}
               </p>
             </div>
@@ -179,28 +179,28 @@ export const ConceptAnimator: React.FC<ConceptAnimatorProps> = ({ conceptAnimati
         <button
           onClick={handlePrev}
           disabled={currentStepIndex === 0}
-          className="flex items-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#EFE6D5] hover:bg-[#E5DAC4] disabled:opacity-40 text-[#1B1922] font-bold text-xs border border-[#D8CBB5] transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-4 min-h-[44px] rounded-xl bg-[#EAE2CC] hover:bg-[#DFD5BC] disabled:opacity-40 text-[#172D2A] font-bold text-xs sm:text-sm border border-[#CFC6B0] transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>മുൻപത്തേത് (Previous)</span>
         </button>
 
-        <span className="text-xs font-mono font-bold text-[#524B63]">
+        <span className="text-xs sm:text-sm font-mono font-bold text-[#4A5954]">
           Step {currentStepIndex + 1} of {steps.length}
         </span>
 
         {currentStepIndex < steps.length - 1 ? (
           <button
             onClick={handleNext}
-            className="flex items-center gap-1.5 px-5 min-h-[42px] rounded-xl bg-[#7950B8] hover:bg-[#8B62CC] text-white font-bold text-xs transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-5 min-h-[44px] rounded-xl bg-[#203B35] hover:bg-[#172D2A] text-[#F4EEDC] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
           >
-            <span>അടുത്ത ഘട്ടം (Next Step)</span>
-            <ChevronRight className="w-4 h-4 text-[#FFD166]" />
+            <span>അടുത്ത ഘട്ടം (Next)</span>
+            <ChevronRight className="w-4 h-4 text-[#EBCB78]" />
           </button>
         ) : (
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-[#FFD166] hover:bg-[#F5C24D] text-[#5C4308] font-bold text-xs border border-[#D8CBB5] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-4 min-h-[44px] rounded-xl bg-[#EBCB78] hover:bg-[#E2BE63] text-[#4A3809] font-bold text-xs sm:text-sm border border-[#CFC6B0] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>വീണ്ടും കാണാം (Replay)</span>

@@ -60,8 +60,8 @@ const Layout: React.FC = () => {
   const isClassroom = location.pathname.startsWith('/lesson/') || location.pathname.startsWith('/classroom/');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#111114] text-[#EDE5F7] font-sans antialiased selection:bg-[#7950B8] selection:text-white relative">
-      {/* Universal Subtle Classroom Chalkboard Texture */}
+    <div className="min-h-screen flex flex-col bg-[#172D2A] text-[#F4EEDC] font-sans antialiased selection:bg-[#B9A4E8] selection:text-[#172D2A] relative">
+      {/* Universal Calm Forest Canvas Texture */}
       <MotionBackground classroomMode={isClassroom} />
 
       {/* Hide global navbar during active classroom presentation to prevent double-header conflict */}

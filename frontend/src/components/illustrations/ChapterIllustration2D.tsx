@@ -44,7 +44,7 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
       <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
         <circle cx="100" cy="60" r="44" fill="#0284C7" fillOpacity="0.12" />
         {/* Wall Clock Outer Rim */}
-        <circle cx="82" cy="60" r="34" fill="#1E293B" stroke="#38BDF8" strokeWidth="2.5" />
+        <circle cx="82" cy="60" r="34" fill="#1E293B" stroke="#9BC9AE" strokeWidth="2.5" />
         <circle cx="82" cy="60" r="30" fill="#0F172A" />
         {/* Clock Hour Ticks */}
         <line x1="82" y1="33" x2="82" y2="38" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
@@ -53,7 +53,7 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
         <line x1="109" y1="60" x2="104" y2="60" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
         {/* Clock Hands showing 10:10 */}
         <line x1="82" y1="60" x2="72" y2="44" stroke="#F8FAFC" strokeWidth="3" strokeLinecap="round" />
-        <line x1="82" y1="60" x2="98" y2="48" stroke="#38BDF8" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="82" y1="60" x2="98" y2="48" stroke="#9BC9AE" strokeWidth="2.5" strokeLinecap="round" />
         {/* Second hand */}
         <line x1="82" y1="64" x2="82" y2="38" stroke="#F43F5E" strokeWidth="1.2" strokeLinecap="round" />
         <circle cx="82" cy="60" r="3" fill="#F43F5E" />
@@ -97,7 +97,7 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
           ))
         )}
         {/* Stretched Colorful Elastic Band (Triangle) */}
-        <polygon points="38,84 86,84 54,36" fill="#06B6D4" fillOpacity="0.3" stroke="#00F2FE" strokeWidth="2.5" strokeLinejoin="round" />
+        <polygon points="38,84 86,84 54,36" fill="#06B6D4" fillOpacity="0.3" stroke="#9BC9AE" strokeWidth="2.5" strokeLinejoin="round" />
         <circle cx="38" cy="84" r="3" fill="#F43F5E" />
         <circle cx="86" cy="84" r="3" fill="#F43F5E" />
         <circle cx="54" cy="36" r="3" fill="#F43F5E" />
@@ -221,7 +221,7 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
                 cx={c * 18 + 10}
                 cy={r * 18 + 10}
                 r="5.5"
-                fill="#38BDF8"
+                fill="#9BC9AE"
                 stroke="#0284C7"
                 strokeWidth="1"
               />
@@ -347,7 +347,7 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
         <ellipse cx="18" cy="60" rx="155" ry="56" stroke="#475569" strokeWidth="1" strokeDasharray="2 3" fill="none" />
         {/* Earth with Moon */}
         <g transform="translate(90, 60)">
-          <circle cx="0" cy="0" r="11" fill="#0284C7" stroke="#38BDF8" strokeWidth="1.5" />
+          <circle cx="0" cy="0" r="11" fill="#0284C7" stroke="#9BC9AE" strokeWidth="1.5" />
           <path d="M -6 -4 Q 0 2 6 -2 Q 2 6 -4 4 Z" fill="#22C55E" />
           {/* Orbiting Moon */}
           <circle cx="16" cy="-10" r="3.5" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="0.8" />
@@ -391,13 +391,13 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
         </g>
         {/* Liquid: Laboratory Beaker with Blue Liquid */}
         <g transform="translate(86, 28)">
-          <path d="M 6 0 L 22 0 L 22 18 L 32 44 Q 34 50 28 54 L 0 54 Q -6 50 -4 44 L 6 18 Z" fill="#0C4A6E" stroke="#38BDF8" strokeWidth="2" />
+          <path d="M 6 0 L 22 0 L 22 18 L 32 44 Q 34 50 28 54 L 0 54 Q -6 50 -4 44 L 6 18 Z" fill="#0C4A6E" stroke="#9BC9AE" strokeWidth="2" />
           {/* Liquid fill inside */}
           <path d="M -1 38 Q 14 34 29 38 L 27 52 L 1 52 Z" fill="#0284C7" />
           {/* Bubbles */}
           <circle cx="10" cy="44" r="2.5" fill="#E0F2FE" opacity="0.8" />
           <circle cx="18" cy="40" r="2" fill="#E0F2FE" opacity="0.8" />
-          <text x="14" y="66" fill="#38BDF8" fontSize="9" fontWeight="900" textAnchor="middle">ദ്രാവകം</text>
+          <text x="14" y="66" fill="#9BC9AE" fontSize="9" fontWeight="900" textAnchor="middle">ദ്രാവകം</text>
         </g>
         {/* Gas: Rising Steam / Vapour */}
         <g transform="translate(144, 40)">
@@ -449,7 +449,7 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
         </g>
         {/* Kerala River Winding to Sea & Coconut Palm */}
         <g transform="translate(120, 26)">
-          <path d="M 38 6 Q 22 24 30 42 Q 38 60 18 66" stroke="#38BDF8" strokeWidth="4" strokeLinecap="round" fill="none" />
+          <path d="M 38 6 Q 22 24 30 42 Q 38 60 18 66" stroke="#9BC9AE" strokeWidth="4" strokeLinecap="round" fill="none" />
           {/* Little Palm Tree */}
           <path d="M 50 64 Q 48 44 44 32" stroke="#78350F" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M 44 32 Q 34 26 26 30" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" />
@@ -473,10 +473,10 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
         {/* Sun & Rainbow Arc */}
         <circle cx="146" cy="34" r="12" fill="#FACC15" />
         <path d="M126 56 A26 26 0 0 1 174 56" stroke="#EF4444" strokeWidth="2.5" fill="none" />
-        <path d="M130 56 A22 22 0 0 1 170 56" stroke="#38BDF8" strokeWidth="2.5" fill="none" />
+        <path d="M130 56 A22 22 0 0 1 170 56" stroke="#9BC9AE" strokeWidth="2.5" fill="none" />
         <path d="M134 56 A18 18 0 0 1 166 56" stroke="#22C55E" strokeWidth="2.5" fill="none" />
         {/* Smiling Raindrops */}
-        <path d="M74 64 C74 64 66 76 66 82 C66 87 70 90 74 90 C78 90 82 87 82 82 C82 76 74 64 74 64 Z" fill="#38BDF8" stroke="#BAE6FD" strokeWidth="1.5" />
+        <path d="M74 64 C74 64 66 76 66 82 C66 87 70 90 74 90 C78 90 82 87 82 82 C82 76 74 64 74 64 Z" fill="#9BC9AE" stroke="#BAE6FD" strokeWidth="1.5" />
         <path d="M98 70 C98 70 92 80 92 85 C92 89 95 92 98 92 C101 92 104 89 104 85 C104 80 98 70 98 70 Z" fill="#0EA5E9" stroke="#BAE6FD" strokeWidth="1.5" />
         {/* Green Paddy Field Curve */}
         <path d="M24 96 Q100 84 176 98" stroke="#22C55E" strokeWidth="4" strokeLinecap="round" fill="none" />
@@ -502,8 +502,8 @@ export const ChapterIllustration2D: React.FC<ChapterIllustration2DProps> = ({
         {/* Clean Bubbles & Heart Center */}
         <circle cx="96" cy="54" r="22" fill="#0F172A" stroke="#34D399" strokeWidth="2.5" />
         <path d="M96 44 C92 38 83 40 83 47 C83 55 96 64 96 64 C96 64 109 55 109 47 C109 40 100 38 96 44 Z" fill="#FB7185" />
-        <circle cx="78" cy="30" r="5" fill="#E0F2FE" fillOpacity="0.7" stroke="#38BDF8" strokeWidth="1.5" />
-        <circle cx="114" cy="28" r="4" fill="#E0F2FE" fillOpacity="0.7" stroke="#38BDF8" strokeWidth="1.5" />
+        <circle cx="78" cy="30" r="5" fill="#E0F2FE" fillOpacity="0.7" stroke="#9BC9AE" strokeWidth="1.5" />
+        <circle cx="114" cy="28" r="4" fill="#E0F2FE" fillOpacity="0.7" stroke="#9BC9AE" strokeWidth="1.5" />
         {/* Crunchy Carrot & Energy Bolt (Right) */}
         <g transform="translate(136, 42)">
           <path d="M4 18 L24 38 L10 42 L0 22 Z" fill="#F97316" stroke="#EA580C" strokeWidth="1.5" />

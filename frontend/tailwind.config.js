@@ -7,124 +7,143 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Consolidated Warm Chalkboard & Storybook Studio Tokens
-        studio: {
-          canvas: '#111114',        // Matte charcoal shell background
-          surface: '#18171D',       // Cards, header bar, panels
-          elevated: '#211F28',      // Inputs, tabs, hovered charcoal controls
-          border: '#2E2A38',        // Crisp 1px charcoal border
-          borderStrong: '#453F54',  // Emphasized border on focus/hover
-          text: '#EDE5F7',          // Primary warm light text on charcoal
-          muted: '#BDB4CC',         // High-contrast secondary text on charcoal
-          paper: '#F5F0E6',         // Warm beige paper surface for reading & learning cards
-          paperWarm: '#EFE6D5',     // Nested warm paper strip / table header
-          paperBorder: '#D8CBB5',   // Tactile paper divider & card outline
-          ink: '#1B1922',           // Deep charcoal ink on warm paper
-          inkMuted: '#524B63',      // Muted ink on warm paper
+        // Primary Editorial Storybook & Projector System
+        forest: {
+          DEFAULT: '#172D2A',       // Deep forest green primary canvas
+          surface: '#203B35',       // Dark green card / container surface
+          elevated: '#264740',      // Hovered forest container
+          border: '#31544C',        // Crisp forest hairline border
         },
-        // Primary Purple Identity & Supporting Classroom Accents
+        charcoal: {
+          DEFAULT: '#20252C',       // Navigation, studio & structural slate
+          surface: '#2B323B',       // Elevated charcoal panel / control
+          border: '#3D4652',        // Crisp slate border
+        },
+        ivory: {
+          DEFAULT: '#F4EEDC',       // Warm ivory primary light ink & paper surface
+          warm: '#EAE2CC',          // Nested warm paper inset
+          border: '#CFC6B0',        // Tactile paper divider
+          ink: '#172D2A',           // High-contrast ink on warm paper
+          inkMuted: '#4A5954',      // Secondary ink on warm paper
+        },
+        studio: {
+          canvas: '#172D2A',
+          surface: '#203B35',
+          elevated: '#2B323B',
+          border: '#31544C',
+          borderStrong: '#4A6E65',
+          text: '#F4EEDC',
+          muted: '#C5C9C3',
+          paper: '#F4EEDC',
+          paperWarm: '#EAE2CC',
+          paperBorder: '#CFC6B0',
+          ink: '#172D2A',
+          inkMuted: '#4A5954',
+        },
         brand: {
-          DEFAULT: '#7950B8',
-          hover: '#8B62CC',
-          deep: '#563580',
-          tint: '#261D35',
-          soft: '#EDE5F7',
+          DEFAULT: '#B9A4E8',       // Soft lavender accent
+          hover: '#C8B6F0',
+          deep: '#4D3C7A',
+          tint: '#2D2742',
+          soft: '#F4EEDC',
         },
         classroom: {
-          yellow: '#FFD166',
-          yellowSoft: '#FFF3D1',
-          yellowInk: '#5C4308',
-          coral: '#FF8066',
-          coralSoft: '#FFE3DD',
-          coralInk: '#6B2416',
-          sky: '#65C7F7',
-          skySoft: '#DFF3FD',
-          skyInk: '#0D4363',
-          mint: '#72D6B0',
-          mintSoft: '#DFF7ED',
-          mintInk: '#124D37',
+          yellow: '#EBCB78',        // Warm yellow (English / emphasis)
+          yellowSoft: '#FAF1D6',
+          yellowInk: '#4A3809',
+          coral: '#E99A83',         // Muted coral (Maths / warm interactive cue)
+          coralSoft: '#FBE6DF',
+          coralInk: '#592316',
+          mint: '#9BC9AE',          // Muted mint (EVS / success / audio)
+          mintSoft: '#E2F1E8',
+          mintInk: '#143326',
+          lavender: '#B9A4E8',      // Soft lavender (Primary highlight / phonics)
+          lavenderSoft: '#EFEAF9',
+          lavenderInk: '#2B1F4E',
+          sky: '#9BC9AE',
+          skySoft: '#E2F1E8',
+          skyInk: '#143326',
         },
-        // Semantic feedback colors
         feedback: {
-          success: '#72D6B0',
-          error: '#FF8066',
-          warning: '#FFD166',
-          info: '#65C7F7',
+          success: '#9BC9AE',
+          error: '#E99A83',
+          warning: '#EBCB78',
+          info: '#B9A4E8',
         },
-        // Legacy aliases preserved for incremental phase migration (Phases B-F)
+        // Harmonized legacy tokens (Phases C-F compatibility)
         universe: {
-          void: '#111114',
-          navy: '#18171D',
-          indigo: '#18171D',
-          elevated: '#211F28',
-          surface: '#211F28',
-          border: '#2E2A38',
-          borderBright: '#7950B8',
-          text: '#EDE5F7',
-          textMuted: '#BDB4CC',
+          void: '#172D2A',
+          navy: '#20252C',
+          indigo: '#203B35',
+          elevated: '#2B323B',
+          surface: '#2B323B',
+          border: '#31544C',
+          borderBright: '#B9A4E8',
+          text: '#F4EEDC',
+          textMuted: '#C5C9C3',
         },
         realm: {
-          math: '#65C7F7',
-          mathDark: '#0D4363',
-          evs: '#72D6B0',
-          evsDark: '#124D37',
-          english: '#FFD166',
-          englishDark: '#5C4308',
-          magic: '#7950B8',
-          magicDark: '#563580',
+          math: '#E99A83',
+          mathDark: '#592316',
+          evs: '#9BC9AE',
+          evsDark: '#143326',
+          english: '#EBCB78',
+          englishDark: '#4A3809',
+          magic: '#B9A4E8',
+          magicDark: '#2B1F4E',
         },
         vaayana: {
-          dark: '#563580',
-          darkSurface: '#18171D',
-          darkElevated: '#211F28',
-          darkBorder: '#2E2A38',
-          darkMuted: '#BDB4CC',
-          soft: '#111114',
-          softSurface: '#18171D',
-          softBorder: '#2E2A38',
-          softMuted: '#211F28',
-          lime: '#7950B8',
-          limeHover: '#8B62CC',
-          limeDark: '#563580',
-          limeLight: '#211F28',
-          limeGlow: 'rgba(121, 80, 184, 0.3)',
-          textDark: '#EDE5F7',
-          textDarkMuted: '#BDB4CC',
-          textLight: '#EDE5F7',
-          textLightMuted: '#BDB4CC',
-          blackBg: '#111114',
-          blackSurface: '#18171D',
-          blackElevated: '#211F28',
-          purple: '#7950B8',
-          deepPurple: '#563580',
-          softLavender: '#EDE5F7',
-          warmBeige: '#F5F0E6',
-          warmIvory: '#EFE6D5',
-          sandBeige: '#D8CBB5',
-          mutedGreen: '#72D6B0',
-          softGreen: '#A8BFA5',
-          deepGreen: '#124D37',
-          tenderGreen: '#DFF7ED',
+          dark: '#2B323B',
+          darkSurface: '#203B35',
+          darkElevated: '#2B323B',
+          darkBorder: '#31544C',
+          darkMuted: '#C5C9C3',
+          soft: '#172D2A',
+          softSurface: '#203B35',
+          softBorder: '#31544C',
+          softMuted: '#2B323B',
+          lime: '#B9A4E8',
+          limeHover: '#C8B6F0',
+          limeDark: '#2B1F4E',
+          limeLight: '#2B323B',
+          limeGlow: 'rgba(185, 164, 232, 0.25)',
+          textDark: '#F4EEDC',
+          textDarkMuted: '#C5C9C3',
+          textLight: '#F4EEDC',
+          textLightMuted: '#C5C9C3',
+          blackBg: '#172D2A',
+          blackSurface: '#20252C',
+          blackElevated: '#2B323B',
+          purple: '#B9A4E8',
+          deepPurple: '#2B1F4E',
+          softLavender: '#F4EEDC',
+          warmBeige: '#F4EEDC',
+          warmIvory: '#EAE2CC',
+          sandBeige: '#CFC6B0',
+          mutedGreen: '#9BC9AE',
+          softGreen: '#9BC9AE',
+          deepGreen: '#172D2A',
+          tenderGreen: '#E2F1E8',
         },
         playful: {
-          yellow: '#FFD166',
-          coral: '#FF8066',
-          sky: '#65C7F7',
-          mint: '#72D6B0',
-          pink: '#F5A6C8',
-          orange: '#FFA552',
+          yellow: '#EBCB78',
+          coral: '#E99A83',
+          sky: '#9BC9AE',
+          mint: '#9BC9AE',
+          pink: '#B9A4E8',
+          orange: '#E99A83',
         },
         navy: {
-          700: '#2E2A38',
-          800: '#211F28',
-          900: '#18171D',
-          950: '#111114',
+          700: '#31544C',
+          800: '#2B323B',
+          900: '#203B35',
+          950: '#172D2A',
         },
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', '"Noto Sans Malayalam"', 'system-ui', '-apple-system', 'sans-serif'],
-        reading: ['"Lora"', '"Noto Sans Malayalam"', 'Georgia', 'serif'],
         serif: ['"Lora"', '"Noto Sans Malayalam"', 'Georgia', 'serif'],
+        reading: ['"Lora"', '"Noto Sans Malayalam"', 'Georgia', 'serif'],
         malayalam: ['"Noto Sans Malayalam"', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       borderRadius: {
@@ -135,15 +154,15 @@ export default {
         '4xl': '1.5rem',
       },
       boxShadow: {
-        'soft': '0 2px 10px -2px rgba(0, 0, 0, 0.35)',
-        'paper': '0 4px 16px -4px rgba(0, 0, 0, 0.28)',
-        'darkCard': '0 4px 16px -4px rgba(0, 0, 0, 0.4)',
-        'lifted': '0 10px 24px -6px rgba(0, 0, 0, 0.48)',
-        'card': '0 2px 12px -2px rgba(0, 0, 0, 0.32)',
-        'limeGlow': '0 0 0 2px rgba(121, 80, 184, 0.35)',
-        'limeBorder': '0 0 0 2px #7950B8',
-        'cosmic-card': '0 4px 16px -4px rgba(0, 0, 0, 0.45)',
-        'cosmic-hover': '0 10px 24px -6px rgba(0, 0, 0, 0.55)',
+        'soft': '0 2px 10px -2px rgba(10, 20, 18, 0.3)',
+        'paper': '0 6px 20px -6px rgba(10, 20, 18, 0.32)',
+        'darkCard': '0 4px 16px -4px rgba(10, 20, 18, 0.35)',
+        'lifted': '0 10px 24px -6px rgba(10, 20, 18, 0.42)',
+        'card': '0 2px 12px -2px rgba(10, 20, 18, 0.28)',
+        'limeGlow': '0 0 0 2px rgba(185, 164, 232, 0.35)',
+        'limeBorder': '0 0 0 2px #B9A4E8',
+        'cosmic-card': '0 4px 16px -4px rgba(10, 20, 18, 0.38)',
+        'cosmic-hover': '0 10px 24px -6px rgba(10, 20, 18, 0.48)',
       }
     },
   },

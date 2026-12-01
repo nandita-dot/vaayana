@@ -46,7 +46,7 @@ export const triggerSuccessCelebration = (options: CelebrationOptions = {}) => {
       particleCount: count,
       spread: intensity === 'milestone' ? 95 : 70,
       origin: { x, y },
-      colors: ['#7950B8', '#FFD166', '#FF8066', '#65C7F7', '#72D6B0', '#F5F0E6'],
+      colors: ['#B9A4E8', '#EBCB78', '#E99A83', '#9BC9AE', '#F4EEDC'],
       disableForReducedMotion: true
     });
 
@@ -58,7 +58,7 @@ export const triggerSuccessCelebration = (options: CelebrationOptions = {}) => {
             spread: 80,
             angle: 60,
             origin: { x: Math.max(0.1, x - 0.2), y },
-            colors: ['#72D6B0', '#65C7F7', '#FFD166'],
+            colors: ['#9BC9AE', '#EBCB78', '#F4EEDC'],
             disableForReducedMotion: true
           });
           confetti({
@@ -66,7 +66,7 @@ export const triggerSuccessCelebration = (options: CelebrationOptions = {}) => {
             spread: 80,
             angle: 120,
             origin: { x: Math.min(0.9, x + 0.2), y },
-            colors: ['#FF8066', '#7950B8', '#F5F0E6'],
+            colors: ['#E99A83', '#B9A4E8', '#F4EEDC'],
             disableForReducedMotion: true
           });
         } catch (_) {}
@@ -129,11 +129,11 @@ export const CelebrationBanner: React.FC<CelebrationBannerProps> = ({
         onClick={onDismiss}
         className={`relative overflow-hidden rounded-2xl select-none border ${
           isSuccess
-            ? 'bg-[#F5F0E6] border-[#72D6B0] text-[#1B1922] shadow-paper'
+            ? 'bg-[#F4EEDC] border-[#9BC9AE] text-[#172D2A] shadow-paper'
             : isWrong
-            ? 'bg-[#F5F0E6] border-[#FF8066] text-[#1B1922] shadow-paper'
-            : 'bg-[#18171D] border-[#7950B8]/50 text-[#EDE5F7]'
-        } ${compact ? 'p-3' : 'p-4 sm:p-5'} ${className}`}
+            ? 'bg-[#F4EEDC] border-[#E99A83] text-[#172D2A] shadow-paper'
+            : 'bg-[#203B35] border-[#B9A4E8]/50 text-[#F4EEDC]'
+        } ${compact ? 'p-3.5' : 'p-4 sm:p-5'} ${className}`}
       >
         <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
           {/* Icon Emblem */}
@@ -144,10 +144,10 @@ export const CelebrationBanner: React.FC<CelebrationBannerProps> = ({
               compact ? 'w-10 h-10' : 'w-12 h-12 sm:w-14 sm:h-14'
             } ${
               isSuccess
-                ? 'bg-[#72D6B0] text-[#124D37]'
+                ? 'bg-[#9BC9AE] text-[#172D2A]'
                 : isWrong
-                ? 'bg-[#FF8066] text-[#6B2416]'
-                : 'bg-[#7950B8] text-white'
+                ? 'bg-[#E99A83] text-[#172D2A]'
+                : 'bg-[#B9A4E8] text-[#172D2A]'
             }`}
           >
             {isSuccess ? (
@@ -163,24 +163,24 @@ export const CelebrationBanner: React.FC<CelebrationBannerProps> = ({
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h4 className={`font-extrabold tracking-tight ${compact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} ${
-                isSuccess ? 'text-[#124D37]' : isWrong ? 'text-[#6B2416]' : 'text-[#EDE5F7]'
+                isSuccess ? 'text-[#143326]' : isWrong ? 'text-[#592316]' : 'text-[#F4EEDC]'
               } font-malayalam`}>
                 {messageMl || defaultTitleMl}
               </h4>
               <span className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
                 isSuccess
-                  ? 'bg-[#DFF7ED] text-[#124D37] border border-[#72D6B0]/60'
+                  ? 'bg-[#E2F1E8] text-[#143326] border border-[#9BC9AE]'
                   : isWrong
-                  ? 'bg-[#FFE3DD] text-[#6B2416] border border-[#FF8066]/60'
-                  : 'bg-[#261D35] text-[#EDE5F7]'
+                  ? 'bg-[#FBE6DF] text-[#592316] border border-[#E99A83]'
+                  : 'bg-[#2B323B] text-[#F4EEDC]'
               }`}>
                 {messageEn || defaultTitleEn}
               </span>
             </div>
 
             {(subtextMl || subtextEn) && (
-              <div className={`mt-1 space-y-0.5 text-xs sm:text-sm leading-snug ${
-                isSuccess || isWrong ? 'text-[#524B63]' : 'text-[#BDB4CC]'
+              <div className={`mt-1 space-y-0.5 text-sm leading-snug ${
+                isSuccess || isWrong ? 'text-[#4A5954]' : 'text-[#C5C9C3]'
               }`}>
                 {subtextMl && <p className="font-malayalam font-semibold">{subtextMl}</p>}
                 {subtextEn && <p className="font-medium">{subtextEn}</p>}
@@ -194,7 +194,7 @@ export const CelebrationBanner: React.FC<CelebrationBannerProps> = ({
               initial={{ scale: 0.8 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.1, type: 'spring', stiffness: 350 }}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFD166] border border-[#D8CBB5] text-[#5C4308] font-extrabold text-xs shrink-0"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EBCB78] border border-[#CFC6B0] text-[#4A3809] font-extrabold text-xs shrink-0"
             >
               <Trophy className="w-4 h-4" />
               <span>100%</span>

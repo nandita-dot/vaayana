@@ -10,7 +10,6 @@ interface SoundControlProps {
 export const SoundControl: React.FC<SoundControlProps> = ({ className = '', showSlider = true }) => {
   const [isMuted, setIsMuted] = useState(soundService.isMuted());
   const [volume, setVolume] = useState(soundService.getVolume());
-  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     const unsubscribe = soundService.subscribe((settings) => {
@@ -38,14 +37,13 @@ export const SoundControl: React.FC<SoundControlProps> = ({ className = '', show
   };
 
   return (
-    <div className={`relative inline-flex items-center gap-2 bg-[#18171D] border border-[#2E2A38] rounded-xl px-2.5 py-1.5 ${className}`}>
+    <div className={`relative inline-flex items-center gap-2.5 bg-[#20252C] border border-[#3D4652] rounded-xl px-2.5 py-1.5 min-h-[44px] ${className}`}>
       <button
         onClick={handleToggle}
-        onMouseEnter={() => showSlider && setIsExpanded(true)}
         className={`w-9 h-9 rounded-lg transition-colors flex items-center justify-center cursor-pointer border ${
           isMuted
-            ? 'bg-[#FF8066]/15 text-[#FF8066] border-[#FF8066]/40 hover:bg-[#FF8066]/25'
-            : 'bg-[#211F28] text-[#65C7F7] border-[#2E2A38] hover:bg-[#2A2734]'
+            ? 'bg-[#E99A83]/20 text-[#E99A83] border-[#E99A83]/50 hover:bg-[#E99A83]/30'
+            : 'bg-[#2B323B] text-[#9BC9AE] border-[#3D4652] hover:bg-[#353D48]'
         }`}
         title={isMuted ? 'ശബ്ദം ഓണാക്കുക (Unmute)' : 'ശബ്ദം ഓഫാക്കുക (Mute)'}
         aria-label="Sound Toggle"
@@ -54,13 +52,7 @@ export const SoundControl: React.FC<SoundControlProps> = ({ className = '', show
       </button>
 
       {showSlider && (
-        <div
-          className={`flex items-center gap-2 transition-opacity ${
-            isExpanded ? 'opacity-100' : 'opacity-90'
-          }`}
-          onMouseEnter={() => setIsExpanded(true)}
-          onMouseLeave={() => setIsExpanded(false)}
-        >
+        <div className="flex items-center gap-2">
           <input
             type="range"
             min="0"
@@ -68,11 +60,11 @@ export const SoundControl: React.FC<SoundControlProps> = ({ className = '', show
             step="0.05"
             value={isMuted ? 0 : volume}
             onChange={handleVolumeChange}
-            className="w-16 sm:w-20 h-1.5 bg-[#2E2A38] rounded-lg appearance-none cursor-pointer accent-[#7950B8]"
+            className="w-16 sm:w-20 h-1.5 bg-[#3D4652] rounded-lg appearance-none cursor-pointer accent-[#B9A4E8]"
             title={`വോളിയം (Volume): ${Math.round((isMuted ? 0 : volume) * 100)}%`}
             aria-label="Sound volume"
           />
-          <span className="text-xs font-bold text-[#BDB4CC] w-9 text-right tabular-nums">
+          <span className="text-xs font-bold text-[#C5C9C3] w-9 text-right tabular-nums">
             {isMuted ? '0%' : `${Math.round(volume * 100)}%`}
           </span>
         </div>

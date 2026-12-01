@@ -704,49 +704,45 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
   const progressPercent = Math.round(((currentSectionIndex + 1) / Math.max(1, sections.length)) * 100);
 
   return (
-    <div className="space-y-6 select-none font-sans max-w-5xl mx-auto">
-      
+    <div className="space-y-6 select-none font-sans max-w-6xl mx-auto">
+
       {/* Top Banner: Kalari Studio Identity & Reading Mode Selector */}
-      <div className={`p-5 sm:p-6 rounded-3xl border shadow-xl flex flex-wrap items-center justify-between gap-4 ${
-        isRainTheme
-          ? 'bg-gradient-to-r from-[#09152B] via-[#0F1F3D] to-[#09152B] border-sky-400/35'
-          : 'bg-gradient-to-r from-[#0C1024] via-[#121630] to-[#0C1024] border-violet-500/30'
-      }`}>
-        <div className="flex items-center gap-3.5">
-          <div className={`w-12 h-12 rounded-2xl text-white flex items-center justify-center font-black shadow-lg ${
+      <div className="p-5 sm:p-6 rounded-2xl border shadow-editorial flex flex-wrap items-center justify-between gap-4 bg-[#203B35] border-[#31544C]">
+        <div className="flex items-center gap-4">
+          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border ${
             isRainTheme
-              ? 'bg-gradient-to-tr from-sky-500 to-emerald-500 shadow-sky-900/40'
-              : 'bg-gradient-to-tr from-violet-600 to-cyan-500 shadow-violet-900/40'
+              ? 'bg-[#9BC9AE] border-[#7FB596] text-[#172D2A]'
+              : 'bg-[#EBCB78] border-[#D6B45B] text-[#172D2A]'
           }`}>
-            {isRainTheme ? <CloudRain className="w-6 h-6 text-white" /> : <Mic className="w-6 h-6 text-white" />}
+            {isRainTheme ? <CloudRain className="w-6 h-6" /> : <Mic className="w-6 h-6" />}
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-black uppercase tracking-wider text-cyan-300 bg-cyan-950/80 border border-cyan-500/40 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#9BC9AE] bg-[#172D2A] border border-[#31544C] px-2.5 py-0.5 rounded-full">
                 {language === 'ml' ? 'ഇംഗ്ലീഷ് വായനാ കളരി' : 'Kalari: English Reading'}
               </span>
               {lesson?.unit && (
-                <span className="text-[11px] font-bold text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-300" />
+                <span className="text-xs font-semibold text-[#EBCB78] bg-[#172D2A] border border-[#31544C] px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#EBCB78]" />
                   <span>{lesson.unit}{lesson.lessonNumber ? ` • Lesson ${lesson.lessonNumber}` : ''}{lesson.lessonType ? ` (${lesson.lessonType})` : ''}</span>
                 </span>
               )}
               {!lesson?.unit && (
-                <span className="text-[11px] font-bold text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-300" />
+                <span className="text-xs font-semibold text-[#EBCB78] bg-[#172D2A] border border-[#31544C] px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#EBCB78]" />
                   <span>Class 4 SCERT</span>
                 </span>
               )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white mt-1 flex flex-wrap items-baseline gap-2">
+            <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#F4EEDC] mt-1.5 flex flex-wrap items-baseline gap-2.5">
               <span>{lesson ? (language === 'ml' ? lesson.titleMl : lesson.titleEn) : 'Vaayana Kalari Reading Studio'}</span>
               {lesson?.author && (
-                <span className="text-xs sm:text-sm font-bold text-emerald-300">
+                <span className="text-sm font-medium italic text-[#9BC9AE]">
                   by {lesson.author}
                 </span>
               )}
             </h2>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs sm:text-sm text-[#C5C9C3] mt-0.5">
               {language === 'ml' 
                 ? 'വാക്കുകൾ തൊട്ട് ഉച്ചാരണം കേൾക്കാം, മാതൃകയ്ക്കൊപ്പം കൂടെ വായിക്കാം!' 
                 : (isPoem
@@ -757,17 +753,17 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
         </div>
 
         {/* Reading Mode Switcher Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 bg-[#070A14] p-1.5 rounded-2xl border border-white/10">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#20252C] p-1.5 rounded-xl border border-[#3D4652]">
           <button
             onClick={() => {
               soundService.play('click');
               stopAllMedia();
               setActiveMode('studio');
             }}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
               activeMode === 'studio' 
-                ? 'bg-violet-600 text-white shadow-md' 
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#B9A4E8] text-[#172D2A]' 
+                : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
             }`}
           >
             {isPoem
@@ -782,13 +778,13 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
               setActiveMode('echo');
               setEchoStep('model_listening');
             }}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
               activeMode === 'echo' 
-                ? 'bg-emerald-600 text-white shadow-md' 
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#9BC9AE] text-[#172D2A]' 
+                : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
             }`}
           >
-            <Repeat className="w-3.5 h-3.5 text-emerald-300" />
+            <Repeat className="w-3.5 h-3.5" />
             <span>{language === 'ml' ? 'കൂടെ വായിക്കാം (Echo)' : 'Echo Reading'}</span>
           </button>
 
@@ -798,13 +794,13 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
               stopAllMedia();
               setActiveMode('shadow');
             }}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
               activeMode === 'shadow' 
-                ? 'bg-cyan-600 text-white shadow-md' 
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#E99A83] text-[#172D2A]' 
+                : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
             }`}
           >
-            <Zap className="w-3.5 h-3.5 text-cyan-300" />
+            <Zap className="w-3.5 h-3.5" />
             <span>{language === 'ml' ? 'നിഴൽ വായന (Shadow)' : 'Shadow Reading'}</span>
           </button>
 
@@ -815,10 +811,10 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                 stopAllMedia();
                 setActiveMode('vocabulary');
               }}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeMode === 'vocabulary' 
-                  ? 'bg-amber-500 text-slate-950 shadow-md' 
-                  : 'text-amber-200 hover:text-white'
+                  ? 'bg-[#EBCB78] text-[#172D2A]' 
+                  : 'text-[#EBCB78] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
               }`}
             >
               <BookMarked className="w-3.5 h-3.5" />
@@ -833,14 +829,14 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
          ========================================================================= */}
       {activeMode === 'vocabulary' && (
         <div className="space-y-5 animate-fadeIn">
-          <div className="p-5 rounded-3xl bg-[#090D1E] border border-amber-500/30 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center">
+          <div className="p-5 rounded-2xl bg-[#20252C] border border-[#3D4652] flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-[#EBCB78] text-[#172D2A] flex items-center justify-center shrink-0">
                 <BookMarked className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-white">Vocabulary Explorer</h3>
-                <p className="text-xs text-slate-300">
+                <h3 className="text-lg font-serif font-semibold text-[#F4EEDC]">Vocabulary Explorer</h3>
+                <p className="text-xs sm:text-sm text-[#C5C9C3]">
                   Tap Pronounce to hear offline speech, or tap Syllables to explore phonics.
                 </p>
               </div>
@@ -848,23 +844,23 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
             <button
               onClick={() => setActiveMode('studio')}
-              className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all"
+              className="px-4 py-2.5 rounded-xl bg-[#B9A4E8] hover:bg-[#AA91E0] text-[#172D2A] text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               <span>Return to {sectionLabel} {currentSectionIndex + 1}</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {(lesson?.vocabulary || []).map((voc, idx) => (
               <motion.div
                 key={voc.id || idx}
-                whileHover={{ y: -3 }}
-                className="p-4 rounded-3xl bg-[#0D1226] border border-violet-500/30 hover:border-amber-400/60 shadow-lg flex flex-col justify-between gap-4 transition-all"
+                whileHover={{ y: -2 }}
+                className="p-5 rounded-2xl surface-paper border border-[#CFC6B0] hover:border-[#B9A4E8] shadow-editorial flex flex-col justify-between gap-4 transition-all"
               >
                 <div className="flex items-start gap-3.5">
                   {/* Offline Vector Illustration */}
-                  <div className="w-20 h-20 rounded-2xl bg-[#070A14] border border-white/10 p-1.5 shrink-0 flex items-center justify-center shadow-inner">
+                  <div className="w-20 h-20 rounded-xl bg-[#172D2A] border border-[#31544C] p-1.5 shrink-0 flex items-center justify-center">
                     <VocabularyIllustration2D
                       visualKey={voc.suggestedVisual || voc.word}
                       word={voc.word}
@@ -873,18 +869,18 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                   </div>
 
                   <div className="min-w-0 flex-1 space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold text-amber-300/80 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#4A5954] uppercase tracking-wider">
                       Word {idx + 1}
                     </span>
-                    <h4 className="text-lg font-black text-white capitalize leading-tight">
+                    <h4 className="text-xl font-serif font-semibold text-[#172D2A] capitalize leading-tight">
                       {voc.word}
                     </h4>
-                    <p className="text-sm text-cyan-200 font-semibold leading-snug">
+                    <p className="text-sm text-[#172D2A] font-semibold leading-snug">
                       {voc.meaningEn}
                     </p>
                     {voc.meaningMl && (
-                      <div className="px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30">
-                        <p className="text-sm text-emerald-200 font-malayalam font-semibold leading-snug">
+                      <div className="px-2.5 py-1.5 rounded-lg bg-[#E2F1E8] border border-[#9BC9AE]">
+                        <p className="text-sm text-[#172D2A] font-malayalam font-semibold leading-snug">
                           {voc.meaningMl}
                         </p>
                       </div>
@@ -893,25 +889,25 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                 </div>
 
                 {/* Audio Pronunciation & Phonics Actions */}
-                <div className="flex items-center gap-2 pt-3 border-t border-white/10">
+                <div className="flex items-center gap-2 pt-3 border-t border-[#CFC6B0]">
                   <button
                     onClick={() => {
                       soundService.play('click');
                       pronounceWord(voc.word);
                     }}
-                    className="flex-1 py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#172D2A] hover:bg-[#203B35] text-[#F4EEDC] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer transition-colors active:scale-95"
                     title={`Hear pronunciation of "${voc.word}"`}
                   >
-                    <Volume2 className="w-4 h-4" />
+                    <Volume2 className="w-4 h-4 text-[#9BC9AE]" />
                     <span>Pronounce</span>
                   </button>
 
                   <button
                     onClick={() => handleOpenPhonics(voc.word)}
-                    className="py-2 px-3 rounded-xl bg-violet-950/90 hover:bg-violet-800 border border-violet-500/40 text-violet-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-95"
+                    className="py-2.5 px-3 rounded-xl bg-[#EFEAF9] hover:bg-[#E4DCF7] border border-[#C9BCEB] text-[#172D2A] font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition-colors active:scale-95"
                     title={`Explore syllables for "${voc.word}"`}
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-violet-300" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#5D4399]" />
                     <span>Syllables</span>
                   </button>
                 </div>
@@ -931,22 +927,18 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
           <div className="lg:col-span-8 space-y-4">
 
             {/* Section Progress Bar & Optional Jump Selector */}
-            <div className={`p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3 ${
-              isRainTheme
-                ? 'bg-[#081326] border-sky-500/30'
-                : 'bg-[#0E1326] border-violet-500/25'
-            }`}>
+            <div className="p-4 rounded-2xl bg-[#20252C] border border-[#3D4652] flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 flex-1 min-w-[200px]">
-                <span className="px-3 py-1 rounded-full bg-violet-950/90 border border-violet-500/40 text-cyan-200 text-xs font-black whitespace-nowrap">
+                <span className="px-3 py-1 rounded-full bg-[#172D2A] border border-[#31544C] text-[#EBCB78] text-xs font-bold whitespace-nowrap">
                   {isCustomMode ? 'Custom Passage' : `${sectionLabel} ${currentSectionIndex + 1} of ${sections.length}`}
                 </span>
                 {!isCustomMode && (
-                  <div className="flex-1 h-2.5 bg-[#050814] rounded-full overflow-hidden border border-white/10">
+                  <div className="flex-1 h-2.5 bg-[#172D2A] rounded-full overflow-hidden border border-[#31544C]">
                     <div
                       className={`h-full transition-all duration-300 rounded-full ${
                         isRainTheme
-                          ? 'bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400'
-                          : 'bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400'
+                          ? 'bg-[#9BC9AE]'
+                          : 'bg-[#EBCB78]'
                       }`}
                       style={{ width: `${progressPercent}%` }}
                     />
@@ -960,7 +952,7 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                     aria-label={`Jump to ${sectionLabel}`}
                     value={currentSectionIndex}
                     onChange={(e) => goToSection(parseInt(e.target.value, 10))}
-                    className="px-2.5 py-1.5 rounded-xl bg-[#050814] border border-white/15 text-xs font-bold text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#172D2A] border border-[#31544C] text-xs sm:text-sm font-semibold text-[#F4EEDC] focus:outline-none focus:ring-2 focus:ring-[#B9A4E8] cursor-pointer"
                   >
                     {sections.map((sec, idx) => (
                       <option key={sec.id} value={idx}>
@@ -976,29 +968,29 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                     stopAllMedia();
                     setIsCustomMode(!isCustomMode);
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer border flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer border flex items-center gap-1.5 ${
                     isCustomMode 
-                      ? 'bg-amber-600 text-white border-amber-400 shadow-md' 
-                      : 'bg-[#050814] text-slate-300 hover:text-white border-white/10'
+                      ? 'bg-[#EBCB78] text-[#172D2A] border-[#D6B45B]' 
+                      : 'bg-[#172D2A] text-[#F4EEDC] hover:bg-[#2B323B] border-[#31544C]'
                   }`}
                 >
-                  <MessageSquareQuote className="w-3.5 h-3.5 text-amber-300" />
+                  <MessageSquareQuote className={`w-4 h-4 ${isCustomMode ? 'text-[#172D2A]' : 'text-[#EBCB78]'}`} />
                   <span>{isCustomMode ? 'Back to Lesson' : 'Custom Text'}</span>
                 </button>
               </div>
             </div>
 
-            {/* Focused Single-Section Reading Card */}
-            <div className={`p-6 sm:p-8 rounded-3xl border-2 shadow-2xl relative overflow-hidden ${
+            {/* Focused Single-Section Reading Card (Warm Ivory Storybook Sheet) */}
+            <div className={`p-6 sm:p-8 rounded-2xl border-2 shadow-paper relative overflow-hidden surface-paper ${
               isRainTheme
-                ? 'bg-gradient-to-b from-[#081529] to-[#070E1D] border-sky-400/40'
-                : 'bg-[#090D1E] border-violet-500/35'
+                ? 'border-[#9BC9AE]'
+                : 'border-[#CFC6B0]'
             }`}>
               
               {/* Unit / Source + Tempo Control */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10 text-xs font-bold text-slate-400">
-                <div className="flex items-center gap-2 text-cyan-300">
-                  <BookOpen className="w-4 h-4 text-cyan-300 shrink-0" />
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CFC6B0] text-xs font-bold text-[#4A5954]">
+                <div className="flex items-center gap-2 text-[#172D2A]">
+                  <BookOpen className="w-4 h-4 text-[#203B35] shrink-0" />
                   <span>
                     {isCustomMode
                       ? 'Teacher Custom Passage'
@@ -1007,23 +999,23 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                 </div>
                 
                 {/* Speed selector */}
-                <div className="flex items-center gap-1.5 bg-[#050814] px-2.5 py-1 rounded-xl border border-white/10">
-                  <Gauge className="w-3.5 h-3.5 text-slate-400" />
+                <div className="flex items-center gap-1.5 bg-[#EAE2CC] px-2.5 py-1 rounded-xl border border-[#CFC6B0]">
+                  <Gauge className="w-3.5 h-3.5 text-[#4A5954]" />
                   <button
                     onClick={() => setPlaybackSpeed('slow')}
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer ${playbackSpeed === 'slow' ? 'bg-cyan-500 text-slate-950 font-black' : 'text-slate-400'}`}
+                    className={`px-2 py-0.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${playbackSpeed === 'slow' ? 'bg-[#172D2A] text-[#F4EEDC]' : 'text-[#4A5954] hover:text-[#172D2A]'}`}
                   >
                     0.75x
                   </button>
                   <button
                     onClick={() => setPlaybackSpeed('normal')}
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer ${playbackSpeed === 'normal' ? 'bg-cyan-500 text-slate-950 font-black' : 'text-slate-400'}`}
+                    className={`px-2 py-0.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${playbackSpeed === 'normal' ? 'bg-[#172D2A] text-[#F4EEDC]' : 'text-[#4A5954] hover:text-[#172D2A]'}`}
                   >
                     1.0x
                   </button>
                   <button
                     onClick={() => setPlaybackSpeed('fast')}
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer ${playbackSpeed === 'fast' ? 'bg-cyan-500 text-slate-950 font-black' : 'text-slate-400'}`}
+                    className={`px-2 py-0.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${playbackSpeed === 'fast' ? 'bg-[#172D2A] text-[#F4EEDC]' : 'text-[#4A5954] hover:text-[#172D2A]'}`}
                   >
                     1.25x
                   </button>
@@ -1038,7 +1030,7 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                     onChange={(e) => setCustomText(e.target.value)}
                     placeholder={language === 'ml' ? 'സ്മാർട്ട്ബോർഡിൽ കുട്ടികൾക്ക് വായിക്കാനുള്ള വാചകം ഇവിടെ ടൈപ്പ് ചെയ്യുക...' : 'Type or paste any sentence for children to read aloud on the smartboard...'}
                     rows={5}
-                    className="w-full bg-[#050711] text-white text-lg sm:text-xl font-bold p-4 rounded-2xl border border-violet-500/40 focus:outline-none focus:ring-2 focus:ring-cyan-400 resize-none"
+                    className="w-full bg-[#EAE2CC] text-[#172D2A] placeholder:text-[#4A5954] text-lg sm:text-xl font-reading font-medium p-4 rounded-xl border border-[#CFC6B0] focus:outline-none focus:ring-2 focus:ring-[#172D2A] resize-none"
                   />
                 ) : (
                   <AnimatePresence mode="wait">
@@ -1054,7 +1046,7 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                         {isPoem ? (
                           /* POEM STANZA: Preserves all original line breaks */
                           <div className="space-y-2.5">
-                            <span className="inline-block text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-400/40 text-emerald-300 mb-2">
+                            <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#E2F1E8] border border-[#9BC9AE] text-[#172D2A] mb-2">
                               Stanza {currentSectionIndex + 1} of {sections.length}
                             </span>
 
@@ -1064,9 +1056,9 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                               return (
                                 <div
                                   key={line.unitIdx}
-                                  className={`px-3.5 py-1.5 rounded-xl transition-all text-xl sm:text-2xl font-bold leading-relaxed ${
+                                  className={`px-3.5 py-2 rounded-xl transition-all text-xl sm:text-2xl font-reading font-medium leading-[1.7] ${
                                     isLineActive
-                                      ? 'bg-cyan-500/25 border-l-4 border-cyan-300 shadow-sm'
+                                      ? 'bg-[#E2F1E8] border-l-4 border-[#172D2A]'
                                       : 'border-l-4 border-transparent'
                                   }`}
                                 >
@@ -1080,12 +1072,12 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                                       <span
                                         key={gIdx}
                                         onClick={() => handleOpenPhonics(cleanWord)}
-                                        className={`inline-block mx-1 px-1 rounded-md transition-all duration-150 cursor-pointer ${
+                                        className={`inline-block mx-1 px-1.5 rounded-md transition-all duration-150 cursor-pointer ${
                                           isWordActive
-                                            ? 'bg-amber-400 text-slate-950 scale-105 shadow-md shadow-amber-500/50 font-black'
+                                            ? 'bg-[#EBCB78] text-[#172D2A] scale-105 font-bold shadow-sm'
                                             : isTargetWord
-                                              ? 'text-cyan-300 border-b-2 border-cyan-400/70 bg-cyan-950/40 hover:bg-cyan-500/30 font-extrabold'
-                                              : 'text-white hover:text-cyan-200 hover:bg-white/10'
+                                              ? 'text-[#172D2A] border-b-2 border-[#B9A4E8] bg-[#EFEAF9] hover:bg-[#E4DCF7] font-semibold'
+                                              : 'text-[#172D2A] hover:bg-[#EAE2CC]'
                                         }`}
                                         title={`Tap to explore phonics & meaning for "${cleanWord}"`}
                                       >
@@ -1099,7 +1091,7 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
                             {lesson?.author && (
                               <div className="pt-3 text-right">
-                                <span className="inline-block text-xs sm:text-sm font-black italic text-amber-300 bg-amber-950/40 border border-amber-500/30 px-3.5 py-1 rounded-full">
+                                <span className="inline-block text-sm font-serif font-semibold italic text-[#172D2A] bg-[#EAE2CC] border border-[#CFC6B0] px-4 py-1 rounded-full">
                                   — {lesson.author}
                                 </span>
                               </div>
@@ -1107,14 +1099,14 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                           </div>
                         ) : (
                           /* STORY PARAGRAPH: Focused comfortable display */
-                          <p className="text-xl sm:text-2xl md:text-[26px] font-bold text-white leading-relaxed tracking-wide select-text">
+                          <p className="text-xl sm:text-2xl md:text-[26px] font-reading font-medium text-[#172D2A] leading-[1.7] select-text">
                             {currentUnits.map((sent) => {
                               const isSentenceActive = activeUnitIndex === sent.unitIdx;
 
                               return (
                                 <span
                                   key={sent.unitIdx}
-                                  className={`rounded-lg px-0.5 transition-colors mr-1.5 ${isSentenceActive ? 'bg-cyan-500/20' : ''}`}
+                                  className={`rounded-lg px-0.5 transition-colors mr-1.5 ${isSentenceActive ? 'bg-[#E2F1E8]' : ''}`}
                                 >
                                   {sent.words.map((word, wIdx) => {
                                     const gIdx = sent.globalStartWordIdx + wIdx;
@@ -1128,10 +1120,10 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                                         onClick={() => handleOpenPhonics(cleanWord)}
                                         className={`inline-block mx-0.5 px-1 rounded-md transition-all duration-150 cursor-pointer ${
                                           isWordActive
-                                            ? 'bg-amber-400 text-slate-950 scale-105 shadow-md shadow-amber-500/50 font-black'
+                                            ? 'bg-[#EBCB78] text-[#172D2A] scale-105 font-bold shadow-sm'
                                             : isTargetWord
-                                              ? 'text-cyan-300 border-b-2 border-cyan-400/70 bg-cyan-950/40 hover:bg-cyan-500/30 font-extrabold'
-                                              : 'text-slate-100 hover:text-cyan-200 hover:bg-white/10'
+                                              ? 'text-[#172D2A] border-b-2 border-[#B9A4E8] bg-[#EFEAF9] hover:bg-[#E4DCF7] font-semibold'
+                                              : 'text-[#172D2A] hover:bg-[#EAE2CC]'
                                         }`}
                                         title={`Tap to explore phonics & meaning for "${cleanWord}"`}
                                       >
@@ -1148,7 +1140,7 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
                       {/* Selective Offline Section Visual */}
                       {currentSection?.visualRef && (
-                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#050A18] border border-white/15 p-2 shrink-0 flex items-center justify-center shadow-inner">
+                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#172D2A] border border-[#31544C] p-2 shrink-0 flex items-center justify-center">
                           <VocabularyIllustration2D
                             visualKey={currentSection.visualRef}
                             word={currentSection.visualRef}
@@ -1163,18 +1155,18 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
               {/* Vocabulary Words appearing in this section */}
               {sectionTargetWords.length > 0 && !isCustomMode && (
-                <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold text-slate-400 flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 text-amber-400" />
+                <div className="pt-4 border-t border-[#CFC6B0] flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold text-[#4A5954] flex items-center gap-1.5">
+                    <Star className="w-3.5 h-3.5 text-[#172D2A] fill-[#EBCB78]" />
                     <span>Words in this {sectionLabel.toLowerCase()}:</span>
                   </span>
                   {sectionTargetWords.map((tw, i) => (
                     <button 
                       key={i} 
                       onClick={() => handleOpenPhonics(tw)}
-                      className="text-xs font-bold px-3 py-1.5 rounded-full bg-cyan-950/70 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-200 flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 shadow-sm"
+                      className="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-[#EFEAF9] hover:bg-[#E4DCF7] border border-[#C9BCEB] text-[#172D2A] flex items-center gap-1.5 cursor-pointer transition-colors active:scale-95"
                     >
-                      <Volume2 className="w-3 h-3 text-cyan-300" />
+                      <Volume2 className="w-3.5 h-3.5 text-[#5D4399]" />
                       <span>{tw}</span>
                     </button>
                   ))}
@@ -1183,49 +1175,45 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
               {/* Large Class 4 Friendly Previous / Next Section Controls */}
               {!isCustomMode && sections.length > 1 && (
-                <div className="pt-5 mt-5 border-t border-white/15 flex items-center justify-between gap-3">
+                <div className="pt-5 mt-5 border-t border-[#CFC6B0] flex items-center justify-between gap-3">
                   <button
                     onClick={() => goToSection(currentSectionIndex - 1)}
                     disabled={currentSectionIndex === 0}
-                    className="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#050814] hover:bg-[#161F3E] disabled:opacity-30 text-white font-black text-sm border border-white/15 transition-all active:scale-95 cursor-pointer"
+                    className="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#EAE2CC] hover:bg-[#DFD5BA] disabled:opacity-40 text-[#172D2A] font-bold text-sm border border-[#CFC6B0] transition-colors active:scale-95 cursor-pointer"
                   >
-                    <ChevronLeft className="w-5 h-5 text-cyan-300" />
+                    <ChevronLeft className="w-5 h-5 text-[#172D2A]" />
                     <span>{isPoem ? 'Previous Stanza' : 'Previous'}</span>
                   </button>
 
-                  <span className="text-xs sm:text-sm font-black text-slate-300 font-mono">
+                  <span className="text-sm font-bold text-[#4A5954] font-mono">
                     {currentSectionIndex + 1} / {sections.length}
                   </span>
 
                   <button
                     onClick={() => goToSection(currentSectionIndex + 1)}
                     disabled={currentSectionIndex >= sections.length - 1}
-                    className={`flex items-center gap-2 px-6 py-3.5 rounded-2xl disabled:opacity-30 text-white font-black text-sm shadow-lg transition-all active:scale-95 cursor-pointer border ${
-                      isRainTheme
-                        ? 'bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 border-sky-300/30'
-                        : 'bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 border-cyan-300/30'
-                    }`}
+                    className="flex items-center gap-2 px-6 py-3.5 rounded-xl disabled:opacity-40 bg-[#172D2A] hover:bg-[#203B35] text-[#F4EEDC] font-bold text-sm transition-colors active:scale-95 cursor-pointer border border-[#31544C]"
                   >
                     <span>{isPoem ? 'Next Stanza' : 'Next'}</span>
-                    <ChevronRight className="w-5 h-5 text-white" />
+                    <ChevronRight className="w-5 h-5 text-[#EBCB78]" />
                   </button>
                 </div>
               )}
             </div>
 
             {/* Model Voice Playback Strip */}
-            <div className="p-4 rounded-2xl bg-[#0D1226] border border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#203B35] border border-[#31544C] flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold">
-                  <Volume2 className="w-5 h-5 text-emerald-300" />
+                <div className="w-10 h-10 rounded-xl bg-[#172D2A] text-[#9BC9AE] border border-[#31544C] flex items-center justify-center font-bold">
+                  <Volume2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">
+                  <h4 className="text-sm font-bold text-[#F4EEDC]">
                     {activeMode === 'shadow'
                       ? (language === 'ml' ? 'നിഴൽ വായന (Shadow Reading with Model)' : 'Shadow Reading: Read Along')
                       : (isPoem ? 'Model Poem Reading' : 'Model Reading Voice')}
                   </h4>
-                  <p className="text-xs text-slate-300">
+                  <p className="text-xs sm:text-sm text-[#C5C9C3]">
                     {activeMode === 'shadow'
                       ? `Read aloud simultaneously with ${sectionLabel} ${currentSectionIndex + 1}`
                       : (isPoem
@@ -1239,23 +1227,23 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                 {isPoem && sections.length > 1 && (
                   <button
                     onClick={toggleFullPoemAudio}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 border ${
+                    className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center gap-1.5 border ${
                       isPlayingFullPoem
-                        ? 'bg-amber-500 text-slate-950 border-amber-300 animate-pulse'
-                        : 'bg-[#121A36] hover:bg-violet-800/60 text-cyan-200 border-cyan-500/30'
+                        ? 'bg-[#EBCB78] text-[#172D2A] border-[#D6B45B]'
+                        : 'bg-[#172D2A] hover:bg-[#2B323B] text-[#F4EEDC] border-[#31544C]'
                     }`}
                   >
-                    {isPlayingFullPoem ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+                    {isPlayingFullPoem ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
                     <span>{isPlayingFullPoem ? 'Stop Poem' : 'Listen Entire Poem'}</span>
                   </button>
                 )}
 
                 <button
                   onClick={toggleModelAudio}
-                  className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${
+                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 ${
                     isPlayingModel && !isPlayingFullPoem
-                      ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/40 animate-pulse' 
-                      : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/50'
+                      ? 'bg-[#EBCB78] text-[#172D2A]' 
+                      : 'bg-[#9BC9AE] hover:bg-[#88BCA0] text-[#172D2A]'
                   }`}
                 >
                   {isPlayingModel && !isPlayingFullPoem ? (
@@ -1284,15 +1272,15 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
           {/* Right Column: Microphone Deck & Student Echo Station (4 Cols) */}
           <div className="lg:col-span-4 space-y-4">
 
-            <div className="p-6 rounded-3xl bg-[#0B0F22] border-2 border-violet-500/40 shadow-xl flex flex-col items-center justify-center text-center space-y-5">
+            <div className="p-6 rounded-2xl bg-[#20252C] border border-[#3D4652] shadow-editorial flex flex-col items-center justify-center text-center space-y-5">
               
               <div>
-                <span className="text-xs font-mono font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-violet-950/80 border border-violet-500/40 text-violet-300">
+                <span className="text-xs font-mono font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-[#172D2A] border border-[#31544C] text-[#B9A4E8]">
                   {isRecording 
                     ? (language === 'ml' ? '🔴 റെക്കോർഡിംഗ് നടക്കുന്നു...' : '🔴 Recording Live...') 
                     : (recordedAudioUrl ? (language === 'ml' ? '✅ റെക്കോർഡിംഗ് തയ്യാറാണ്' : '✅ Audio Ready') : (language === 'ml' ? 'മൈക്ക് തയ്യാറാണ്' : 'Ready to Read'))}
                 </span>
-                <div className="text-3xl font-mono font-black text-white mt-2">
+                <div className="text-3xl font-mono font-bold text-[#F4EEDC] mt-2.5">
                   {formatTime(recordDuration)}
                 </div>
               </div>
@@ -1302,36 +1290,36 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                 {isRecording && (
                   <>
                     <motion.div 
-                      animate={{ scale: [1, 1.45, 1], opacity: [0.6, 0.1, 0.6] }}
+                      animate={{ scale: [1, 1.38, 1], opacity: [0.55, 0.12, 0.55] }}
                       transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute w-36 h-36 rounded-full bg-rose-500/30 pointer-events-none"
+                      className="absolute w-36 h-36 rounded-full bg-[#E99A83]/30 pointer-events-none"
                     />
                     <motion.div 
-                      animate={{ scale: [1, 1.25, 1], opacity: [0.8, 0.2, 0.8] }}
+                      animate={{ scale: [1, 1.2, 1], opacity: [0.7, 0.2, 0.7] }}
                       transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute w-32 h-32 rounded-full bg-rose-500/40 pointer-events-none"
+                      className="absolute w-32 h-32 rounded-full bg-[#E99A83]/40 pointer-events-none"
                     />
                   </>
                 )}
 
                 <button
                   onClick={isRecording ? stopRecording : startRecording}
-                  className={`w-28 h-28 rounded-full flex flex-col items-center justify-center transition-all shadow-2xl cursor-pointer active:scale-95 border-4 ${
+                  className={`w-28 h-28 rounded-full flex flex-col items-center justify-center transition-all shadow-lg cursor-pointer active:scale-95 border-4 ${
                     isRecording 
-                      ? 'bg-gradient-to-tr from-rose-600 to-red-500 border-white text-white shadow-rose-900/80 scale-105' 
-                      : 'bg-gradient-to-tr from-violet-600 via-indigo-600 to-cyan-500 border-violet-300/40 hover:border-white text-white shadow-violet-950/90 hover:scale-105'
+                      ? 'bg-[#E99A83] border-[#F4EEDC] text-[#172D2A] scale-105' 
+                      : 'bg-[#B9A4E8] hover:bg-[#AA91E0] border-[#172D2A] text-[#172D2A] hover:scale-105'
                   }`}
                   title={isRecording ? 'Stop Recording' : 'Start Recording'}
                 >
                   {isRecording ? (
                     <>
-                      <Square className="w-9 h-9 fill-current text-white mb-1" />
-                      <span className="text-[11px] font-black uppercase tracking-wider">{language === 'ml' ? 'നിർത്തുക' : 'STOP'}</span>
+                      <Square className="w-8 h-8 fill-current mb-1" />
+                      <span className="text-xs font-black uppercase tracking-wider">{language === 'ml' ? 'നിർത്തുക' : 'STOP'}</span>
                     </>
                   ) : (
                     <>
-                      <Mic className="w-10 h-10 text-white mb-1" />
-                      <span className="text-[11px] font-black uppercase tracking-wider">{language === 'ml' ? 'വായിക്കാം' : 'RECORD'}</span>
+                      <Mic className="w-9 h-9 mb-1" />
+                      <span className="text-xs font-black uppercase tracking-wider">{language === 'ml' ? 'വായിക്കാം' : 'RECORD'}</span>
                     </>
                   )}
                 </button>
@@ -1339,16 +1327,16 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
               {/* Live Volume Waveform Meter */}
               <div className="w-full space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 px-1">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#C5C9C3] px-1">
                   <span>{language === 'ml' ? 'ശബ്ദ തരംഗം' : 'Voice Signal'}</span>
-                  <span className="font-mono text-cyan-300">{isRecording ? `${micVolume}%` : 'Idle'}</span>
+                  <span className="font-mono text-[#9BC9AE]">{isRecording ? `${micVolume}%` : 'Idle'}</span>
                 </div>
-                <div className="h-3 w-full bg-[#050814] rounded-full overflow-hidden border border-white/10 flex items-center p-0.5">
+                <div className="h-3 w-full bg-[#172D2A] rounded-full overflow-hidden border border-[#31544C] flex items-center p-0.5">
                   <motion.div
                     className={`h-full rounded-full transition-all duration-75 ${
                       micVolume > 70 
-                        ? 'bg-gradient-to-r from-cyan-400 to-rose-500' 
-                        : 'bg-gradient-to-r from-violet-500 to-cyan-400'
+                        ? 'bg-[#E99A83]' 
+                        : 'bg-[#9BC9AE]'
                     }`}
                     style={{ width: `${isRecording ? Math.max(8, micVolume) : 0}%` }}
                   />
@@ -1356,20 +1344,20 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
               </div>
 
               {micError && (
-                <p className="text-xs text-rose-300 bg-rose-950/80 border border-rose-600/60 p-2.5 rounded-xl">
+                <p className="text-xs text-[#E99A83] bg-[#172D2A] border border-[#E99A83]/50 p-2.5 rounded-xl">
                   {micError}
                 </p>
               )}
 
               {recordedAudioUrl && !isRecording && (
-                <div className="w-full pt-4 border-t border-white/10 space-y-3">
+                <div className="w-full pt-4 border-t border-[#3D4652] space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <button
                       onClick={toggleStudentAudio}
-                      className={`flex-1 py-3 px-4 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg ${
+                      className={`flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                         isPlayingStudent 
-                          ? 'bg-amber-400 text-slate-950 shadow-amber-500/40 animate-pulse' 
-                          : 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-cyan-950/80 active:scale-95'
+                          ? 'bg-[#EBCB78] text-[#172D2A]' 
+                          : 'bg-[#9BC9AE] hover:bg-[#88BCA0] text-[#172D2A] active:scale-95'
                       }`}
                     >
                       {isPlayingStudent ? (
@@ -1390,27 +1378,27 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                         soundService.play('click');
                         startRecording();
                       }}
-                      className="p-3 rounded-xl bg-[#121832] hover:bg-violet-900/50 text-slate-200 border border-white/10 transition-all cursor-pointer"
+                      className="p-3 rounded-xl bg-[#2B323B] hover:bg-[#3D4652] text-[#F4EEDC] border border-[#3D4652] transition-colors cursor-pointer"
                       title={language === 'ml' ? 'വീണ്ടും റെക്കോർഡ് ചെയ്യുക' : 'Re-record'}
                     >
-                      <RotateCcw className="w-4 h-4 text-violet-300" />
+                      <RotateCcw className="w-4 h-4 text-[#B9A4E8]" />
                     </button>
                   </div>
 
                   <button
                     onClick={handleClaimStarReader}
-                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer border border-amber-300/40"
+                    className="w-full py-3 px-4 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
                   >
-                    <Trophy className="w-4 h-4 text-slate-950" />
+                    <Trophy className="w-4 h-4 text-[#172D2A]" />
                     <span>{language === 'ml' ? 'നക്ഷത്ര വായനക്കാരൻ അവാർഡ്! 🌟' : 'Claim Star Reader Award! 🌟'}</span>
                   </button>
                 </div>
               )}
 
-              <div className="text-[11px] text-slate-400 space-y-1">
-                <p>📝 Words in {sectionLabel}: <strong className="text-slate-200">{totalWords}</strong></p>
-                <p className="text-[10px]">
-                  🔒 {language === 'ml' 
+              <div className="text-xs text-[#C5C9C3] space-y-1">
+                <p>Words in {sectionLabel}: <strong className="text-[#F4EEDC]">{totalWords}</strong></p>
+                <p className="text-xs text-[#C5C9C3]/85">
+                  {language === 'ml' 
                     ? 'ശബ്ദം സേവ് ചെയ്യപ്പെടുന്നില്ല. ക്ലാസ്സ്‌റൂം പരിശീലനത്തിനായി മാത്രം.' 
                     : '100% Ephemeral: Audio is never saved to disk and clears when closed.'}
                 </p>
@@ -1429,53 +1417,53 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
         <div className="space-y-6">
           
           {/* Progress & Section Sync Header */}
-          <div className="p-4 rounded-2xl bg-[#090D1E] border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-[#20252C] border border-[#3D4652] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => goToSection(currentSectionIndex - 1)}
                 disabled={currentSectionIndex === 0}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-200 cursor-pointer"
+                className="p-2 rounded-lg bg-[#2B323B] hover:bg-[#3D4652] disabled:opacity-40 text-[#F4EEDC] cursor-pointer"
                 title={`Previous ${sectionLabel}`}
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="px-2.5 py-1 rounded-full bg-violet-950 text-cyan-200 border border-violet-500/30 text-xs font-black">
+              <span className="px-3 py-1 rounded-full bg-[#172D2A] text-[#EBCB78] border border-[#31544C] text-xs font-bold">
                 {sectionLabel} {currentSectionIndex + 1} of {sections.length}
               </span>
               <button
                 onClick={() => goToSection(currentSectionIndex + 1)}
                 disabled={currentSectionIndex >= sections.length - 1}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-200 cursor-pointer"
+                className="p-2 rounded-lg bg-[#2B323B] hover:bg-[#3D4652] disabled:opacity-40 text-[#F4EEDC] cursor-pointer"
                 title={`Next ${sectionLabel}`}
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
-              <span className="text-slate-500">|</span>
-              <span className="text-xs font-bold text-emerald-300">
+              <span className="text-[#3D4652] mx-1">|</span>
+              <span className="text-xs sm:text-sm font-bold text-[#9BC9AE]">
                 {isPoem ? 'Line' : 'Sentence'} {echoSentenceIndex + 1} of {Math.max(1, echoSentences.length)}
               </span>
             </div>
 
             {/* Stepper indicator */}
             <div className="flex items-center gap-2 text-xs font-bold">
-              <span className={`px-2.5 py-1 rounded-full ${echoStep === 'model_listening' ? 'bg-cyan-500 text-slate-950' : 'bg-white/10 text-slate-400'}`}>
+              <span className={`px-3 py-1 rounded-full ${echoStep === 'model_listening' ? 'bg-[#9BC9AE] text-[#172D2A]' : 'bg-[#172D2A] text-[#C5C9C3]'}`}>
                 1. Listen
               </span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
-              <span className={`px-2.5 py-1 rounded-full ${echoStep === 'countdown' || echoStep === 'student_recording' ? 'bg-rose-500 text-white' : 'bg-white/10 text-slate-400'}`}>
+              <ArrowRight className="w-3.5 h-3.5 text-[#C5C9C3]" />
+              <span className={`px-3 py-1 rounded-full ${echoStep === 'countdown' || echoStep === 'student_recording' ? 'bg-[#E99A83] text-[#172D2A]' : 'bg-[#172D2A] text-[#C5C9C3]'}`}>
                 2. Your Turn
               </span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
-              <span className={`px-2.5 py-1 rounded-full ${echoStep === 'review' ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-slate-400'}`}>
+              <ArrowRight className="w-3.5 h-3.5 text-[#C5C9C3]" />
+              <span className={`px-3 py-1 rounded-full ${echoStep === 'review' ? 'bg-[#EBCB78] text-[#172D2A]' : 'bg-[#172D2A] text-[#C5C9C3]'}`}>
                 3. Compare
               </span>
             </div>
           </div>
 
-          {/* Large Sentence / Line Display */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-[#0A0E24] border-2 border-emerald-500/40 shadow-2xl text-center space-y-6">
+          {/* Large Sentence / Line Display (Warm Ivory Storybook Sheet) */}
+          <div className="p-8 sm:p-10 rounded-2xl surface-paper border-2 border-[#CFC6B0] shadow-paper text-center space-y-6">
             
-            <p className="text-2xl sm:text-3xl md:text-4xl font-black text-white leading-relaxed tracking-wide">
+            <p className="text-2xl sm:text-3xl md:text-4xl font-reading font-semibold text-[#172D2A] leading-[1.6]">
               {echoWords.map((word, idx) => {
                 const isActive = echoActiveWordIndex === idx;
                 const cleanWord = word.replace(/[^a-zA-Z]/g, '').toLowerCase();
@@ -1486,8 +1474,8 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                     onClick={() => handleOpenPhonics(cleanWord)}
                     className={`inline-block mx-1.5 my-1 px-2.5 py-1 rounded-xl transition-all cursor-pointer ${
                       isActive 
-                        ? 'bg-amber-400 text-slate-950 scale-110 shadow-lg shadow-amber-500/50 font-black' 
-                        : 'text-slate-100 hover:text-cyan-300 hover:bg-white/5'
+                        ? 'bg-[#EBCB78] text-[#172D2A] scale-110 shadow-sm font-bold' 
+                        : 'text-[#172D2A] hover:bg-[#EAE2CC]'
                     }`}
                   >
                     {word}
@@ -1498,12 +1486,12 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
             {/* STEP 1: Listen to Model */}
             {echoStep === 'model_listening' && (
-              <div className="space-y-4 pt-4 border-t border-white/10">
+              <div className="space-y-4 pt-4 border-t border-[#CFC6B0]">
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   {(echoSentenceIndex > 0 || currentSectionIndex > 0) && (
                     <button
                       onClick={handlePrevEchoSentence}
-                      className="px-4 py-4 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold cursor-pointer"
+                      className="px-4 py-3.5 rounded-xl bg-[#EAE2CC] hover:bg-[#DFD5BA] border border-[#CFC6B0] text-[#172D2A] text-xs sm:text-sm font-bold cursor-pointer"
                     >
                       ← Prev
                     </button>
@@ -1511,13 +1499,13 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
                   <button
                     onClick={playEchoModelSentence}
-                    className={`px-8 py-4 rounded-2xl text-base font-black transition-all cursor-pointer inline-flex items-center gap-3 ${
+                    className={`px-8 py-4 rounded-xl text-base font-bold transition-colors cursor-pointer inline-flex items-center gap-3 ${
                       isPlayingModel
-                        ? 'bg-amber-400 text-slate-950 shadow-xl shadow-amber-500/50 animate-pulse'
-                        : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-950/60 active:scale-95'
+                        ? 'bg-[#EBCB78] text-[#172D2A]'
+                        : 'bg-[#172D2A] hover:bg-[#203B35] text-[#F4EEDC] active:scale-95'
                     }`}
                   >
-                    <Volume2 className="w-6 h-6" />
+                    <Volume2 className={`w-6 h-6 ${isPlayingModel ? 'text-[#172D2A]' : 'text-[#9BC9AE]'}`} />
                     <span>
                       {isPlayingModel 
                         ? (language === 'ml' ? 'ശ്രദ്ധിച്ചു കേൾക്കൂ...' : 'Listening to Model...') 
@@ -1528,13 +1516,13 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                   {(echoSentenceIndex < echoSentences.length - 1 || currentSectionIndex < sections.length - 1) && (
                     <button
                       onClick={handleNextEchoSentence}
-                      className="px-4 py-4 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold cursor-pointer"
+                      className="px-4 py-3.5 rounded-xl bg-[#EAE2CC] hover:bg-[#DFD5BA] border border-[#CFC6B0] text-[#172D2A] text-xs sm:text-sm font-bold cursor-pointer"
                     >
                       Skip to Next →
                     </button>
                   )}
                 </div>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs sm:text-sm text-[#4A5954]">
                   {language === 'ml' ? 'മാതൃക കഴിഞ്ഞയുടൻ നിങ്ങൾക്കുള്ള ഊഴം വരും!' : 'After listening, it will automatically be your turn to echo!'}
                 </p>
               </div>
@@ -1543,10 +1531,10 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
             {/* STEP 2: Countdown */}
             {echoStep === 'countdown' && (
               <div className="py-6 space-y-3">
-                <div className="w-20 h-20 mx-auto rounded-full bg-rose-500/20 text-rose-400 border-2 border-rose-400 flex items-center justify-center text-4xl font-black font-mono animate-ping">
+                <div className="w-20 h-20 mx-auto rounded-full bg-[#FBEAE4] text-[#172D2A] border-2 border-[#E99A83] flex items-center justify-center text-4xl font-bold font-mono animate-ping">
                   {echoCountdown}
                 </div>
-                <h4 className="text-xl font-bold text-rose-300">
+                <h4 className="text-xl font-bold text-[#172D2A]">
                   {language === 'ml' ? 'തയ്യാറാവൂ! നിങ്ങളുടെ ഊഴം...' : 'Get Ready to Echo!'}
                 </h4>
               </div>
@@ -1557,23 +1545,23 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
               <div className="py-6 space-y-5">
                 <div className="relative inline-flex items-center justify-center">
                   <motion.div 
-                    animate={{ scale: [1, 1.4, 1], opacity: [0.7, 0.1, 0.7] }}
+                    animate={{ scale: [1, 1.38, 1], opacity: [0.6, 0.15, 0.6] }}
                     transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute w-36 h-36 rounded-full bg-rose-500/30 pointer-events-none"
+                    className="absolute w-36 h-36 rounded-full bg-[#E99A83]/45 pointer-events-none"
                   />
                   <button
                     onClick={stopRecording}
-                    className="w-28 h-28 rounded-full bg-gradient-to-tr from-rose-600 to-red-500 text-white font-black flex flex-col items-center justify-center shadow-2xl cursor-pointer active:scale-95 border-4 border-white"
+                    className="w-28 h-28 rounded-full bg-[#E99A83] text-[#172D2A] font-bold flex flex-col items-center justify-center shadow-lg cursor-pointer active:scale-95 border-4 border-[#172D2A]"
                   >
                     <Square className="w-8 h-8 fill-current mb-1" />
-                    <span className="text-xs uppercase">{language === 'ml' ? 'പൂർത്തിയായി' : 'DONE'}</span>
+                    <span className="text-xs font-black uppercase">{language === 'ml' ? 'പൂർത്തിയായി' : 'DONE'}</span>
                   </button>
                 </div>
                 <div>
-                  <h4 className="text-lg font-black text-rose-300 animate-pulse">
+                  <h4 className="text-lg font-bold text-[#172D2A]">
                     {language === 'ml' ? 'ഉറക്കെ വായിക്കൂ! റെക്കോർഡ് ചെയ്യുന്നു...' : 'Read Aloud! Your voice is echoing...'}
                   </h4>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs sm:text-sm text-[#4A5954] mt-1">
                     {language === 'ml' ? 'വായിച്ചു കഴിഞ്ഞാൽ DONE ബട്ടൺ അമർത്തുക' : 'Tap DONE when you finish'}
                   </p>
                 </div>
@@ -1582,22 +1570,22 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
             {/* STEP 4: Review & Compare Side-by-Side */}
             {echoStep === 'review' && (
-              <div className="pt-6 border-t border-white/10 space-y-6">
+              <div className="pt-6 border-t border-[#CFC6B0] space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
                   <button
                     onClick={playEchoModelSentence}
-                    className="p-4 rounded-2xl bg-[#121630] border border-cyan-500/40 text-cyan-200 flex items-center justify-center gap-2 font-bold text-sm hover:bg-cyan-950/50 cursor-pointer"
+                    className="p-4 rounded-xl bg-[#172D2A] border border-[#31544C] text-[#F4EEDC] flex items-center justify-center gap-2 font-bold text-sm hover:bg-[#203B35] cursor-pointer"
                   >
-                    <Volume2 className="w-5 h-5 text-cyan-400" />
+                    <Volume2 className="w-5 h-5 text-[#9BC9AE]" />
                     <span>{language === 'ml' ? 'മാതൃക വീണ്ടും കേൾക്കാം' : 'Listen Model'}</span>
                   </button>
 
                   <button
                     onClick={toggleStudentAudio}
-                    className={`p-4 rounded-2xl border font-bold text-sm flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`p-4 rounded-xl border font-bold text-sm flex items-center justify-center gap-2 cursor-pointer ${
                       isPlayingStudent
-                        ? 'bg-amber-400 text-slate-950 border-amber-300 animate-pulse'
-                        : 'bg-emerald-600 text-white border-emerald-400 hover:bg-emerald-500'
+                        ? 'bg-[#EBCB78] text-[#172D2A] border-[#D6B45B]'
+                        : 'bg-[#9BC9AE] text-[#172D2A] border-[#7FB596] hover:bg-[#88BCA0]'
                     }`}
                   >
                     <Headphones className="w-5 h-5" />
@@ -1608,15 +1596,15 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                 <div className="flex items-center justify-center gap-3">
                   <button
                     onClick={startRecording}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-[#EAE2CC] hover:bg-[#DFD5BA] border border-[#CFC6B0] text-[#172D2A] text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
+                    <RotateCcw className="w-4 h-4" />
                     <span>{language === 'ml' ? 'വീണ്ടും പറയാം' : 'Try Again'}</span>
                   </button>
 
                   <button
                     onClick={handleNextEchoSentence}
-                    className="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-sm font-black flex items-center gap-2 cursor-pointer shadow-lg active:scale-95"
+                    className="px-6 py-3 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] text-sm font-bold flex items-center gap-2 cursor-pointer shadow-sm active:scale-95"
                   >
                     <span>
                       {echoSentenceIndex < echoSentences.length - 1
@@ -1640,17 +1628,18 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
          ========================================================================= */}
       <AnimatePresence>
         {selectedPhonicsWord && (
-          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" onClick={() => setSelectedPhonicsWord(null)}>
+          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[#0F1E1C]/85" onClick={() => setSelectedPhonicsWord(null)}>
             <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 15 }}
+              initial={{ scale: 0.94, opacity: 0, y: 12 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 15 }}
+              exit={{ scale: 0.94, opacity: 0, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-md w-full p-6 sm:p-7 rounded-3xl bg-[#0F142E] border-2 border-cyan-400 shadow-2xl text-left space-y-5 relative"
+              className="max-w-md w-full p-6 sm:p-7 rounded-2xl bg-[#20252C] border border-[#3D4652] shadow-editorial text-left space-y-5 relative"
             >
               <button
                 onClick={() => setSelectedPhonicsWord(null)}
-                className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                className="absolute top-4 right-4 p-2 rounded-xl text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B] cursor-pointer"
+                aria-label="Close Phonics Explorer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1658,7 +1647,7 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
               {/* Word Header + Illustration if matched */}
               <div className="flex items-center gap-4">
                 {selectedPhonicsWord.matchedVisual && (
-                  <div className="w-16 h-16 rounded-2xl bg-[#070A14] border border-white/10 p-1 shrink-0">
+                  <div className="w-16 h-16 rounded-xl bg-[#172D2A] border border-[#31544C] p-1 shrink-0">
                     <VocabularyIllustration2D
                       visualKey={selectedPhonicsWord.matchedVisual}
                       word={selectedPhonicsWord.word}
@@ -1668,27 +1657,27 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                 )}
 
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-cyan-300 bg-cyan-950 border border-cyan-500/40 px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#9BC9AE] bg-[#172D2A] border border-[#31544C] px-2.5 py-0.5 rounded-full">
                     Phonics & Syllable Explorer
                   </span>
                   <div className="flex items-center justify-between gap-2 mt-1.5">
-                    <h3 className="text-2xl sm:text-3xl font-black text-white capitalize truncate">
+                    <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-[#F4EEDC] capitalize truncate">
                       {selectedPhonicsWord.word}
                     </h3>
                     <button
                       onClick={() => pronounceWord(selectedPhonicsWord.word)}
-                      className="p-2.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-transform active:scale-95 cursor-pointer shadow-lg shadow-cyan-950/80 shrink-0"
+                      className="p-2.5 rounded-xl bg-[#9BC9AE] hover:bg-[#88BCA0] text-[#172D2A] font-bold transition-transform active:scale-95 cursor-pointer shrink-0"
                       title="Hear whole word pronunciation"
                     >
                       <Volume2 className="w-5 h-5" />
                     </button>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs font-mono text-cyan-300 font-bold">
+                    <span className="text-xs sm:text-sm font-mono text-[#EBCB78] font-semibold">
                       {selectedPhonicsWord.phonetic}
                     </span>
                     {selectedPhonicsWord.ipa && (
-                      <span className="text-xs font-mono text-slate-400">
+                      <span className="text-xs font-mono text-[#C5C9C3]">
                         {selectedPhonicsWord.ipa}
                       </span>
                     )}
@@ -1698,11 +1687,11 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
               {/* English Meaning */}
               {selectedPhonicsWord.meaningEn && (
-                <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/40">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 block mb-0.5">
+                <div className="p-3.5 rounded-xl surface-paper border border-[#CFC6B0]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#4A5954] block mb-0.5">
                     English Meaning:
                   </span>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm sm:text-base font-semibold text-[#172D2A]">
                     {selectedPhonicsWord.meaningEn}
                   </p>
                 </div>
@@ -1710,19 +1699,19 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
 
               {/* Malayalam Meaning (Distinct Noto Sans Malayalam block) */}
               {selectedPhonicsWord.meaningMl && (
-                <div className="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40">
-                  <span className="text-[11px] font-bold text-emerald-300 block mb-0.5">
+                <div className="p-3.5 rounded-xl bg-[#E2F1E8] border border-[#9BC9AE]">
+                  <span className="text-xs font-bold text-[#172D2A] block mb-0.5">
                     മലയാളം അർത്ഥം (Malayalam Meaning):
                   </span>
-                  <p className="text-base font-bold text-emerald-100 font-malayalam">
+                  <p className="text-base font-bold text-[#172D2A] font-malayalam">
                     {selectedPhonicsWord.meaningMl}
                   </p>
                 </div>
               )}
 
               {/* Syllable Breakdown Buttons */}
-              <div className="p-4 rounded-2xl bg-[#090D1E] border border-violet-500/30 space-y-2">
-                <span className="text-xs font-bold text-slate-300 block">
+              <div className="p-4 rounded-xl bg-[#172D2A] border border-[#31544C] space-y-2.5">
+                <span className="text-xs font-bold text-[#C5C9C3] block">
                   {language === 'ml' ? 'അക്ഷരക്കൂട്ടങ്ങൾ തൊട്ടു കേൾക്കാം (Tap Syllables):' : 'Tap each syllable to hear individual sounds:'}
                 </span>
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -1733,10 +1722,10 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                         soundService.play('click');
                         pronounceSyllable(syl);
                       }}
-                      className="px-4 py-2.5 rounded-xl bg-violet-950/80 hover:bg-violet-900 border-2 border-violet-400/60 text-white font-mono font-black text-base flex items-center gap-2 cursor-pointer shadow-md hover:scale-105 active:scale-95 transition-all"
+                      className="px-4 py-2.5 rounded-xl bg-[#EFEAF9] hover:bg-[#E4DCF7] border border-[#C9BCEB] text-[#172D2A] font-mono font-bold text-base flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all"
                       title={`Tap to hear syllable "${syl}"`}
                     >
-                      <Volume1 className="w-4 h-4 text-violet-300" />
+                      <Volume1 className="w-4 h-4 text-[#5D4399]" />
                       <span>{syl}</span>
                     </button>
                   ))}
@@ -1747,7 +1736,7 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                 onClick={() => {
                   pronounceWord(selectedPhonicsWord.word);
                 }}
-                className="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-95"
+                className="w-full py-3 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 <Repeat className="w-4 h-4" />
                 <span>{language === 'ml' ? 'വീണ്ടും ഉച്ചാരണം കേൾക്കാം' : 'Listen & Repeat'}</span>
@@ -1762,41 +1751,39 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
          ========================================================================= */}
       <AnimatePresence>
         {showStarBadge && (
-          <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-[#060814]/90 backdrop-blur-md">
+          <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-[#0F1E1C]/88">
             <motion.div
-              initial={{ scale: 0.8, opacity: 0, y: 20 }}
+              initial={{ scale: 0.9, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.8, opacity: 0, y: 20 }}
-              className="max-w-md w-full p-8 rounded-3xl bg-gradient-to-b from-[#161D3B] to-[#0A0D1E] border-2 border-amber-400 shadow-2xl text-center space-y-6 relative overflow-hidden"
+              exit={{ scale: 0.9, opacity: 0, y: 16 }}
+              className="max-w-md w-full p-8 rounded-2xl bg-[#203B35] border-2 border-[#EBCB78] shadow-editorial text-center space-y-6 relative overflow-hidden"
             >
-              <div className="absolute inset-0 bg-radial from-amber-500/20 via-transparent to-transparent pointer-events-none" />
-
               <div className="relative space-y-3">
                 <motion.div 
-                  animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.15, 1] }}
+                  animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.08, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-tr from-amber-400 via-orange-400 to-amber-200 text-slate-950 flex items-center justify-center shadow-xl shadow-amber-500/50"
+                  className="w-24 h-24 mx-auto rounded-2xl bg-[#EBCB78] text-[#172D2A] flex items-center justify-center shadow-lg"
                 >
-                  <Trophy className="w-12 h-12 text-slate-950 fill-current" />
+                  <Trophy className="w-12 h-12 text-[#172D2A]" />
                 </motion.div>
 
                 <div className="space-y-1">
-                  <span className="text-xs font-black uppercase tracking-widest text-amber-300">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#9BC9AE]">
                     CLASS 4 ENGLISH • VAAYANA KALARI
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-black text-white font-malayalam">
+                  <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-[#F4EEDC] font-malayalam">
                     {language === 'ml' ? 'നക്ഷത്ര വായനക്കാരൻ! 🌟' : 'Star Reader of the Day! 🌟'}
                   </h3>
                 </div>
 
-                <p className="text-sm text-slate-200 leading-relaxed">
+                <p className="text-sm text-[#C5C9C3] leading-relaxed">
                   {language === 'ml' 
                     ? 'വളരെ മനോഹരമായി വായിച്ചു! ശബ്ദ വ്യക്തതയ്ക്കും ധൈര്യത്തിനും വലിയൊരു കൈയടി!' 
                     : 'Outstanding reading! A huge round of applause for your confidence, pronunciation, and expression!'}
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#090D1E] border border-amber-400/30 text-xs font-bold text-amber-200 flex items-center justify-center gap-2">
-                  <Star className="w-4 h-4 fill-current text-amber-400" />
+                <div className="p-4 rounded-xl bg-[#172D2A] border border-[#31544C] text-sm font-semibold text-[#EBCB78] flex items-center justify-center gap-2">
+                  <Star className="w-4 h-4 fill-current text-[#EBCB78]" />
                   <span>{lesson?.titleEn || 'Reading Practice'}</span>
                 </div>
               </div>
@@ -1806,7 +1793,7 @@ export const VaayanaKalariStudio: React.FC<VaayanaKalariStudioProps> = ({ lesson
                   soundService.play('click');
                   setShowStarBadge(false);
                 }}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 text-slate-950 font-black text-sm shadow-xl shadow-amber-950/60 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold text-sm active:scale-95 transition-all cursor-pointer"
               >
                 {language === 'ml' ? 'തുടരുക (Keep Reading)' : 'Awesome! Keep Reading'}
               </button>

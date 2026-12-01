@@ -23,10 +23,10 @@ interface QuizActivityProps {
 }
 
 const QUIZ_TILE_SCHEMES = [
-  { shape: '▲', label: 'A', color: 'text-cyan-300', bg: 'bg-cyan-950/80 border-cyan-500/50' },
-  { shape: '◆', label: 'B', color: 'text-violet-300', bg: 'bg-violet-950/80 border-violet-500/50' },
-  { shape: '●', label: 'C', color: 'text-emerald-300', bg: 'bg-emerald-950/80 border-emerald-500/50' },
-  { shape: '■', label: 'D', color: 'text-amber-300', bg: 'bg-amber-950/80 border-amber-500/50' }
+  { shape: '▲', label: 'A', color: 'text-[#172D2A]', bg: 'bg-[#E99A83] border-[#D98268]' },
+  { shape: '◆', label: 'B', color: 'text-[#172D2A]', bg: 'bg-[#B9A4E8] border-[#9F86D8]' },
+  { shape: '●', label: 'C', color: 'text-[#172D2A]', bg: 'bg-[#9BC9AE] border-[#7EB496]' },
+  { shape: '■', label: 'D', color: 'text-[#172D2A]', bg: 'bg-[#EBCB78] border-[#D6B45B]' }
 ];
 
 export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish }) => {
@@ -117,22 +117,22 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
     const percentage = Math.round((score / questions.length) * 100);
     return (
       <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-[#0B1020]/95 text-[#F1F4FF] p-8 sm:p-14 rounded-4xl border border-violet-500/30 shadow-2xl text-center max-w-2xl mx-auto space-y-6 select-none animate-fadeIn backdrop-blur-xl"
+        className="bg-[#203B35] text-[#F4EEDC] p-8 sm:p-14 rounded-2xl border border-[#31544C] shadow-editorial text-center max-w-2xl mx-auto space-y-6 select-none animate-fadeIn"
       >
-        <div className="w-24 h-24 bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-3xl mx-auto flex items-center justify-center shadow-xl shadow-amber-950/80 font-black border border-amber-300/40">
-          <Trophy className="w-14 h-14 text-white drop-shadow-md" />
+        <div className="w-24 h-24 bg-[#EBCB78] text-[#172D2A] rounded-2xl mx-auto flex items-center justify-center shadow-lg font-bold border border-[#D6B45B]">
+          <Trophy className="w-12 h-12 text-[#172D2A]" />
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#121630] text-cyan-300 font-black border border-cyan-500/30 shadow-sm">
+          <span className="text-xs uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#172D2A] text-[#9BC9AE] font-bold border border-[#31544C] inline-block">
             Classroom Challenge Complete
           </span>
-          <h3 className="text-3xl sm:text-4xl font-black font-malayalam text-white tracking-tight">
+          <h3 className="text-3xl sm:text-4xl font-serif font-semibold font-malayalam text-[#F4EEDC] tracking-tight">
             {language === 'ml' ? 'അഭിനന്ദനങ്ങൾ കുട്ടികളേ!' : 'Congratulations Class 4!'}
           </h3>
-          <p className="text-amber-300 text-lg sm:text-2xl font-black font-malayalam">
+          <p className="text-[#EBCB78] text-lg sm:text-2xl font-bold font-malayalam">
             {language === 'ml'
               ? `${questions.length} ചോദ്യങ്ങളിൽ ${score} എണ്ണം ശരിയായി!`
               : `Class scored ${score} out of ${questions.length} (${percentage}%)`}
@@ -140,14 +140,14 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
         </div>
 
         {/* Score Stars */}
-        <div className="flex justify-center gap-2.5 py-2">
+        <div className="flex justify-center gap-2.5 py-2 flex-wrap">
           {Array.from({ length: questions.length }).map((_, i) => (
             <div 
               key={i} 
-              className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xl transition-transform ${
+              className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl transition-transform ${
                 i < score 
-                  ? 'bg-amber-950/80 text-amber-300 border border-amber-500/60 font-black shadow-lg shadow-amber-950/60 scale-105' 
-                  : 'bg-[#121630] text-indigo-400/30 border border-violet-500/20'
+                  ? 'bg-[#EBCB78] text-[#172D2A] border border-[#D6B45B] font-bold scale-105' 
+                  : 'bg-[#172D2A] text-[#C5C9C3]/35 border border-[#31544C]'
               }`}
             >
               ★
@@ -158,19 +158,19 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
         <div className="flex flex-col sm:flex-row gap-3.5 justify-center pt-4">
           <button
             onClick={handleRestart}
-            className="flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#121630] hover:bg-[#1A2044] text-[#F1F4FF] font-bold transition-all border border-violet-500/25 active:scale-95 cursor-pointer shadow-md"
+            className="flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#20252C] hover:bg-[#2B323B] text-[#F4EEDC] font-bold transition-colors border border-[#3D4652] active:scale-95 cursor-pointer"
           >
-            <RotateCcw className="w-5 h-5 text-cyan-300" />
+            <RotateCcw className="w-5 h-5 text-[#9BC9AE]" />
             <span className="font-malayalam">{language === 'ml' ? 'വീണ്ടും കളിക്കാം' : 'Play Again'}</span>
           </button>
 
           {onFinish && (
             <button
               onClick={onFinish}
-              className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-black transition-all shadow-xl shadow-violet-950/80 active:scale-95 text-base border border-cyan-400/40 cursor-pointer"
+              className="flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#B9A4E8] hover:bg-[#AA91E0] text-[#172D2A] font-bold transition-colors active:scale-95 text-base cursor-pointer"
             >
               <span className="font-malayalam">{language === 'ml' ? 'പാഠത്തിലേക്ക് മടങ്ങുക' : 'Return to Lesson'}</span>
-              <ArrowRight className="w-5 h-5 text-white" />
+              <ArrowRight className="w-5 h-5 text-[#172D2A]" />
             </button>
           )}
         </div>
@@ -183,67 +183,67 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
   const explanation = language === 'ml' ? (currentQ.explanationMl || currentQ.explanationEn) : (currentQ.explanationEn || currentQ.explanationMl);
 
   return (
-    <div className="bg-[#0B1020]/95 p-5 sm:p-8 rounded-4xl border border-violet-500/25 shadow-2xl space-y-6 max-w-4xl mx-auto select-none backdrop-blur-xl">
+    <div className="bg-[#203B35] p-5 sm:p-8 rounded-2xl border border-[#31544C] shadow-editorial space-y-6 max-w-4xl mx-auto select-none">
       
       {/* Top Game Bar: Progress, Timer & Teacher Controls */}
-      <div className="flex items-center justify-between pb-3.5 border-b border-violet-500/20">
-        <div className="flex items-center gap-2">
-          <span className="w-8 h-8 rounded-xl bg-violet-950/70 text-violet-300 flex items-center justify-center font-bold border border-violet-500/30 shadow-sm">
-            <Sparkles className="w-4 h-4 text-cyan-300" />
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#31544C]">
+        <div className="flex items-center gap-2.5">
+          <span className="w-9 h-9 rounded-xl bg-[#172D2A] text-[#EBCB78] flex items-center justify-center font-bold border border-[#31544C]">
+            <Sparkles className="w-4 h-4" />
           </span>
-          <span className="text-xs font-black uppercase tracking-wider text-cyan-300 font-sans">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#9BC9AE] font-sans">
             VAAYANA CLASSROOM CHALLENGE
           </span>
           {currentQ.sourcePageRef && (
-            <span className="hidden sm:inline-block text-[11px] font-bold text-indigo-300 bg-[#121630] px-2.5 py-0.5 rounded-lg border border-violet-500/20">
+            <span className="hidden sm:inline-block text-xs font-semibold text-[#C5C9C3] bg-[#172D2A] px-2.5 py-0.5 rounded-lg border border-[#31544C]">
               {currentQ.sourcePageRef}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {/* Animated Countdown Timer */}
-          <div className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-black border transition-colors ${
+          <div className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-bold border transition-colors ${
             timeLeft <= 5 
-              ? 'bg-rose-950/90 text-rose-300 border-rose-500 animate-pulse shadow-[0_0_12px_rgba(244,63,94,0.5)]' 
-              : 'bg-[#121630] text-[#F1F4FF] border-violet-500/25'
+              ? 'bg-[#E99A83] text-[#172D2A] border-[#D98268]' 
+              : 'bg-[#20252C] text-[#F4EEDC] border-[#3D4652]'
           }`}>
-            <Clock className="w-4 h-4 text-amber-300" />
+            <Clock className={`w-4 h-4 ${timeLeft <= 5 ? 'text-[#172D2A]' : 'text-[#EBCB78]'}`} />
             <span>{timeLeft}s</span>
           </div>
 
           <button
             onClick={() => setIsTimerPaused(!isTimerPaused)}
-            className="p-2 rounded-xl bg-[#121630] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20 transition-all cursor-pointer"
+            className="p-2 rounded-xl bg-[#20252C] text-[#F4EEDC] hover:bg-[#2B323B] border border-[#3D4652] transition-colors cursor-pointer"
             title={isTimerPaused ? 'Resume Timer' : 'Pause Timer'}
           >
-            {isTimerPaused ? <Play className="w-4 h-4 text-cyan-300" /> : <Pause className="w-4 h-4 text-indigo-300" />}
+            {isTimerPaused ? <Play className="w-4 h-4 text-[#9BC9AE]" /> : <Pause className="w-4 h-4 text-[#C5C9C3]" />}
           </button>
 
           {!isAnswered && (
             <button
               onClick={handleRevealAnswer}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#121630] hover:bg-[#1A2044] text-[#F1F4FF] text-xs font-extrabold border border-violet-500/25 shadow-sm cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#20252C] hover:bg-[#2B323B] text-[#F4EEDC] text-xs sm:text-sm font-bold border border-[#3D4652] cursor-pointer"
               title="Reveal Answer for Class"
             >
-              <Eye className="w-3.5 h-3.5 text-cyan-300" />
+              <Eye className="w-4 h-4 text-[#EBCB78]" />
               <span className="hidden sm:inline">Reveal</span>
             </button>
           )}
 
-          <span className="text-xs font-black text-white px-3.5 py-1 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-full font-mono shadow-sm border border-violet-400/30">
+          <span className="text-xs sm:text-sm font-bold text-[#172D2A] px-3.5 py-1 bg-[#B9A4E8] rounded-full font-mono">
             {currentIndex + 1} / {questions.length}
           </span>
         </div>
       </div>
 
-      {/* Large Smartboard Question Banner */}
-      <div className="bg-gradient-to-br from-[#121630] to-[#171B38] text-[#F1F4FF] p-6 sm:p-10 rounded-3xl text-center shadow-xl relative overflow-hidden border border-violet-500/30">
-        <h3 className={`text-2xl sm:text-3xl md:text-4xl font-black leading-snug font-malayalam text-white`}>
+      {/* Large Smartboard Question Banner (Warm Ivory Paper) */}
+      <div className="surface-paper text-[#172D2A] p-6 sm:p-10 rounded-2xl text-center shadow-paper relative overflow-hidden border border-[#CFC6B0]">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif font-semibold leading-snug font-malayalam text-[#172D2A]">
           {questionText}
         </h3>
         {language === 'ml' && currentQ.questionEn && currentQ.questionEn !== currentQ.questionMl && (
-          <p className="text-xs sm:text-sm text-indigo-200/70 mt-2.5 italic">
+          <p className="text-sm text-[#4A5954] mt-3 italic font-medium">
             {currentQ.questionEn}
           </p>
         )}
@@ -256,18 +256,18 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
           const isSelected = selectedOption === idx;
           const isCorrectChoice = idx === currentQ.correctIndex;
 
-          let tileClass = 'bg-[#121630]/90 text-[#F1F4FF] border border-violet-500/25 hover:border-cyan-400/60 shadow-lg hover:shadow-cyan-500/15';
+          let tileClass = 'bg-[#20252C] text-[#F4EEDC] border border-[#3D4652] hover:border-[#B9A4E8] hover:bg-[#2B323B]';
           let shapeBadgeClass = `${scheme.bg} ${scheme.color}`;
 
           if (isAnswered) {
             if (isCorrectChoice) {
-              tileClass = 'bg-emerald-950/80 text-emerald-100 border-2 border-emerald-400 ring-4 ring-emerald-500/30 shadow-2xl scale-[1.02]';
-              shapeBadgeClass = 'bg-emerald-600 text-white border-transparent';
+              tileClass = 'bg-[#E2F1E8] text-[#172D2A] border-2 border-[#9BC9AE] shadow-md scale-[1.01]';
+              shapeBadgeClass = 'bg-[#172D2A] text-[#9BC9AE] border-[#172D2A]';
             } else if (isSelected) {
-              tileClass = 'bg-rose-950/80 text-rose-100 border-2 border-rose-500 opacity-90 ring-2 ring-rose-500/30';
-              shapeBadgeClass = 'bg-rose-600 text-white border-transparent';
+              tileClass = 'bg-[#FBEAE4] text-[#172D2A] border-2 border-[#E99A83]';
+              shapeBadgeClass = 'bg-[#172D2A] text-[#E99A83] border-[#172D2A]';
             } else {
-              tileClass = 'opacity-35 bg-[#070A14] text-neutral-400 border-white/05';
+              tileClass = 'opacity-45 bg-[#172D2A] text-[#C5C9C3] border border-[#31544C]';
             }
           }
 
@@ -277,10 +277,10 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
               whileTap={{ scale: isAnswered ? 1 : 0.98 }}
               onClick={() => handleSelect(idx)}
               disabled={isAnswered}
-              className={`p-5 sm:p-6 rounded-3xl text-left font-bold transition-all min-h-[90px] sm:min-h-[110px] flex items-center justify-between gap-4 text-lg sm:text-2xl cursor-pointer ${tileClass}`}
+              className={`p-5 sm:p-6 rounded-2xl text-left font-bold transition-all min-h-[88px] sm:min-h-[104px] flex items-center justify-between gap-4 text-lg sm:text-xl cursor-pointer ${tileClass}`}
             >
               <div className="flex items-center gap-4">
-                <span className={`w-11 h-11 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center font-black text-lg sm:text-xl shrink-0 shadow-md border ${shapeBadgeClass}`}>
+                <span className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 border ${shapeBadgeClass}`}>
                   {isAnswered && isCorrectChoice ? '✓' : isAnswered && isSelected ? '✕' : scheme.label}
                 </span>
                 <span className="font-malayalam leading-relaxed">{opt}</span>
@@ -304,12 +304,12 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({ questions, onFinish 
           <div className="flex justify-end">
             <button
               onClick={handleNext}
-              className="flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base shadow-xl shadow-violet-950/70 transition-all active:scale-95 border border-cyan-400/40 cursor-pointer"
+              className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold text-sm sm:text-base transition-colors active:scale-95 cursor-pointer"
             >
               <span className="font-malayalam">
                 {currentIndex === questions.length - 1 ? 'ഫലം കാണാം (Finish)' : 'അടുത്ത ചോദ്യം (Next)'}
               </span>
-              <ArrowRight className="w-5 h-5 text-white" />
+              <ArrowRight className="w-5 h-5 text-[#172D2A]" />
             </button>
           </div>
         </div>

@@ -84,24 +84,24 @@ export const TeacherWorkspace: React.FC = () => {
     <div className="space-y-10 py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       {/* Workspace Header Banner */}
-      <div className="bg-[#121630]/90 border border-violet-500/25 text-[#F1F4FF] rounded-4xl p-8 sm:p-10 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 backdrop-blur-xl">
+      <div className="bg-[#203B35] border border-[#31544C] text-[#F4EEDC] rounded-2xl p-7 sm:p-10 shadow-editorial flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-3.5 max-w-xl">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-950/70 text-violet-300 text-xs font-bold border border-violet-500/30">
-              <GraduationCap className="w-3.5 h-3.5 text-cyan-300" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#172D2A] text-[#B9A4E8] text-xs font-bold border border-[#31544C]">
+              <GraduationCap className="w-3.5 h-3.5 text-[#B9A4E8]" />
               <span>{language === 'ml' ? 'അധ്യാപക വേദി' : 'Teacher Studio'}</span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 text-emerald-300 text-xs font-bold border border-emerald-500/40">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#172D2A] text-[#9BC9AE] text-xs font-bold border border-[#31544C]">
+              <span className="w-2 h-2 rounded-full bg-[#9BC9AE]"></span>
               <span>Offline Engine Active (100% Local)</span>
             </div>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+          <h1 className="text-3xl sm:text-4xl font-serif font-semibold tracking-tight text-[#F4EEDC]">
             {language === 'ml' ? 'സ്മാർട്ട് ക്ലാസ്സ് പാഠങ്ങൾ തയ്യാറാക്കാം' : 'Prepare Interactive Lessons'}
           </h1>
-          <p className="text-indigo-200/80 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#C5C9C3] text-sm sm:text-base leading-relaxed">
             {language === 'ml'
               ? 'പാഠപുസ്തകങ്ങൾ അപ്‌ലോഡ് ചെയ്യുക, അല്ലെങ്കിൽ അധ്യാപന കുറിപ്പുകൾ നൽകി നിമിഷങ്ങൾക്കകം സംവേദനാത്മക പാഠങ്ങൾ നിർമ്മിക്കുക.'
               : 'Convert SCERT chapters into visual slide decks with dual-language audio and smartboard manipulatives.'}
@@ -110,7 +110,7 @@ export const TeacherWorkspace: React.FC = () => {
 
         {/* Right side: Educational 2D Vignette & Actions */}
         <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
-          <div className="w-24 h-24 hidden lg:flex items-center justify-center shrink-0">
+          <div className="w-24 h-24 hidden lg:flex items-center justify-center shrink-0 rounded-2xl bg-[#172D2A] border border-[#31544C] p-2">
             <LibraryArtwork2D className="w-full h-full" />
           </div>
 
@@ -120,9 +120,9 @@ export const TeacherWorkspace: React.FC = () => {
                 setEditingLesson(null);
                 setIsModalOpen(true);
               }}
-              className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-black text-sm sm:text-base shadow-xl shadow-violet-950/80 transition-all hover:scale-105 active:scale-95 border border-cyan-400/40 cursor-pointer"
+              className="flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold text-sm sm:text-base transition-colors active:scale-95 cursor-pointer"
             >
-              <Upload className="w-5 h-5 text-white" />
+              <Upload className="w-5 h-5 text-[#172D2A]" />
               <span>{t('uploadTextbook')}</span>
             </button>
           </div>
@@ -130,13 +130,13 @@ export const TeacherWorkspace: React.FC = () => {
       </div>
 
       {/* Filter and Selection Strip */}
-      <div className="bg-[#121630]/90 p-6 rounded-3xl border border-violet-500/25 shadow-xl space-y-4 backdrop-blur-xl">
+      <div className="bg-[#20252C] p-6 rounded-2xl border border-[#3D4652] shadow-editorial space-y-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-white font-bold text-sm sm:text-base">
-            <Filter className="w-4 h-4 text-cyan-300" />
+          <div className="flex items-center gap-2 text-[#F4EEDC] font-bold text-sm sm:text-base">
+            <Filter className="w-4 h-4 text-[#9BC9AE]" />
             <span>{language === 'ml' ? 'പാഠങ്ങൾ തിരഞ്ഞെടുക്കുക' : 'Filter & Select Chapters'}</span>
           </div>
-          <span className="text-xs text-indigo-300 font-medium">
+          <span className="text-xs sm:text-sm text-[#C5C9C3] font-medium">
             {filteredLessons.length} {language === 'ml' ? 'പാഠങ്ങൾ' : 'lessons available'}
           </span>
         </div>
@@ -145,13 +145,13 @@ export const TeacherWorkspace: React.FC = () => {
           
           {/* Search Input */}
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-indigo-300/60" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C5C9C3]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('searchPlaceholder')}
-              className="w-full pl-10 pr-4 py-3 rounded-2xl border border-violet-500/25 bg-[#070A14] text-white placeholder:text-indigo-300/50 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400 shadow-inner"
+              className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#31544C] bg-[#172D2A] text-[#F4EEDC] placeholder:text-[#C5C9C3]/60 text-sm focus:outline-none focus:ring-2 focus:ring-[#B9A4E8]"
             />
           </div>
 
@@ -160,7 +160,7 @@ export const TeacherWorkspace: React.FC = () => {
             <select
               value={selectedGrade}
               onChange={(e) => setSelectedGrade(e.target.value)}
-              className="w-full p-3 rounded-2xl border border-violet-500/25 bg-[#070A14] text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-pointer"
+              className="w-full p-3 rounded-xl border border-[#31544C] bg-[#172D2A] text-sm font-semibold text-[#F4EEDC] focus:outline-none focus:ring-2 focus:ring-[#B9A4E8] cursor-pointer"
             >
               <option value="Class 4">Class 4 (നാലാം ക്ലാസ്സ്)</option>
               <option value="all">All Class 4 Modules</option>
@@ -172,7 +172,7 @@ export const TeacherWorkspace: React.FC = () => {
             <select
               value={selectedSubject}
               onChange={(e) => setSelectedSubject(e.target.value)}
-              className="w-full p-3 rounded-2xl border border-violet-500/25 bg-[#070A14] text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-pointer"
+              className="w-full p-3 rounded-xl border border-[#31544C] bg-[#172D2A] text-sm font-semibold text-[#F4EEDC] focus:outline-none focus:ring-2 focus:ring-[#B9A4E8] cursor-pointer"
             >
               <option value="all">All Realms (എല്ലാ വിഷയങ്ങളും)</option>
               <option value="Mathematics">Mathematics (ഗണിതം)</option>
@@ -187,7 +187,7 @@ export const TeacherWorkspace: React.FC = () => {
       {/* Lesson Cards Grid */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-black text-white">
+          <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#F4EEDC]">
             {language === 'ml' ? 'ക്ലാസ്സ് 4 പാഠങ്ങൾ' : 'Class 4 Prepared Lessons'}
           </h2>
           <button
@@ -195,22 +195,22 @@ export const TeacherWorkspace: React.FC = () => {
               setEditingLesson(null);
               setIsModalOpen(true);
             }}
-            className="flex items-center gap-1.5 text-xs font-black text-cyan-300 hover:text-cyan-200 cursor-pointer transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#20252C] hover:bg-[#2B323B] border border-[#3D4652] text-xs sm:text-sm font-bold text-[#9BC9AE] hover:text-[#F4EEDC] cursor-pointer transition-colors"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-4 h-4" />
             <span>{language === 'ml' ? 'പുതിയ പാഠം ചേർക്കുക' : 'New Lesson'}</span>
           </button>
         </div>
 
         {filteredLessons.length === 0 ? (
-          <div className="bg-[#121630]/80 p-12 rounded-4xl border border-dashed border-violet-500/25 text-center space-y-4">
-            <div className="w-24 h-24 mx-auto flex items-center justify-center">
+          <div className="bg-[#203B35] p-12 rounded-2xl border border-dashed border-[#31544C] text-center space-y-4">
+            <div className="w-24 h-24 mx-auto flex items-center justify-center rounded-2xl bg-[#172D2A] border border-[#31544C] p-2">
               <LibraryArtwork2D className="w-full h-full" />
             </div>
-            <p className="text-indigo-200 font-medium">{t('noLessonsFound')}</p>
+            <p className="text-[#C5C9C3] font-medium">{t('noLessonsFound')}</p>
             <button
               onClick={() => setIsModalOpen(true)}
-              className="px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-black text-sm shadow-lg transition-all active:scale-95 cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold text-sm transition-colors active:scale-95 cursor-pointer"
             >
               {t('createLesson')}
             </button>
@@ -224,37 +224,45 @@ export const TeacherWorkspace: React.FC = () => {
               const isMath = lesson.subject.toLowerCase().includes('math');
               const isEVS = lesson.subject.toLowerCase().includes('env') || lesson.subject.toLowerCase().includes('evs');
 
-              const badgeClass = isMath ? 'bg-cyan-950/70 text-cyan-200 border-cyan-500/40' : isEVS ? 'bg-emerald-950/70 text-emerald-200 border-emerald-500/40' : 'bg-amber-950/70 text-amber-200 border-amber-500/40';
-              const btnClass = isMath ? 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500' : isEVS ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500' : 'bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500';
+              const badgeClass = isMath
+                ? 'bg-[#172D2A] text-[#E99A83] border-[#E99A83]/45'
+                : isEVS
+                  ? 'bg-[#172D2A] text-[#9BC9AE] border-[#9BC9AE]/45'
+                  : 'bg-[#172D2A] text-[#EBCB78] border-[#EBCB78]/45';
+              const btnClass = isMath
+                ? 'bg-[#E99A83] hover:bg-[#DE886F] text-[#172D2A]'
+                : isEVS
+                  ? 'bg-[#9BC9AE] hover:bg-[#88BCA0] text-[#172D2A]'
+                  : 'bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A]';
 
               return (
                 <motion.div
                   key={lesson.id}
-                  whileHover={{ y: -5 }}
+                  whileHover={{ y: -3 }}
                   transition={{ duration: 0.2 }}
-                  className="bg-gradient-to-b from-[#121630] to-[#0B1020] rounded-3xl border border-violet-500/25 shadow-xl hover:border-cyan-400/60 flex flex-col justify-between p-6 group transition-all backdrop-blur-xl"
+                  className="bg-[#203B35] rounded-2xl border border-[#31544C] shadow-editorial hover:border-[#9BC9AE] flex flex-col justify-between p-6 group transition-all"
                 >
                   <div className="space-y-3.5">
                     {/* Header tags & Version */}
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2">
-                        <span className={`px-3 py-1 rounded-full font-black text-[11px] border ${badgeClass}`}>
+                        <span className={`px-3 py-1 rounded-full font-bold text-xs border ${badgeClass}`}>
                           {lesson.subject}
                         </span>
-                        <span className="font-bold text-indigo-300/70">
+                        <span className="font-semibold text-[#C5C9C3]">
                           v{lesson.version || 1}
                         </span>
                       </div>
 
                       {/* Approval Status Badge */}
                       {isApproved ? (
-                        <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 font-extrabold text-[11px]">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#9BC9AE] border border-[#9BC9AE]/40 font-bold text-xs">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#9BC9AE]" />
                           <span>Approved</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-amber-950/70 text-amber-300 border border-amber-500/40 font-extrabold text-[11px]">
-                          <Clock className="w-3.5 h-3.5 text-amber-400" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#EBCB78] border border-[#EBCB78]/40 font-bold text-xs">
+                          <Clock className="w-3.5 h-3.5 text-[#EBCB78]" />
                           <span>Draft WIP</span>
                         </span>
                       )}
@@ -262,33 +270,33 @@ export const TeacherWorkspace: React.FC = () => {
 
                     {/* Lesson Title & Chapter */}
                     <div>
-                      <h3 className={`text-xl font-black text-white group-hover:text-cyan-300 transition-colors line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+                      <h3 className={`text-xl font-serif font-semibold text-[#F4EEDC] group-hover:text-[#EBCB78] transition-colors line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
                         {title}
                       </h3>
-                      <p className="text-xs font-bold text-indigo-300/80 mt-1">
+                      <p className="text-xs font-semibold text-[#9BC9AE] mt-1">
                         {lesson.unit ? `${lesson.unit}${lesson.lessonNumber ? ` • Lesson ${lesson.lessonNumber}` : ''}${lesson.lessonType ? ` • ${lesson.lessonType}` : ''}` : lesson.chapter}
                       </p>
                     </div>
 
-                    <p className={`text-xs text-indigo-200/75 leading-relaxed line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+                    <p className={`text-xs sm:text-sm text-[#C5C9C3] leading-relaxed line-clamp-2 ${language === 'ml' ? 'font-malayalam' : ''}`}>
                       {desc}
                     </p>
 
                     {/* Slide Count & Activities Badge */}
-                    <div className="flex items-center gap-3 pt-2 text-xs font-bold text-indigo-300/70 border-t border-violet-500/20">
-                      <span className="flex items-center gap-1">
-                        <Layers className="w-3.5 h-3.5 text-cyan-300" />
+                    <div className="flex flex-wrap items-center gap-3 pt-3 text-xs font-semibold text-[#C5C9C3] border-t border-[#31544C]">
+                      <span className="flex items-center gap-1.5 text-[#F4EEDC]">
+                        <Layers className="w-3.5 h-3.5 text-[#B9A4E8]" />
                         {lesson.readingSections?.length || lesson.slides?.length || 0} {lesson.lessonType === 'Poem' ? 'Stanzas' : lesson.subject === 'English' ? 'Sections' : 'Slides'}
                       </span>
                       {lesson.subject === 'English' ? (
-                        <span className="text-amber-300">• {lesson.vocabulary?.length || 0} Vocabulary Words</span>
+                        <span className="text-[#EBCB78]">• {lesson.vocabulary?.length || 0} Vocabulary Words</span>
                       ) : (
                         <>
                           {lesson.concepts && lesson.concepts.length > 0 && (
-                            <span className="text-amber-300">• {lesson.concepts.length} Concepts</span>
+                            <span className="text-[#EBCB78]">• {lesson.concepts.length} Concepts</span>
                           )}
                           {lesson.quiz && lesson.quiz.length > 0 && (
-                            <span className="text-cyan-300">• {lesson.quiz.length} Questions</span>
+                            <span className="text-[#9BC9AE]">• {lesson.quiz.length} Questions</span>
                           )}
                         </>
                       )}
@@ -300,9 +308,9 @@ export const TeacherWorkspace: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => navigate(`/lesson/${lesson.id}`)}
-                        className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl ${btnClass} text-white font-black text-xs sm:text-sm shadow-lg transition-all active:scale-95 cursor-pointer`}
+                        className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl ${btnClass} font-bold text-xs sm:text-sm transition-colors active:scale-95 cursor-pointer`}
                       >
-                        <Tv className="w-4 h-4 text-white" />
+                        <Tv className="w-4 h-4 text-[#172D2A]" />
                         <span>{language === 'ml' ? 'ക്ലാസ്സിൽ കാണിക്കുക' : 'Present in Classroom'}</span>
                       </button>
 
@@ -311,15 +319,15 @@ export const TeacherWorkspace: React.FC = () => {
                           setEditingLesson(lesson);
                           setIsModalOpen(true);
                         }}
-                        className="p-3 rounded-2xl bg-[#1A2044] hover:bg-violet-700 text-cyan-200 hover:text-white border border-violet-500/30 transition-all cursor-pointer active:scale-95"
+                        className="p-3 rounded-xl bg-[#20252C] hover:bg-[#2B323B] text-[#F4EEDC] border border-[#3D4652] transition-colors cursor-pointer active:scale-95"
                         title="Edit Lesson Title, Story & Vocabulary"
                       >
-                        <Edit3 className="w-4 h-4" />
+                        <Edit3 className="w-4 h-4 text-[#B9A4E8]" />
                       </button>
 
                       <button
                         onClick={() => setConfirmDeleteId(confirmDeleteId === lesson.id ? null : lesson.id)}
-                        className="p-3 rounded-2xl bg-[#1A2044] hover:bg-rose-700 text-slate-300 hover:text-white border border-violet-500/30 transition-all cursor-pointer active:scale-95"
+                        className="p-3 rounded-xl bg-[#20252C] hover:bg-[#2B323B] text-[#C5C9C3] hover:text-[#E99A83] border border-[#3D4652] transition-colors cursor-pointer active:scale-95"
                         title="Remove Lesson"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -327,18 +335,18 @@ export const TeacherWorkspace: React.FC = () => {
                     </div>
 
                     {confirmDeleteId === lesson.id && (
-                      <div className="p-2.5 rounded-xl bg-rose-950/90 border border-rose-500/40 flex items-center justify-between text-xs">
-                        <span className="text-rose-200 font-bold">Remove this lesson?</span>
+                      <div className="p-2.5 rounded-xl bg-[#172D2A] border border-[#E99A83]/50 flex items-center justify-between text-xs">
+                        <span className="text-[#E99A83] font-bold">Remove this lesson?</span>
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => handleDeleteLesson(lesson.id)}
-                            className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-black cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-[#E99A83] hover:bg-[#DE886F] text-[#172D2A] font-bold cursor-pointer"
                           >
                             Confirm
                           </button>
                           <button
                             onClick={() => setConfirmDeleteId(null)}
-                            className="text-slate-300 hover:text-white cursor-pointer"
+                            className="text-[#C5C9C3] hover:text-[#F4EEDC] cursor-pointer"
                           >
                             Cancel
                           </button>

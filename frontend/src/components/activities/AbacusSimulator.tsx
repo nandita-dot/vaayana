@@ -192,7 +192,7 @@ export const AbacusSimulator: React.FC = () => {
                   <button
                     onClick={() => addBead(rod.key)}
                     disabled={count >= 9}
-                    className="relative z-10 w-10 h-10 rounded-2xl bg-[#121630] hover:bg-[#1C2248] disabled:opacity-25 border border-cyan-400/40 text-cyan-300 flex items-center justify-center font-black text-sm active:scale-95 shadow-md transition-all cursor-pointer"
+                    className="relative z-10 w-10 h-10 rounded-xl bg-[#20252C] hover:bg-[#2B323B] disabled:opacity-25 border border-[#9BC9AE]/50 text-[#9BC9AE] flex items-center justify-center font-bold text-sm active:scale-95 transition-colors cursor-pointer"
                     title="Add Bead"
                   >
                     <Plus className="w-5 h-5" />
@@ -222,7 +222,7 @@ export const AbacusSimulator: React.FC = () => {
                   <button
                     onClick={() => removeBead(rod.key)}
                     disabled={count <= 0}
-                    className="relative z-10 w-10 h-10 rounded-2xl bg-[#121630] hover:bg-[#1C2248] disabled:opacity-25 border border-rose-500/40 text-rose-400 flex items-center justify-center font-black text-sm active:scale-95 shadow-md transition-all cursor-pointer mt-2"
+                    className="relative z-10 w-10 h-10 rounded-xl bg-[#20252C] hover:bg-[#2B323B] disabled:opacity-25 border border-[#E99A83]/50 text-[#E99A83] flex items-center justify-center font-bold text-sm active:scale-95 transition-colors cursor-pointer mt-2"
                     title="Remove Bead"
                   >
                     <Minus className="w-5 h-5" />

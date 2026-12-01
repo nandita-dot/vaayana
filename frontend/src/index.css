@@ -4,9 +4,9 @@
 
 /* ============================================================================
    1. 100% OFFLINE LOCAL FONTS
-   - Plus Jakarta Sans: Latin UI & headings (consistent across Windows & Linux)
-   - Lora: Warm storybook reading serif for Kalari & prose
-   - Noto Sans Malayalam: Malayalam script & bilingual fallback
+   - Lora: Expressive editorial serif headings & Kalari storybook reading
+   - Plus Jakarta Sans: Clean UI controls, buttons & dense classroom labels
+   - Noto Sans Malayalam: Crisp Malayalam typography across Windows & Linux
    ============================================================================ */
 
 @font-face {
@@ -101,10 +101,28 @@
 
 @font-face {
   font-family: 'Lora';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/lora-latin-600-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Lora';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url('/fonts/lora-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/lora-latin-700-italic.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -127,38 +145,36 @@
 }
 
 /* ============================================================================
-   2. BASE TYPOGRAPHY & CHALKBOARD FOUNDATION
+   2. EDITORIAL FOREST & PROJECTOR-FIRST FOUNDATION
    ============================================================================ */
 
 :root {
-  --vaayana-canvas: #111114;
-  --vaayana-surface: #18171D;
-  --vaayana-elevated: #211F28;
-  --vaayana-border: #2E2A38;
-  --vaayana-paper: #F5F0E6;
-  --vaayana-paper-warm: #EFE6D5;
-  --vaayana-paper-border: #D8CBB5;
-  --vaayana-ink: #1B1922;
-  --vaayana-ink-muted: #524B63;
-  --vaayana-purple: #7950B8;
-  --vaayana-purple-deep: #563580;
-  --vaayana-yellow: #FFD166;
-  --vaayana-coral: #FF8066;
-  --vaayana-sky: #65C7F7;
-  --vaayana-mint: #72D6B0;
+  --vaayana-forest: #172D2A;
+  --vaayana-forest-surface: #203B35;
+  --vaayana-charcoal: #20252C;
+  --vaayana-elevated: #2B323B;
+  --vaayana-border: #31544C;
+  --vaayana-ivory: #F4EEDC;
+  --vaayana-ivory-warm: #EAE2CC;
+  --vaayana-ivory-border: #CFC6B0;
+  --vaayana-muted: #C5C9C3;
+  --vaayana-lavender: #B9A4E8;
+  --vaayana-mint: #9BC9AE;
+  --vaayana-yellow: #EBCB78;
+  --vaayana-coral: #E99A83;
   --slide-font-scale: 1;
 }
 
 @layer base {
   html {
     font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
-    font-size: clamp(15.5px, 14.2px + 0.14vw, 17.5px);
+    font-size: clamp(16px, 14.8px + 0.14vw, 18px);
     color-scheme: dark;
   }
 
   body {
-    background-color: var(--vaayana-canvas);
-    color: #EDE5F7;
+    background-color: var(--vaayana-forest);
+    color: var(--vaayana-ivory);
     -webkit-tap-highlight-color: transparent;
     user-select: text;
     line-height: 1.65;
@@ -167,71 +183,81 @@
   }
 }
 
-/* Generous vertical rhythm for Malayalam script (chillus & stacked vowel marks) */
-.font-malayalam {
-  font-family: 'Noto Sans Malayalam', 'Plus Jakarta Sans', sans-serif;
-  line-height: 1.75;
-  letter-spacing: 0.01em;
+.font-editorial {
+  font-family: 'Lora', 'Noto Sans Malayalam', Georgia, serif;
 }
 
 .font-reading {
   font-family: 'Lora', 'Noto Sans Malayalam', Georgia, serif;
 }
 
+.font-malayalam {
+  font-family: 'Noto Sans Malayalam', 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+}
+
 /* ============================================================================
-   3. REUSABLE CLASSROOM SURFACES & PROJECTOR TEXT SCALING
+   3. REUSABLE CLASSROOM SURFACES & PROJECTOR TYPOGRAPHY
    ============================================================================ */
 
 @layer components {
-  .surface-chalkboard {
-    background-color: #18171D;
-    border: 1px solid #2E2A38;
-    color: #EDE5F7;
+  .surface-forest {
+    background-color: #203B35;
+    border: 1px solid #31544C;
+    color: #F4EEDC;
     border-radius: 1rem;
   }
 
-  .surface-chalkboard-elevated {
-    background-color: #211F28;
-    border: 1px solid #2E2A38;
-    color: #EDE5F7;
+  .surface-charcoal {
+    background-color: #20252C;
+    border: 1px solid #3D4652;
+    color: #F4EEDC;
+    border-radius: 1rem;
+  }
+
+  .surface-elevated {
+    background-color: #2B323B;
+    border: 1px solid #3D4652;
+    color: #F4EEDC;
     border-radius: 0.75rem;
   }
 
   .surface-paper {
-    background-color: #F5F0E6;
-    border: 1px solid #D8CBB5;
-    color: #1B1922;
+    background-color: #F4EEDC;
+    border: 1px solid #CFC6B0;
+    color: #172D2A;
     border-radius: 1rem;
-    box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 6px 20px -6px rgba(10, 20, 18, 0.32);
   }
 
   .surface-paper-inset {
-    background-color: #EFE6D5;
-    border: 1px solid #D8CBB5;
-    color: #1B1922;
+    background-color: #EAE2CC;
+    border: 1px solid #CFC6B0;
+    color: #172D2A;
     border-radius: 0.75rem;
   }
 
   .reading-prose {
     font-family: 'Lora', 'Noto Sans Malayalam', Georgia, serif;
-    font-size: calc(1.22rem * var(--slide-font-scale, 1));
-    line-height: 1.82;
-    color: #1B1922;
+    font-size: calc(1.32rem * var(--slide-font-scale, 1));
+    line-height: 1.85;
+    color: #172D2A;
   }
 
   .slide-scaled-title {
-    font-size: calc(1.75rem * var(--slide-font-scale, 1));
-    line-height: 1.3;
+    font-size: calc(1.85rem * var(--slide-font-scale, 1));
+    line-height: 1.28;
   }
 
   .slide-scaled-body {
-    font-size: calc(1.18rem * var(--slide-font-scale, 1));
-    line-height: 1.75;
+    font-size: calc(1.22rem * var(--slide-font-scale, 1));
+    line-height: 1.78;
   }
 
   .slide-scaled-caption {
-    font-size: calc(0.95rem * var(--slide-font-scale, 1));
-    line-height: 1.6;
+    font-size: calc(0.98rem * var(--slide-font-scale, 1));
+    line-height: 1.62;
   }
 }
 
@@ -267,113 +293,54 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
   }
 }
 
 @keyframes wordEnormous {
-  0% {
-    transform: scale(0.2);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.35);
-    opacity: 1;
-  }
-  75% {
-    transform: scale(0.95);
-  }
-  100% {
-    transform: scale(1.15);
-  }
+  0% { transform: scale(0.2); opacity: 0; }
+  50% { transform: scale(1.35); opacity: 1; }
+  75% { transform: scale(0.95); }
+  100% { transform: scale(1.15); }
 }
 
 @keyframes wordTiny {
-  0% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(0.35);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0.5);
-  }
+  0% { transform: scale(1.6); opacity: 0; }
+  60% { transform: scale(0.35); opacity: 1; }
+  100% { transform: scale(0.5); }
 }
 
 @keyframes wordFast {
-  0% {
-    transform: translateX(-120%);
-    opacity: 0;
-  }
-  60% {
-    transform: translateX(8%);
-    opacity: 1;
-  }
-  80% {
-    transform: translateX(-4%);
-  }
-  100% {
-    transform: translateX(0);
-  }
+  0% { transform: translateX(-120%); opacity: 0; }
+  60% { transform: translateX(8%); opacity: 1; }
+  80% { transform: translateX(-4%); }
+  100% { transform: translateX(0); }
 }
 
 @keyframes wordSlow {
-  0% {
-    transform: translateX(-40%);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
+  0% { transform: translateX(-40%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
 }
 
 @keyframes wordUp {
-  0% {
-    transform: translateY(80px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
+  0% { transform: translateY(80px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
 }
 
 @keyframes wordDown {
-  0% {
-    transform: translateY(-80px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
+  0% { transform: translateY(-80px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
 }
 
 @keyframes wordHot {
-  0%, 100% {
-    transform: scale(1);
-    color: #FF8066;
-  }
-  50% {
-    transform: scale(1.12);
-    color: #FFD166;
-  }
+  0%, 100% { transform: scale(1); color: #E99A83; }
+  50% { transform: scale(1.12); color: #EBCB78; }
 }
 
 @keyframes wordCold {
-  0%, 100% {
-    transform: rotate(0deg);
-    color: #65C7F7;
-  }
-  25% {
-    transform: rotate(-3deg);
-  }
-  75% {
-    transform: rotate(3deg);
-  }
+  0%, 100% { transform: rotate(0deg); color: #9BC9AE; }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
 }
 
 .animate-fadeIn {
@@ -384,44 +351,44 @@
   animation: floatGentle 6s ease-in-out infinite;
 }
 
-/* Custom chalkboard scrollbar */
+/* Custom editorial scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #111114;
+  background: #172D2A;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2E2A38;
+  background: #31544C;
   border-radius: 9999px;
-  border: 2px solid #111114;
+  border: 2px solid #172D2A;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7950B8;
+  background: #9BC9AE;
 }
 
 /* ============================================================================
-   5. ACCESSIBILITY, CONTRAST & BACKWARDS-COMPATIBLE SURFACES
+   5. PROJECTOR ACCESSIBILITY & LEGACY HARMONIZATION
    ============================================================================ */
 
 .bg-vaayana-lime.text-vaayana-dark,
 .bg-vaayana-lime .text-vaayana-dark,
 button.bg-vaayana-lime,
 .bg-vaayana-lime {
-  color: #FFFFFF !important;
+  color: #172D2A !important;
 }
 .bg-vaayana-lime svg,
 button.bg-vaayana-lime svg {
-  color: #FFFFFF !important;
+  color: #172D2A !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #9A8FB0 !important;
+  color: #9DA7A2 !important;
   opacity: 0.9 !important;
 }
 
@@ -430,7 +397,7 @@ textarea:focus-visible,
 select:focus-visible,
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #7950B8;
+  outline: 2px solid #EBCB78;
   outline-offset: 2px;
 }
 
@@ -444,29 +411,28 @@ select:disabled {
 .text-vaayana-darkMuted,
 .text-vaayana-textLightMuted,
 .text-vaayana-textDarkMuted {
-  color: #BDB4CC !important;
+  color: #C5C9C3 !important;
 }
 
-/* Harmonized legacy glass/glow classes during multi-phase migration */
 .glass-universe {
-  background-color: #18171D;
-  border: 1px solid #2E2A38;
+  background-color: #203B35;
+  border: 1px solid #31544C;
 }
 
 .glass-universe-glow {
-  background-color: #18171D;
-  border: 1px solid #453F54;
-  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.36);
+  background-color: #203B35;
+  border: 1px solid #3D695F;
+  box-shadow: 0 6px 20px -6px rgba(10, 20, 18, 0.32);
 }
 
 .glow-border-math {
-  border-color: rgba(101, 199, 247, 0.45);
+  border-color: rgba(233, 154, 131, 0.55);
 }
 
 .glow-border-evs {
-  border-color: rgba(114, 214, 176, 0.45);
+  border-color: rgba(155, 201, 174, 0.55);
 }
 
 .glow-border-english {
-  border-color: rgba(255, 209, 102, 0.45);
+  border-color: rgba(235, 203, 120, 0.55);
 }

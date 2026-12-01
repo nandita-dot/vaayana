@@ -7,10 +7,10 @@ import { Lesson } from '../types';
 import { SmartboardControls } from '../components/SmartboardControls';
 import { InteractiveSlideView } from '../components/InteractiveSlideView';
 import { QuizActivity } from '../components/QuizActivity';
-import { 
-  ChevronLeft, 
-  ChevronRight, 
-  Tv, 
+import {
+  ChevronLeft,
+  ChevronRight,
+  Tv,
   Sparkles,
   Gamepad2,
   LogOut,
@@ -75,7 +75,7 @@ export const LessonView: React.FC = () => {
     return null;
   });
   const [loading, setLoading] = useState(() => !INITIAL_LESSONS.some(l => l.id === id));
-  
+
   // Restore slide progress from sessionStorage if available
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(() => {
     if (typeof window !== 'undefined' && id) {
@@ -177,16 +177,27 @@ export const LessonView: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isPaintingRef = useRef(false);
 
-  // Synchronize canvas internal buffer size to bounding box for 1:1 pixel coordinate accuracy
+  // Synchronize canvas internal buffer size dynamically across window resizes
   useEffect(() => {
-    if (isDrawing && canvasRef.current) {
-      const canvas = canvasRef.current;
+    if (!isDrawing || !canvasRef.current) return;
+    const canvas = canvasRef.current;
+
+    const syncCanvasSize = () => {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        canvas.width = rect.width;
-        canvas.height = rect.height;
+      if (rect.width > 0 && rect.height > 0 && (canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height))) {
+        canvas.width = Math.round(rect.width);
+        canvas.height = Math.round(rect.height);
       }
-    }
+    };
+
+    syncCanvasSize();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncCanvasSize) : null;
+    observer?.observe(canvas);
+    window.addEventListener('resize', syncCanvasSize);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', syncCanvasSize);
+    };
   }, [isDrawing]);
 
   useEffect(() => {
@@ -304,11 +315,11 @@ export const LessonView: React.FC = () => {
 
   if (!lesson) {
     return (
-      <div className="max-w-md mx-auto my-12 p-8 bg-[#121630] rounded-3xl border border-violet-500/20 text-center space-y-4 text-white">
+      <div className="max-w-md mx-auto my-12 p-8 bg-[#203B35] rounded-2xl border border-[#31544C] shadow-editorial text-center space-y-4 text-[#F4EEDC]">
         <p className="text-lg font-bold font-malayalam">{t('noLessonsFound')}</p>
         <Link
           to="/classroom"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-bold rounded-2xl shadow-lg"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold rounded-xl transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
           <span>{language === 'ml' ? 'ക്ലാസ്സിലേക്ക് മടങ്ങുക' : 'Return to Classroom'}</span>
@@ -325,35 +336,35 @@ export const LessonView: React.FC = () => {
     return (
       <div className="space-y-4 sm:space-y-6 max-w-7xl mx-auto pb-12 select-none px-2 sm:px-4">
         {/* Top Navigation & Chapter Header for English Kalari */}
-        <div className="bg-[#121630]/90 p-4 sm:p-5 rounded-3xl border border-violet-500/25 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          
+        <div className="bg-[#203B35] p-4 sm:p-5 rounded-2xl border border-[#31544C] shadow-editorial flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+
           {/* Left: Exit/Back to Classroom & Chapter Info */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <Link
               to="/classroom"
-              className="p-3 bg-[#070A14] hover:bg-[#1A2044] rounded-2xl border border-violet-500/20 text-violet-300 transition-all hover:scale-105 active:scale-95 shadow-sm shrink-0"
+              className="p-3 bg-[#20252C] hover:bg-[#2B323B] rounded-xl border border-[#3D4652] text-[#F4EEDC] transition-colors active:scale-95 shrink-0"
               title="Exit to Classroom Hub"
             >
               <ChevronLeft className="w-6 h-6" />
             </Link>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-950/90 text-violet-300 border border-violet-500/40">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#EBCB78] border border-[#31544C]">
                   {lesson.subject}
                 </span>
-                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-950/70 text-cyan-300 border border-cyan-500/30">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#9BC9AE] border border-[#31544C]">
                   {language === 'ml' ? 'കളരി വായനാ സ്റ്റുഡിയോ' : 'Kalari Reading Studio'}
                 </span>
-                <span className="text-xs text-indigo-300/80 font-bold truncate hidden sm:inline">
+                <span className="text-xs text-[#C5C9C3] font-semibold truncate hidden sm:inline">
                   {lesson.grade} • {lesson.unit ? `Unit: ${lesson.unit}` : lesson.chapter}
                   {lesson.lessonNumber ? ` • Lesson ${lesson.lessonNumber}` : ''}
                   {lesson.lessonType ? ` (${lesson.lessonType})` : ''}
                 </span>
               </div>
-              <h1 className={`text-base sm:text-xl font-black text-white truncate mt-0.5 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+              <h1 className={`text-lg sm:text-xl font-serif font-semibold text-[#F4EEDC] truncate mt-1 ${language === 'ml' ? 'font-malayalam' : ''}`}>
                 {language === 'ml' ? lesson.titleMl : lesson.titleEn}
                 {lesson.author && (
-                  <span className="text-xs sm:text-sm font-bold text-emerald-300 ml-2">
+                  <span className="text-xs sm:text-sm font-medium italic text-[#9BC9AE] ml-2">
                     by {lesson.author}
                   </span>
                 )}
@@ -362,13 +373,13 @@ export const LessonView: React.FC = () => {
           </div>
 
           {/* Right: Sound Control & Exit to Classroom button */}
-          <div className="flex items-center gap-3 self-end md:self-auto">
+          <div className="flex flex-wrap items-center gap-3 shrink-0 self-end lg:self-auto max-w-full">
             <SoundControl />
             <Link
               to="/classroom"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#070A14] hover:bg-[#1A2044] text-slate-300 hover:text-white border border-violet-500/20 font-bold text-xs transition-all active:scale-95 shadow-sm"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#20252C] hover:bg-[#2B323B] text-[#F4EEDC] border border-[#3D4652] font-bold text-xs sm:text-sm transition-colors active:scale-95"
             >
-              <LogOut className="w-4 h-4 text-violet-400" />
+              <LogOut className="w-4 h-4 text-[#9BC9AE]" />
               <span>{language === 'ml' ? 'ക്ലാസ്സിലേക്ക് മടങ്ങുക' : 'Back to Classroom'}</span>
             </Link>
           </div>
@@ -387,36 +398,36 @@ export const LessonView: React.FC = () => {
 
   return (
     <div className="space-y-4 sm:space-y-6 max-w-7xl mx-auto pb-12 select-none px-2 sm:px-4">
-      
+
       {/* Top Smartboard Control Hub */}
-      <div className="bg-[#121630]/90 p-4 sm:p-5 rounded-3xl border border-violet-500/25 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        
+      <div className="bg-[#203B35] p-4 sm:p-5 rounded-2xl border border-[#31544C] shadow-editorial flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+
         {/* Left: Back Link & Chapter Title */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           <Link
             to="/classroom"
-            className="p-3 bg-[#070A14] hover:bg-[#1A2044] rounded-2xl border border-violet-500/20 text-cyan-300 transition-all hover:scale-105 active:scale-95 shadow-sm shrink-0"
+            className="p-3 bg-[#20252C] hover:bg-[#2B323B] rounded-xl border border-[#3D4652] text-[#F4EEDC] transition-colors active:scale-95 shrink-0"
             title="Exit to Classroom Hub"
           >
             <ChevronLeft className="w-6 h-6" />
           </Link>
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-950/70 text-cyan-300 border border-cyan-500/30">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#9BC9AE] border border-[#31544C]">
                 {lesson.subject}
               </span>
-              <span className="text-xs text-indigo-300/80 font-bold truncate">
+              <span className="text-xs text-[#C5C9C3] font-semibold truncate">
                 {lesson.grade} • {lesson.chapter}
               </span>
             </div>
-            <h1 className={`text-base sm:text-xl font-black text-white truncate mt-0.5 ${language === 'ml' ? 'font-malayalam' : ''}`}>
+            <h1 className={`text-lg sm:text-xl font-serif font-semibold text-[#F4EEDC] truncate mt-1 ${language === 'ml' ? 'font-malayalam' : ''}`}>
               {language === 'ml' ? lesson.titleMl : lesson.titleEn}
             </h1>
           </div>
         </div>
 
         {/* Right: Audio Narration & Smartboard Utilities */}
-        <div className="flex items-center gap-2.5 self-end md:self-auto">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-end lg:self-auto max-w-full">
           <SoundControl />
           <SmartboardControls
             onFontSizeChange={setFontScale}
@@ -429,21 +440,20 @@ export const LessonView: React.FC = () => {
       </div>
 
       {/* Mode Switcher Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-[#121630]/90 rounded-2xl border border-violet-500/20 shadow-md backdrop-blur-xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-[#20252C] rounded-2xl border border-[#3D4652] shadow-editorial">
         <div className="flex flex-wrap items-center gap-2">
-          
+
           {/* Interactive Slides Mode */}
           <button
             onClick={() => setViewMode('slides')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer ${
-              viewMode === 'slides'
-                ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-900/50 border border-violet-400/40'
-                : 'bg-[#070A14] text-[#9BA3C7] hover:text-white border border-violet-500/20'
-            }`}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors active:scale-95 cursor-pointer ${viewMode === 'slides'
+              ? 'bg-[#B9A4E8] text-[#172D2A]'
+              : 'bg-[#172D2A] text-[#C5C9C3] hover:text-[#F4EEDC] border border-[#31544C]'
+              }`}
           >
-            <Tv className={`w-4 h-4 ${viewMode === 'slides' ? 'text-cyan-300' : 'text-violet-400'}`} />
+            <Tv className={`w-4 h-4 ${viewMode === 'slides' ? 'text-[#172D2A]' : 'text-[#B9A4E8]'}`} />
             <span>{language === 'ml' ? 'ദൃശ്യപാഠം' : 'Interactive Slides'}</span>
-            <span className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${viewMode === 'slides' ? 'bg-white/20 text-white font-black' : 'bg-[#121630] text-cyan-300'}`}>
+            <span className={`text-xs px-2 py-0.5 rounded-full font-mono font-bold ${viewMode === 'slides' ? 'bg-[#172D2A] text-[#F4EEDC]' : 'bg-[#203B35] text-[#B9A4E8]'}`}>
               {currentSlideIndex + 1}/{lesson.slides.length}
             </span>
           </button>
@@ -452,13 +462,12 @@ export const LessonView: React.FC = () => {
           {(activeInteractiveModule || lesson.subject === 'Mathematics' || lesson.subject === 'Environmental Studies' || (lesson.activities && lesson.activities.length > 0)) && (
             <button
               onClick={() => setViewMode('activity')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer ${
-                viewMode === 'activity'
-                  ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-cyan-950/60 border border-cyan-400/40'
-                  : 'bg-[#070A14] text-slate-200 hover:text-white border border-violet-500/30'
-              }`}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors active:scale-95 cursor-pointer ${viewMode === 'activity'
+                ? 'bg-[#9BC9AE] text-[#172D2A]'
+                : 'bg-[#172D2A] text-[#C5C9C3] hover:text-[#F4EEDC] border border-[#31544C]'
+                }`}
             >
-              <Gamepad2 className={`w-4 h-4 ${viewMode === 'activity' ? 'text-white' : 'text-cyan-300'}`} />
+              <Gamepad2 className={`w-4 h-4 ${viewMode === 'activity' ? 'text-[#172D2A]' : 'text-[#9BC9AE]'}`} />
               <span>{language === 'ml' ? 'സ്മാർട്ട്ബോർഡ് കളിസ്ഥലം' : 'Smartboard Manipulative'}</span>
             </button>
           )}
@@ -466,15 +475,14 @@ export const LessonView: React.FC = () => {
           {/* Chapter / Smartboard Quiz Mode */}
           <button
             onClick={() => setViewMode('quiz')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer ${
-              viewMode === 'quiz'
-                ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg shadow-amber-950/60 border border-amber-400/40'
-                : 'bg-[#070A14] text-slate-200 hover:text-white border border-violet-500/30'
-            }`}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors active:scale-95 cursor-pointer ${viewMode === 'quiz'
+              ? 'bg-[#EBCB78] text-[#172D2A]'
+              : 'bg-[#172D2A] text-[#C5C9C3] hover:text-[#F4EEDC] border border-[#31544C]'
+              }`}
           >
-            <Sparkles className={`w-4 h-4 ${viewMode === 'quiz' ? 'text-white' : 'text-amber-300'}`} />
+            <Sparkles className={`w-4 h-4 ${viewMode === 'quiz' ? 'text-[#172D2A]' : 'text-[#EBCB78]'}`} />
             <span>{language === 'ml' ? 'ക്ലാസ്സ് ക്വിസ്' : 'Smartboard Quiz'}</span>
-            <span className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${viewMode === 'quiz' ? 'bg-white/20 text-white font-black' : 'bg-amber-950/70 text-amber-200 border border-amber-500/30 font-black'}`}>
+            <span className={`text-xs px-2 py-0.5 rounded-full font-mono font-bold ${viewMode === 'quiz' ? 'bg-[#172D2A] text-[#F4EEDC]' : 'bg-[#203B35] text-[#EBCB78]'}`}>
               {lesson.quiz.length}
             </span>
           </button>
@@ -482,10 +490,10 @@ export const LessonView: React.FC = () => {
           {/* Chapter Completion Flight Preview Button */}
           <button
             onClick={() => setIsChapterCompleteOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl font-black text-xs sm:text-sm bg-[#070A14] hover:bg-[#1A2044] text-white border border-white/20 transition-all active:scale-95 shadow-xs cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#172D2A] hover:bg-[#2B323B] text-[#F4EEDC] border border-[#31544C] transition-colors active:scale-95 cursor-pointer"
             title="Preview Chapter Completion Celebration & Airplane Animation"
           >
-            <Plane className="w-4 h-4 text-amber-300" />
+            <Plane className="w-4 h-4 text-[#EBCB78]" />
             <span>{language === 'ml' ? 'വിമാനം കാണുക (Preview)' : 'Preview Chapter Flight'}</span>
           </button>
         </div>
@@ -494,32 +502,30 @@ export const LessonView: React.FC = () => {
         {isDrawing && (
           <button
             onClick={clearCanvas}
-            className="text-xs font-bold text-rose-300 hover:text-rose-100 bg-rose-950/80 px-3.5 py-1.5 rounded-xl border border-rose-600 transition-all cursor-pointer"
+            className="text-xs font-bold text-[#172D2A] bg-[#E99A83] hover:bg-[#DE886F] px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
           >
             Clear Highlighter
           </button>
         )}
 
-        {/* Lesson Progress Indicator with Radiant Gradient */}
-        <div className="hidden md:flex items-center gap-2 text-xs font-bold text-slate-200">
+        {/* Lesson Progress Indicator */}
+        <div className="hidden md:flex items-center gap-2.5 text-xs font-bold text-[#C5C9C3]">
           <span>Progress:</span>
-          <div className="w-28 h-2.5 bg-[#070A14] rounded-full overflow-hidden border border-violet-500/25">
-            <div 
-              className="h-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 transition-all duration-300 rounded-full"
+          <div className="w-28 h-2.5 bg-[#172D2A] rounded-full overflow-hidden border border-[#31544C]">
+            <div
+              className="h-full bg-[#9BC9AE] transition-all duration-300 rounded-full"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
-          <span className="font-mono text-cyan-300 font-bold">{progressPercentage}%</span>
+          <span className="font-mono text-[#EBCB78] font-bold">{progressPercentage}%</span>
         </div>
       </div>
 
       {/* Main Experience Container with Drawing Canvas Overlay */}
-      <div className="relative min-h-[500px]">
+      <div className="relative min-h-[340px] lg:min-h-[420px]">
         {isDrawing && (
           <canvas
             ref={canvasRef}
-            width={1200}
-            height={650}
             onMouseDown={startDrawing}
             onMouseUp={stopDrawing}
             onMouseMove={draw}
@@ -537,38 +543,36 @@ export const LessonView: React.FC = () => {
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
-              className="bg-[#0B1020]/95 rounded-4xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl space-y-6 backdrop-blur-xl"
+              className="bg-[#203B35] rounded-2xl p-6 sm:p-8 border border-[#31544C] shadow-editorial space-y-6"
             >
               {/* Manipulatives Quick Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-[#070A14] rounded-2xl border border-violet-500/20 shadow-inner">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-[#20252C] rounded-xl border border-[#3D4652]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold text-indigo-300 px-2">
+                  <span className="text-xs font-bold text-[#C5C9C3] px-2">
                     {language === 'ml' ? 'കളിക്കളങ്ങൾ:' : 'Manipulatives:'}
                   </span>
 
                   {/* Open Abacus Button */}
                   <button
                     onClick={() => setSelectedActivityOverride('abacus')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all active:scale-95 cursor-pointer ${
-                      displayedActivity === 'abacus'
-                        ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md'
-                        : 'bg-[#121630] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20'
-                    }`}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors active:scale-95 cursor-pointer ${displayedActivity === 'abacus'
+                      ? 'bg-[#E99A83] text-[#172D2A]'
+                      : 'bg-[#172D2A] text-[#F4EEDC] hover:bg-[#2B323B] border border-[#31544C]'
+                      }`}
                   >
-                    <Calculator className="w-4 h-4 text-cyan-300" />
+                    <Calculator className={`w-4 h-4 ${displayedActivity === 'abacus' ? 'text-[#172D2A]' : 'text-[#E99A83]'}`} />
                     <span>{language === 'ml' ? 'അബാക്കസ് (Open Abacus)' : 'Open Abacus'}</span>
                   </button>
 
                   {/* Open Interactive Clock Button */}
                   <button
                     onClick={() => setSelectedActivityOverride('interactive_clock')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all active:scale-95 cursor-pointer ${
-                      displayedActivity === 'interactive_clock' || displayedActivity === 'clock'
-                        ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-md'
-                        : 'bg-[#121630] text-[#F1F4FF] hover:bg-[#1A2044] border border-violet-500/20'
-                    }`}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors active:scale-95 cursor-pointer ${displayedActivity === 'interactive_clock' || displayedActivity === 'clock'
+                      ? 'bg-[#EBCB78] text-[#172D2A]'
+                      : 'bg-[#172D2A] text-[#F4EEDC] hover:bg-[#2B323B] border border-[#31544C]'
+                      }`}
                   >
-                    <Clock className="w-4 h-4 text-amber-300" />
+                    <Clock className={`w-4 h-4 ${displayedActivity === 'interactive_clock' || displayedActivity === 'clock' ? 'text-[#172D2A]' : 'text-[#EBCB78]'}`} />
                     <span>{language === 'ml' ? 'ഘടികാരം (Open Interactive Clock)' : 'Open Interactive Clock'}</span>
                   </button>
 
@@ -576,7 +580,7 @@ export const LessonView: React.FC = () => {
                   {selectedActivityOverride && (
                     <button
                       onClick={() => setSelectedActivityOverride(null)}
-                      className="px-3.5 py-2 rounded-xl text-xs font-bold text-indigo-300 hover:text-white bg-[#121630] hover:bg-[#1A2044] border border-violet-500/20 cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl text-xs font-bold text-[#C5C9C3] hover:text-[#F4EEDC] bg-[#172D2A] hover:bg-[#2B323B] border border-[#31544C] cursor-pointer"
                     >
                       {language === 'ml' ? 'പാഠത്തിലെ കളിക്കളം' : 'Slide Default'}
                     </button>
@@ -586,9 +590,9 @@ export const LessonView: React.FC = () => {
                 {/* Preview Chapter Completion Button */}
                 <button
                   onClick={() => setIsChapterCompleteOpen(true)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-[#121630] hover:bg-[#1A2044] text-[#F1F4FF] border border-violet-500/25 transition-all active:scale-95 shadow-xs cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#172D2A] hover:bg-[#2B323B] text-[#F4EEDC] border border-[#31544C] transition-colors active:scale-95 cursor-pointer"
                 >
-                  <Plane className="w-4 h-4 text-amber-300" />
+                  <Plane className="w-4 h-4 text-[#EBCB78]" />
                   <span>{language === 'ml' ? 'വിമാനം കാണുക (Preview)' : 'Preview Chapter Flight'}</span>
                 </button>
               </div>
@@ -689,13 +693,13 @@ export const LessonView: React.FC = () => {
 
       {/* Bottom Smartboard Touch Navigation Bar */}
       {viewMode === 'slides' && (
-        <div className="bg-[#121630]/90 p-4 sm:p-5 rounded-3xl border border-violet-500/25 shadow-2xl backdrop-blur-xl flex items-center justify-between gap-4">
+        <div className="bg-[#20252C] p-4 sm:p-5 rounded-2xl border border-[#3D4652] shadow-editorial flex items-center justify-between gap-4">
           <button
             onClick={() => setCurrentSlideIndex(i => Math.max(0, i - 1))}
             disabled={currentSlideIndex === 0}
-            className="flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-[#070A14] hover:bg-[#1A2044] disabled:opacity-30 text-[#F1F4FF] font-extrabold text-base sm:text-lg transition-all active:scale-95 min-h-[56px] border border-violet-500/25 shadow-md cursor-pointer"
+            className="flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#172D2A] hover:bg-[#2B323B] disabled:opacity-35 text-[#F4EEDC] font-bold text-base sm:text-lg transition-colors active:scale-95 min-h-[54px] border border-[#31544C] cursor-pointer"
           >
-            <ChevronLeft className="w-6 h-6 text-cyan-300" />
+            <ChevronLeft className="w-6 h-6 text-[#9BC9AE]" />
             <span>{t('previous')}</span>
           </button>
 
@@ -705,11 +709,10 @@ export const LessonView: React.FC = () => {
               <button
                 key={idx}
                 onClick={() => setCurrentSlideIndex(idx)}
-                className={`transition-all cursor-pointer ${
-                  idx === currentSlideIndex 
-                    ? 'w-10 h-4 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full shadow-lg shadow-cyan-500/40' 
-                    : 'w-4 h-4 bg-[#070A14] hover:bg-[#1A2044] border border-violet-500/25 rounded-full'
-                }`}
+                className={`transition-all cursor-pointer ${idx === currentSlideIndex
+                  ? 'w-10 h-3.5 bg-[#EBCB78] rounded-full'
+                  : 'w-3.5 h-3.5 bg-[#172D2A] hover:bg-[#31544C] border border-[#3D4652] rounded-full'
+                  }`}
                 title={`Go to slide ${idx + 1}`}
               />
             ))}
@@ -718,18 +721,18 @@ export const LessonView: React.FC = () => {
           {currentSlideIndex < lesson.slides.length - 1 ? (
             <button
               onClick={() => setCurrentSlideIndex(i => Math.min(lesson.slides.length - 1, i + 1))}
-              className="flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-black text-base sm:text-lg shadow-xl shadow-violet-950/80 transition-all active:scale-95 min-h-[56px] border border-cyan-400/30 cursor-pointer"
+              className="flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl bg-[#F4EEDC] hover:bg-[#EAE2CC] text-[#172D2A] font-bold text-base sm:text-lg transition-colors active:scale-95 min-h-[54px] cursor-pointer"
             >
               <span>{t('next')}</span>
-              <ChevronRight className="w-6 h-6 text-white" />
+              <ChevronRight className="w-6 h-6 text-[#172D2A]" />
             </button>
           ) : (
             <button
               onClick={() => setViewMode('quiz')}
-              className="flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-black text-base sm:text-lg shadow-xl shadow-amber-950/80 transition-all active:scale-95 min-h-[56px] border border-amber-400/40 cursor-pointer"
+              className="flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold text-base sm:text-lg transition-colors active:scale-95 min-h-[54px] cursor-pointer"
             >
               <span>{t('takeQuiz')}</span>
-              <Sparkles className="w-6 h-6 text-white" />
+              <Sparkles className="w-6 h-6 text-[#172D2A]" />
             </button>
           )}
         </div>

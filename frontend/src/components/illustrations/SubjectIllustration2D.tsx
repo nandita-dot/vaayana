@@ -42,7 +42,7 @@ export const SubjectIllustration2D: React.FC<SubjectIllustration2DProps> = ({
         <circle cx="62" cy="98" r="10" fill={P.coral} stroke={P.ink} strokeWidth="2" />
 
         {/* Chalk Math Symbols */}
-        <text x="48" y="54" fill={P.sky} fontSize="18" fontWeight="800" fontFamily="sans-serif">+</text>
+        <text x="48" y="54" fill={P.paper} fontSize="18" fontWeight="800" fontFamily="sans-serif">+</text>
         <text x="184" y="52" fill={P.yellow} fontSize="18" fontWeight="800" fontFamily="sans-serif">×</text>
         <text x="108" y="135" fill={P.mint} fontSize="14" fontWeight="800" fontFamily="sans-serif">½</text>
       </svg>

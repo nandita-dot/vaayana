@@ -6,12 +6,17 @@
  * Integrates bundled FastAPI backend with health monitoring and graceful shutdown.
  */
 
-const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, shell, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
 const backendManager = require('./backend-manager.cjs');
 const updaterManager = require('./updater-manager.cjs');
+
+// Enable native Wayland fractional DPI & clean X11 fallback on Ubuntu/Linux desktops
+if (process.platform === 'linux' && !app.commandLine.hasSwitch('ozone-platform')) {
+  app.commandLine.appendSwitch('ozone-platform-hint', 'auto');
+}
 
 // Determine development mode
 const isDev = !app.isPackaged || process.env.NODE_ENV === 'development';
@@ -81,19 +86,38 @@ function getAppIconPath() {
 }
 
 /**
+ * Compute display-aware window dimensions based on the active display work area.
+ */
+function getDisplayWindowBounds() {
+  const primaryDisplay = screen.getPrimaryDisplay();
+  const { width: workW, height: workH } = primaryDisplay.workAreaSize;
+  const shouldMaximize = workW <= 1480 || workH <= 900;
+
+  const width = Math.min(1680, Math.max(960, Math.round(workW * 0.92)));
+  const height = Math.min(1020, Math.max(620, Math.round(workH * 0.92)));
+  const minWidth = Math.min(960, workW);
+  const minHeight = Math.min(600, workH);
+
+  return { width, height, minWidth, minHeight, shouldMaximize };
+}
+
+/**
  * Create and configure the primary application window
  */
 function createWindow() {
+  const { width, height, minWidth, minHeight, shouldMaximize } = getDisplayWindowBounds();
+
   mainWindow = new BrowserWindow({
-    width: 1280,
-    height: 820,
-    minWidth: 1024,
-    minHeight: 680,
-    backgroundColor: '#09080F',
+    width,
+    height,
+    minWidth,
+    minHeight,
+    center: true,
+    backgroundColor: '#172D2A',
     title: 'VAAYANA (വായന) — Smart Classroom Learning Platform',
     icon: getAppIconPath(),
     autoHideMenuBar: true,
-    show: false, // Prevents white flash before content renders
+    show: false, // Prevents flash before content renders
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -105,8 +129,28 @@ function createWindow() {
     }
   });
 
+  // Preserve accessible browser keyboard zoom (Ctrl/Cmd +, -, 0) even with hidden menu bar
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (input.type !== 'keyDown' || !(input.control || input.meta)) return;
+    if (input.key === '=' || input.key === '+') {
+      const next = Math.min(3, mainWindow.webContents.getZoomLevel() + 0.5);
+      mainWindow.webContents.setZoomLevel(next);
+      event.preventDefault();
+    } else if (input.key === '-') {
+      const next = Math.max(-2, mainWindow.webContents.getZoomLevel() - 0.5);
+      mainWindow.webContents.setZoomLevel(next);
+      event.preventDefault();
+    } else if (input.key === '0') {
+      mainWindow.webContents.setZoomLevel(0);
+      event.preventDefault();
+    }
+  });
+
   // Reveal window smoothly once content is drawn
   mainWindow.once('ready-to-show', () => {
+    if (shouldMaximize && !mainWindow.isMaximized()) {
+      mainWindow.maximize();
+    }
     mainWindow.show();
   });
 
@@ -156,8 +200,8 @@ function showStartupLoading(win) {
       <style>
         body {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-          background: #09080F;
-          color: #EDE5F7;
+          background: #172D2A;
+          color: #F4EEDC;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -167,13 +211,14 @@ function showStartupLoading(win) {
         }
         .container {
           text-align: center;
-          max-width: 420px;
+          max-width: 440px;
+          padding: 1.5rem;
         }
         .spinner {
           width: 44px;
           height: 44px;
-          border: 3.5px solid rgba(121, 80, 184, 0.2);
-          border-top-color: #72D6B0;
+          border: 3.5px solid rgba(155, 201, 174, 0.25);
+          border-top-color: #EBCB78;
           border-radius: 50%;
           animation: spin 1s linear infinite;
           margin: 0 auto 1.5rem auto;
@@ -181,8 +226,8 @@ function showStartupLoading(win) {
         @keyframes spin {
           to { transform: rotate(360deg); }
         }
-        h2 { font-size: 1.4rem; font-weight: 800; margin: 0 0 0.5rem 0; color: #EDE5F7; }
-        p { font-size: 0.9rem; color: #E8DDC8; opacity: 0.85; margin: 0; }
+        h2 { font-size: 1.5rem; font-weight: 800; margin: 0 0 0.5rem 0; color: #F4EEDC; }
+        p { font-size: 0.95rem; color: #C5C9C3; margin: 0; }
       </style>
     </head>
     <body>
@@ -211,8 +256,8 @@ function showStartupError(win, errorMessage) {
       <style>
         body { 
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-          background: #09080F; 
-          color: #EDE5F7; 
+          background: #172D2A; 
+          color: #F4EEDC; 
           display: flex; 
           align-items: center; 
           justify-content: center; 
@@ -222,20 +267,20 @@ function showStartupError(win, errorMessage) {
         .card { 
           max-width: 560px; 
           padding: 2.5rem; 
-          background: #161220; 
-          border: 1px solid #7950B8; 
-          border-radius: 1.5rem; 
-          box-shadow: 0 20px 40px rgba(0,0,0,0.7); 
+          background: #203B35; 
+          border: 1px solid #31544C; 
+          border-radius: 1.25rem; 
+          box-shadow: 0 20px 40px rgba(10,20,18,0.55); 
           text-align: center; 
         }
-        h2 { color: #F497B6; margin-top: 0; font-size: 1.4rem; }
-        p { color: #E8DDC8; font-size: 0.95rem; line-height: 1.6; }
+        h2 { color: #E99A83; margin-top: 0; font-size: 1.45rem; }
+        p { color: #F4EEDC; font-size: 0.95rem; line-height: 1.6; }
         .details { 
-          background: #09080F; 
-          color: #FFD166; 
+          background: #20252C; 
+          color: #EBCB78; 
           padding: 0.75rem 1rem; 
           border-radius: 8px; 
-          border: 1px solid #282136; 
+          border: 1px solid #3D4652; 
           font-family: monospace; 
           font-size: 0.85rem; 
           text-align: left;
@@ -245,16 +290,16 @@ function showStartupError(win, errorMessage) {
         .btn {
           margin-top: 1rem;
           padding: 0.75rem 1.75rem;
-          background: #563580;
-          color: #fff;
+          background: #B9A4E8;
+          color: #172D2A;
           border: none;
           border-radius: 12px;
-          font-weight: bold;
+          font-weight: 800;
           font-size: 0.95rem;
           cursor: pointer;
           transition: background 0.2s;
         }
-        .btn:hover { background: #683FA7; }
+        .btn:hover { background: #C8B6F0; }
       </style>
     </head>
     <body>

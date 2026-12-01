@@ -434,28 +434,28 @@ export const UploadModal: React.FC<UploadModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="bg-[#130F1C] w-full max-w-4xl rounded-4xl border border-[#2E263B] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-[#0F1E1C]/85 animate-fadeIn">
+      <div className="bg-[#20252C] w-full max-w-4xl rounded-2xl border border-[#3D4652] shadow-editorial overflow-hidden flex flex-col max-h-[92vh]">
         
-        {/* Header (Cohesive Dark Surface with Purple Accent) */}
-        <div className="px-6 py-4.5 border-b border-[#2E263B] flex items-center justify-between bg-[#0F0C18] text-[#EDE5F7]">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#563580] text-white flex items-center justify-center font-black shadow-md">
-              <Sparkles className="w-5 h-5 text-white" />
+        {/* Header (Cohesive Deep Forest Header) */}
+        <div className="px-6 py-4 border-b border-[#31544C] flex items-center justify-between bg-[#172D2A] text-[#F4EEDC]">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-[#B9A4E8] text-[#172D2A] flex items-center justify-center font-bold shrink-0">
+              <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-lg sm:text-xl font-black text-[#EDE5F7]">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h3 className="text-lg sm:text-xl font-serif font-semibold text-[#F4EEDC]">
                   {modalMode === 'review'
                     ? (language === 'ml' ? 'പാഠം അവലോകനം ചെയ്യുക' : 'Review & Customize Lesson')
                     : (language === 'ml' ? 'ഇന്ററാക്ടീവ് പാഠം നിർമ്മിക്കുക' : 'Create Interactive Lesson')}
                 </h3>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#1D1A24] text-[#72D6B0] border border-[#72D6B0]/40">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#72D6B0] animate-pulse"></span>
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#203B35] text-[#9BC9AE] border border-[#31544C]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9BC9AE]"></span>
                   100% Offline Engine
                 </span>
               </div>
-              <p className="text-xs text-[#A59CB5] font-medium">
+              <p className="text-xs text-[#C5C9C3] font-medium mt-0.5">
                 {modalMode === 'review'
                   ? (language === 'ml' ? 'ക്ലാസ്സ് മുറിയിൽ പഠിപ്പിക്കുന്നതിന് മുൻപ് വിവരങ്ങൾ മാറ്റിയെഴുതാം' : 'Verify, edit concepts, vocabulary, and quiz before classroom launch')
                   : (language === 'ml' ? 'പാഠപുസ്തകത്തിൽ നിന്ന് സ്മാർട്ട്ബോർഡ് പാഠങ്ങളിലേക്ക്' : 'Transform Kerala SCERT textbook pages into visual lessons')}
@@ -465,31 +465,32 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-[#A59CB5] hover:text-[#EDE5F7] hover:bg-[#1D1A24] transition-colors"
+            className="p-2 rounded-xl text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#203B35] transition-colors cursor-pointer"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1 bg-[#130F1C] text-[#EDE5F7]">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1 bg-[#20252C] text-[#F4EEDC]">
 
           {/* MODE 1: GENERATING STATE */}
           {modalMode === 'generating' && (
             <div className="text-center py-16 space-y-5 animate-fadeIn">
-              <div className="w-16 h-16 rounded-full bg-blue-50 text-kerala-blue mx-auto flex items-center justify-center shadow-soft">
+              <div className="w-16 h-16 rounded-full bg-[#203B35] border border-[#31544C] text-[#9BC9AE] mx-auto flex items-center justify-center">
                 <Loader2 className="w-8 h-8 animate-spin" />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-navy-900">
+                <h4 className="text-xl font-serif font-semibold text-[#F4EEDC]">
                   {language === 'ml' ? 'പാഠം രൂപകൽപ്പന ചെയ്യുന്നു...' : 'Structuring Interactive Lesson...'}
                 </h4>
-                <p className="text-sm text-slate-500 mt-2 max-w-md mx-auto">
+                <p className="text-sm text-[#C5C9C3] mt-2 max-w-md mx-auto">
                   {currentStep}
                 </p>
               </div>
-              <div className="p-4 bg-slate-50 rounded-2xl max-w-md mx-auto text-xs text-slate-500 border border-slate-200/80">
-                <p className="font-semibold text-navy-800 mb-1">DRISHTI Pedagogical Pipeline:</p>
+              <div className="p-4 bg-[#203B35] rounded-2xl max-w-md mx-auto text-xs sm:text-sm text-[#C5C9C3] border border-[#31544C]">
+                <p className="font-bold text-[#EBCB78] mb-1">VAAYANA Pedagogical Pipeline:</p>
                 <p>Aligning with Kerala SCERT curriculum • Formulating bilingual Malayalam/English concepts • Matching interactive smartboard manipulatives</p>
               </div>
             </div>
@@ -500,8 +501,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
             <>
               {/* Error Banner if any */}
               {errorMessage && (
-                <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                <div className="p-3.5 rounded-xl bg-[#FBEAE4] border border-[#E99A83] text-[#172D2A] text-xs sm:text-sm flex items-start gap-2.5">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#9B3B22]" />
                   <div>
                     <span className="font-bold block mb-0.5">Generation Notice</span>
                     <span>{errorMessage}</span>
@@ -510,22 +511,22 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               )}
 
               {/* Offline Status Banner */}
-              <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-emerald-900 text-xs flex items-start gap-3">
-                <Sparkles className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-[#203B35] border border-[#31544C] text-[#F4EEDC] text-xs sm:text-sm flex items-start gap-3">
+                <Sparkles className="w-4 h-4 shrink-0 text-[#9BC9AE] mt-0.5" />
                 <div>
-                  <span className="font-bold block">100% Local & Offline SCERT Engine Active</span>
-                  <span>
+                  <span className="font-bold text-[#9BC9AE] block">100% Local & Offline SCERT Engine Active</span>
+                  <span className="text-[#C5C9C3]">
                     Textbook excerpts are processed entirely offline with strict SCERT curriculum alignment, Malayalam terminology, and smartboard activity linking. Zero cloud AI dependency.
                   </span>
                 </div>
               </div>
 
               {/* Input Method Tabs */}
-              <div className="flex p-1 bg-surface-subtle rounded-2xl text-xs sm:text-sm font-semibold">
+              <div className="flex p-1.5 bg-[#172D2A] border border-[#31544C] rounded-xl text-xs sm:text-sm font-bold gap-1">
                 <button
                   onClick={() => setActiveInputTab('upload')}
-                  className={`flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${
-                    activeInputTab === 'upload' ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-500 hover:text-navy-900'
+                  className={`flex-1 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                    activeInputTab === 'upload' ? 'bg-[#EBCB78] text-[#172D2A]' : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#203B35]'
                   }`}
                 >
                   <Upload className="w-4 h-4" />
@@ -534,8 +535,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                 <button
                   onClick={() => setActiveInputTab('preset')}
-                  className={`flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${
-                    activeInputTab === 'preset' ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-500 hover:text-navy-900'
+                  className={`flex-1 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                    activeInputTab === 'preset' ? 'bg-[#EBCB78] text-[#172D2A]' : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#203B35]'
                   }`}
                 >
                   <BookOpen className="w-4 h-4" />
@@ -544,8 +545,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                 <button
                   onClick={() => setActiveInputTab('text')}
-                  className={`flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${
-                    activeInputTab === 'text' ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-500 hover:text-navy-900'
+                  className={`flex-1 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                    activeInputTab === 'text' ? 'bg-[#EBCB78] text-[#172D2A]' : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#203B35]'
                   }`}
                 >
                   <FileText className="w-4 h-4" />
@@ -556,7 +557,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               {/* Tab 1: Upload */}
               {activeInputTab === 'upload' && (
                 <div className="space-y-4">
-                  <div className="border-2 border-dashed border-slate-200 hover:border-kerala-blue/60 transition-colors rounded-3xl p-6 text-center bg-slate-50/50">
+                  <div className="border-2 border-dashed border-[#CFC6B0] hover:border-[#172D2A] transition-colors rounded-2xl p-6 text-center surface-paper">
                     <input
                       type="file"
                       id="pdf-upload"
@@ -565,22 +566,22 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                       className="hidden"
                     />
                     <label htmlFor="pdf-upload" className="cursor-pointer flex flex-col items-center">
-                      <div className="w-14 h-14 rounded-2xl bg-blue-50 text-kerala-blue flex items-center justify-center mb-3">
+                      <div className="w-14 h-14 rounded-2xl bg-[#172D2A] text-[#EBCB78] flex items-center justify-center mb-3">
                         <Upload className="w-7 h-7" />
                       </div>
-                      <span className="font-bold text-navy-900 text-sm">
+                      <span className="font-bold text-[#172D2A] text-sm sm:text-base">
                         {selectedFile ? selectedFile.name : (language === 'ml' ? 'പാഠപുസ്തക PDF അല്ലെങ്കിൽ ഫോട്ടോ തിരഞ്ഞെടുക്കുക' : 'Click to select textbook PDF or photo scan')}
                       </span>
-                      <span className="text-xs text-slate-400 mt-1">
+                      <span className="text-xs text-[#4A5954] mt-1">
                         {language === 'ml' ? 'മലയാളം അല്ലെങ്കിൽ ഇംഗ്ലീഷ് SCERT പാഠപുസ്തകങ്ങൾ' : 'Extracts text with PyMuPDF digital engine & Malayalam OCR'}
                       </span>
                     </label>
 
                     {extractedSnippet && !documentAudit && (
-                      <div className="mt-4 p-3 bg-white rounded-xl text-left border border-slate-200 text-xs text-slate-600 max-h-24 overflow-y-auto">
-                        <div className="flex items-center justify-between font-bold text-navy-900 mb-1">
+                      <div className="mt-4 p-3 bg-[#EAE2CC] rounded-xl text-left border border-[#CFC6B0] text-xs text-[#172D2A] max-h-24 overflow-y-auto">
+                        <div className="flex items-center justify-between font-bold text-[#172D2A] mb-1">
                           <span>Extracted Content Preview:</span>
-                          <span className="text-[11px] font-normal text-slate-400">{wordCount} words</span>
+                          <span className="text-xs font-normal text-[#4A5954]">{wordCount} words</span>
                         </div>
                         {extractedSnippet}
                       </div>
@@ -589,52 +590,52 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                   {/* Document Audit Summary Card */}
                   {documentAudit && (
-                    <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-200/80 space-y-3">
+                    <div className="p-4 rounded-2xl bg-[#203B35] border border-[#31544C] space-y-3 text-[#F4EEDC]">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Layers className="w-4 h-4 text-kerala-blue" />
-                          <span className="text-xs font-bold text-navy-900">
+                          <Layers className="w-4 h-4 text-[#9BC9AE]" />
+                          <span className="text-xs sm:text-sm font-bold text-[#F4EEDC]">
                             {language === 'ml' ? 'പാഠപുസ്തക പരിശോധന (Document Audit)' : 'Textbook Document Audit'}
                           </span>
                         </div>
-                        <span className="text-[11px] font-semibold text-slate-500">
+                        <span className="text-xs font-semibold text-[#C5C9C3]">
                           {documentAudit.totalPages} {documentAudit.totalPages === 1 ? 'Page' : 'Total Pages'}
                         </span>
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                        <div className="p-2.5 rounded-xl bg-white border border-blue-100 shadow-xs">
-                          <span className="text-slate-400 text-[10px] block font-medium">Textbook Size</span>
-                          <span className="font-bold text-navy-900">{documentAudit.totalPages} Total Pages</span>
+                        <div className="p-2.5 rounded-xl bg-[#172D2A] border border-[#31544C]">
+                          <span className="text-[#C5C9C3] text-xs block font-medium">Textbook Size</span>
+                          <span className="font-bold text-[#F4EEDC]">{documentAudit.totalPages} Total Pages</span>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-white border border-blue-100 shadow-xs">
-                          <span className="text-slate-400 text-[10px] block font-medium">Digital Text</span>
-                          <span className="font-bold text-emerald-700">
+                        <div className="p-2.5 rounded-xl bg-[#172D2A] border border-[#31544C]">
+                          <span className="text-[#C5C9C3] text-xs block font-medium">Digital Text</span>
+                          <span className="font-bold text-[#9BC9AE]">
                             {documentAudit.pagesWithDigitalText ?? documentAudit.pagesWithText} Pages
                           </span>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-white border border-blue-100 shadow-xs">
-                          <span className="text-slate-400 text-[10px] block font-medium">Image / Diagrams</span>
-                          <span className="font-bold text-indigo-700">
+                        <div className="p-2.5 rounded-xl bg-[#172D2A] border border-[#31544C]">
+                          <span className="text-[#C5C9C3] text-xs block font-medium">Image / Diagrams</span>
+                          <span className="font-bold text-[#B9A4E8]">
                             {documentAudit.pagesImageOnly ?? 0} Pages
                           </span>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-white border border-blue-100 shadow-xs">
-                          <span className="text-slate-400 text-[10px] block font-medium">Language</span>
-                          <span className="font-bold text-amber-700">
+                        <div className="p-2.5 rounded-xl bg-[#172D2A] border border-[#31544C]">
+                          <span className="text-[#C5C9C3] text-xs block font-medium">Language</span>
+                          <span className="font-bold text-[#EBCB78]">
                             {documentAudit.malayalamDetected ? 'മലയാളം (Malayalam)' : 'English'}
                           </span>
                         </div>
                       </div>
 
                       {(documentAudit.pagesImageOnly || 0) > 0 && (
-                        <div className="text-[11px] text-indigo-900 bg-indigo-50/80 p-2.5 rounded-xl flex items-start gap-2 border border-indigo-200">
-                          <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                        <div className="text-xs text-[#F4EEDC] bg-[#172D2A] p-2.5 rounded-xl flex items-start gap-2 border border-[#31544C]">
+                          <Info className="w-4 h-4 text-[#B9A4E8] shrink-0 mt-0.5" />
                           <div>
                             <span className="font-bold block">
                               {documentAudit.pagesImageOnly} page(s) contain embedded diagrams / illustrations (Pages {documentAudit.imageOnlyPageNumbers?.join(', ')}):
                             </span>
-                            <span className="text-indigo-800">
+                            <span className="text-[#C5C9C3]">
                               These visual pages are fully indexed and accounted for. Text concepts will cite surrounding chapter sections while preserving page references.
                             </span>
                           </div>
@@ -642,8 +643,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                       )}
 
                       {(documentAudit.pagesUnprocessable || 0) > 0 && (
-                        <div className="text-[11px] text-amber-800 bg-amber-50 p-2 rounded-lg flex items-center gap-1.5 border border-amber-200">
-                          <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                        <div className="text-xs text-[#EBCB78] bg-[#172D2A] p-2 rounded-lg flex items-center gap-1.5 border border-[#EBCB78]/40">
+                          <AlertTriangle className="w-3.5 h-3.5 text-[#EBCB78] shrink-0" />
                           <span>
                             {documentAudit.pagesUnprocessable} page(s) are blank or unprocessable (Pages {documentAudit.unprocessedPageNumbers?.join(', ')}).
                           </span>
@@ -654,26 +655,26 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                   {/* Chapter & Page Range Selector */}
                   {documentAudit && documentAudit.totalPages > 1 && (
-                    <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+                    <div className="p-4 rounded-2xl surface-paper border border-[#CFC6B0] text-[#172D2A] space-y-3">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-navy-900 flex items-center gap-1.5">
-                          <BookMarked className="w-4 h-4 text-kerala-blue" />
+                        <label className="text-xs sm:text-sm font-bold text-[#172D2A] flex items-center gap-1.5">
+                          <BookMarked className="w-4 h-4 text-[#203B35]" />
                           <span>{language === 'ml' ? 'അധ്യായം / പേജ് പരിധി തിരഞ്ഞെടുക്കുക' : 'Select Chapter or Page Range'}</span>
                         </label>
-                        <span className="text-[11px] text-slate-500 font-medium">
+                        <span className="text-xs text-[#4A5954] font-medium">
                           {detectedChapters.length} chapter(s) detected
                         </span>
                       </div>
 
                       {detectedChapters.length > 0 && (
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                          <label className="block text-xs font-semibold text-[#4A5954] mb-1">
                             Detected Chapters:
                           </label>
                           <select
                             value={selectedChapterIdx}
                             onChange={(e) => handleChapterSelect(e.target.value)}
-                            className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-navy-900 focus:outline-none focus:ring-2 focus:ring-kerala-blue"
+                            className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#EAE2CC] text-xs font-semibold text-[#172D2A] focus:outline-none focus:ring-2 focus:ring-[#172D2A]"
                           >
                             {detectedChapters.map((ch, idx) => (
                               <option key={idx} value={idx}>
@@ -687,7 +688,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                       <div className="grid grid-cols-2 gap-3 pt-1">
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                          <label className="block text-xs font-semibold text-[#4A5954] mb-1">
                             Start Page:
                           </label>
                           <input
@@ -696,11 +697,11 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                             max={documentAudit.totalPages}
                             value={startPage}
                             onChange={(e) => handlePageRangeChange(parseInt(e.target.value, 10) || 1, endPage)}
-                            className="w-full p-2 rounded-xl border border-slate-200 text-xs font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-kerala-blue"
+                            className="w-full p-2 rounded-xl border border-[#CFC6B0] bg-[#EAE2CC] text-xs font-bold text-[#172D2A] focus:outline-none focus:ring-2 focus:ring-[#172D2A]"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                          <label className="block text-xs font-semibold text-[#4A5954] mb-1">
                             End Page:
                           </label>
                           <input
@@ -709,20 +710,20 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                             max={documentAudit.totalPages}
                             value={endPage}
                             onChange={(e) => handlePageRangeChange(startPage, parseInt(e.target.value, 10) || startPage)}
-                            className="w-full p-2 rounded-xl border border-slate-200 text-xs font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-kerala-blue"
+                            className="w-full p-2 rounded-xl border border-[#CFC6B0] bg-[#EAE2CC] text-xs font-bold text-[#172D2A] focus:outline-none focus:ring-2 focus:ring-[#172D2A]"
                           />
                         </div>
                       </div>
 
                       {/* Selected Range Stats & Preview Button */}
                       <div className="flex items-center justify-between pt-1">
-                        <span className="text-xs text-slate-600">
-                          Selected Range: <strong>Pages {startPage}–{endPage}</strong> ({chapterPreviewWords} words)
+                        <span className="text-xs text-[#4A5954]">
+                          Selected Range: <strong className="text-[#172D2A]">Pages {startPage}–{endPage}</strong> ({chapterPreviewWords} words)
                         </span>
                         <button
                           type="button"
                           onClick={() => setShowPreviewDrawer(!showPreviewDrawer)}
-                          className="text-xs text-kerala-blue hover:text-navy-900 font-semibold flex items-center gap-1 transition-colors"
+                          className="text-xs text-[#172D2A] hover:underline font-bold flex items-center gap-1 cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>{showPreviewDrawer ? 'Hide Page Text' : 'Preview Page Text'}</span>
@@ -730,8 +731,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                       </div>
 
                       {isSelectedRangeBrief && (
-                        <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-                          <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+                        <div className="p-2.5 rounded-xl bg-[#FDF4D9] border border-[#EBCB78] text-[#172D2A] text-xs flex items-center gap-2">
+                          <AlertTriangle className="w-4 h-4 shrink-0 text-[#8A6914]" />
                           <span>
                             Selected pages contain only {chapterPreviewWords} words. Please choose a page range with substantive chapter content.
                           </span>
@@ -740,10 +741,10 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                       {/* Collapsible Page Text Preview Drawer */}
                       {showPreviewDrawer && (
-                        <div className="mt-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 max-h-40 overflow-y-auto whitespace-pre-wrap font-mono leading-relaxed">
-                          <div className="font-sans font-bold text-navy-900 text-[11px] mb-2 border-b border-slate-200 pb-1 flex justify-between">
+                        <div className="mt-2 p-3 bg-[#EAE2CC] rounded-xl border border-[#CFC6B0] text-xs text-[#172D2A] max-h-40 overflow-y-auto whitespace-pre-wrap font-mono leading-relaxed">
+                          <div className="font-sans font-bold text-[#172D2A] text-xs mb-2 border-b border-[#CFC6B0] pb-1 flex justify-between">
                             <span>Text Extracted on Pages {startPage}–{endPage}:</span>
-                            <span className="text-slate-400 font-normal">{chapterPreviewWords} words</span>
+                            <span className="text-[#4A5954] font-normal">{chapterPreviewWords} words</span>
                           </div>
                           {chapterPreviewText || 'No text extracted for the selected page range.'}
                         </div>
@@ -755,8 +756,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
               {/* Tab 2: SCERT Presets */}
               {activeInputTab === 'preset' && (
-                <div className="space-y-2">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                <div className="space-y-2.5">
+                  <span className="text-xs font-bold text-[#C5C9C3] uppercase tracking-wider block">
                     {language === 'ml' ? 'മാതൃകാ പാഠങ്ങൾ തിരഞ്ഞെടുക്കുക' : 'Choose a Kerala Curriculum Chapter'}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -764,14 +765,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                       <button
                         key={idx}
                         onClick={() => handleSelectPreset(preset)}
-                        className={`p-3 rounded-2xl border text-left text-xs transition-all ${
+                        className={`p-3.5 rounded-xl border text-left text-xs transition-colors cursor-pointer ${
                           chapterTitle === preset.chapter
-                            ? 'bg-blue-50 border-kerala-blue text-navy-900 font-bold ring-2 ring-kerala-blue/30'
-                            : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
+                            ? 'bg-[#E2F1E8] border-[#9BC9AE] text-[#172D2A] font-bold'
+                            : 'surface-paper hover:bg-[#EAE2CC] border-[#CFC6B0] text-[#172D2A]'
                         }`}
                       >
-                        <span className="font-bold block text-navy-900 text-sm">{preset.chapter}</span>
-                        <span className="text-slate-400 mt-1 block">{preset.grade} • {preset.subject}</span>
+                        <span className="font-bold block text-[#172D2A] text-sm">{preset.chapter}</span>
+                        <span className="text-[#4A5954] mt-1 block">{preset.grade} • {preset.subject}</span>
                       </button>
                     ))}
                   </div>
@@ -782,25 +783,25 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               {activeInputTab === 'text' && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-slate-700">
+                    <label className="text-xs font-bold text-[#F4EEDC]">
                       {language === 'ml' ? 'പാഠഭാഗത്തിന്റെ വിവരങ്ങൾ' : 'Paste textbook paragraphs or notes:'}
                     </label>
-                    <span className="text-xs text-slate-400">{wordCount} words</span>
+                    <span className="text-xs text-[#C5C9C3]">{wordCount} words</span>
                   </div>
                   <textarea
                     rows={4}
                     value={rawText}
                     onChange={(e) => setRawText(e.target.value)}
                     placeholder="Enter textbook passage or notes in English or Malayalam..."
-                    className="w-full p-3.5 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-kerala-blue"
+                    className="w-full p-3.5 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-[#172D2A] placeholder:text-[#4A5954] text-sm focus:outline-none focus:ring-2 focus:ring-[#B9A4E8]"
                   />
                 </div>
               )}
 
               {/* Source Sufficiency Warning Banner */}
               {isSourceBrief && (
-                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+                <div className="p-3 rounded-xl bg-[#FDF4D9] border border-[#EBCB78] text-[#172D2A] text-xs flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0 text-[#8A6914]" />
                   <span>
                     <strong>Brief excerpt ({wordCount} words):</strong> Uploading full textbook sections or adding more detail yields higher curriculum fidelity and richer concept explanations.
                   </span>
@@ -809,15 +810,15 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
               {/* SQLite Cache Hit Banner */}
               {cachedExistingLesson && (
-                <div className="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 space-y-3 shadow-sm animate-fadeIn">
+                <div className="p-4 rounded-xl bg-[#203B35] border-2 border-[#9BC9AE] text-[#F4EEDC] space-y-3 animate-fadeIn">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#9BC9AE] shrink-0 mt-0.5" />
                       <div className="text-xs">
-                        <p className="font-bold text-sm text-emerald-900">
+                        <p className="font-bold text-sm text-[#F4EEDC]">
                           {language === 'ml' ? 'ഈ അധ്യായത്തിന്റെ അംഗീകരിച്ച പാഠം ലഭ്യമാണ്!' : 'Approved Lesson Available for this Chapter/Pages!'}
                         </p>
-                        <p className="text-emerald-800 mt-0.5">
+                        <p className="text-[#C5C9C3] mt-0.5">
                           {language === 'ml' 
                             ? `പേജ് ${startPage}–${endPage} ഭാഗങ്ങൾക്കുള്ള വേർഷൻ ${cachedExistingLesson.version || 1} (${cachedExistingLesson.approvalStatus === 'approved' ? 'അംഗീകരിച്ചത്' : 'കരട്'}) സൂക്ഷിച്ചിട്ടുണ്ട്.`
                             : `A verified Version ${cachedExistingLesson.version || 1} (${cachedExistingLesson.approvalStatus || 'draft'}) for Pages ${startPage}–${endPage} is saved in the local database.`}
@@ -830,19 +831,19 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         setReviewLesson(cachedExistingLesson);
                         setModalMode('review');
                       }}
-                      className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shrink-0 shadow-sm transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#9BC9AE] hover:bg-[#88BCA0] text-[#172D2A] font-bold text-xs shrink-0 transition-colors cursor-pointer"
                     >
                       {language === 'ml' ? 'സേവ് ചെയ്ത പാഠം തുറക്കുക (0 API ചിലവ്)' : 'Open Saved Lesson (0 API Cost)'}
                     </button>
                   </div>
 
-                  <div className="pt-2 border-t border-emerald-200/80 flex items-center justify-between text-xs text-emerald-900">
+                  <div className="pt-2 border-t border-[#31544C] flex items-center justify-between text-xs text-[#C5C9C3]">
                     <label className="flex items-center gap-2 cursor-pointer font-medium">
                       <input
                         type="checkbox"
                         checked={forceRegenerate}
                         onChange={(e) => setForceRegenerate(e.target.checked)}
-                        className="rounded border-emerald-400 text-emerald-700 focus:ring-emerald-500"
+                        className="rounded border-[#9BC9AE]"
                       />
                       <span>Force Regenerate (Bypass local cache and re-analyze with Local SCERT Engine)</span>
                     </label>
@@ -853,26 +854,26 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               {/* Metadata Selectors: Grade (Strictly Class 4), Subject (Strictly 3 subjects) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold text-[#C5C9C3] mb-1.5">
                     {language === 'ml' ? 'ക്ലാസ്സ് (Class)' : 'Grade'}
                   </label>
                   <select
                     value={grade}
                     disabled
-                    className="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-sm font-bold focus:outline-none cursor-not-allowed"
+                    className="w-full p-3 rounded-xl border border-[#31544C] bg-[#172D2A] text-[#C5C9C3] text-sm font-bold focus:outline-none cursor-not-allowed"
                   >
                     <option value="Class 4">Class 4 (നാലാം ക്ലാസ്സ്) — Strictly Curated</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold text-[#C5C9C3] mb-1.5">
                     {language === 'ml' ? 'വിഷയം (Subject)' : 'Subject (Class 4 Only)'}
                   </label>
                   <select
                     value={subject}
                     onChange={(e) => setSubject(e.target.value as Subject)}
-                    className="w-full p-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                    className="w-full p-3 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-sm font-semibold text-[#172D2A] focus:ring-2 focus:ring-[#B9A4E8] focus:outline-none"
                   >
                     <option value="Mathematics">Mathematics (ഗണിതം)</option>
                     <option value="Environmental Studies">Environmental Studies (പരിസരപഠനം)</option>
@@ -883,7 +884,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
               {/* Chapter Title Input */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-[#C5C9C3] mb-1.5">
                   {language === 'ml' ? 'പാഠത്തിന്റെ പേര് (Chapter Name)' : 'Chapter Title'}
                 </label>
                 <input
@@ -891,7 +892,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   value={chapterTitle}
                   onChange={(e) => setChapterTitle(e.target.value)}
                   placeholder="e.g. വരകളും രൂപങ്ങളും / ബന്ധം കണ്ടെത്താം / അബാക്കസ്"
-                  className="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-kerala-blue"
+                  className="w-full p-3 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-[#172D2A] placeholder:text-[#4A5954] text-sm focus:outline-none focus:ring-2 focus:ring-[#B9A4E8]"
                 />
               </div>
             </>
@@ -902,49 +903,49 @@ export const UploadModal: React.FC<UploadModalProps> = ({
             <div className="space-y-4 animate-fadeIn">
               
               {/* Review Header Banner: Source Confidence & Generation Origin */}
-              <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-navy-900">Source Fidelity:</span>
+              <div className="p-3.5 bg-[#203B35] border border-[#31544C] rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs text-[#F4EEDC]">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-bold text-[#F4EEDC]">Source Fidelity:</span>
                   {reviewLesson.sourceAccuracyConfidence === 'high' ? (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold flex items-center gap-1">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#9BC9AE] border border-[#31544C] font-semibold flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" /> High Grounding
                     </span>
                   ) : reviewLesson.sourceAccuracyConfidence === 'medium' ? (
-                    <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#B9A4E8] border border-[#31544C] font-semibold">
                       Medium (Supplemented)
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold flex items-center gap-1">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#EBCB78] border border-[#31544C] font-semibold flex items-center gap-1">
                       <AlertTriangle className="w-3 h-3" /> Short Source
                     </span>
                   )}
-                  <span className="text-slate-400">|</span>
-                  <span className="text-slate-600">
-                    Engine: <strong className="text-navy-900">{reviewLesson.generatedBy === 'offline_engine' ? 'Local SCERT Engine' : 'SCERT Template'}</strong>
+                  <span className="text-[#31544C]">|</span>
+                  <span className="text-[#C5C9C3]">
+                    Engine: <strong className="text-[#F4EEDC]">{reviewLesson.generatedBy === 'offline_engine' ? 'Local SCERT Engine' : 'SCERT Template'}</strong>
                   </span>
                 </div>
 
-                <div className="text-slate-500">
+                <div className="text-[#C5C9C3] font-medium">
                   {reviewLesson.grade} • {reviewLesson.subject}
                 </div>
               </div>
 
               {/* Diagnostic Log if available */}
               {diagnosticLog && (
-                <div className="p-3 bg-blue-50/60 border border-blue-200/70 rounded-xl text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2 animate-fadeIn">
+                <div className="p-3 bg-[#172D2A] border border-[#31544C] rounded-xl text-xs text-[#C5C9C3] flex flex-wrap items-center justify-between gap-2 animate-fadeIn">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-navy-900">Pipeline Diagnostic:</span>
-                    <span className="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-[11px] font-semibold text-navy-900">
+                    <span className="font-bold text-[#F4EEDC]">Pipeline Diagnostic:</span>
+                    <span className="px-2 py-0.5 rounded-md bg-[#203B35] border border-[#31544C] text-xs font-semibold text-[#F4EEDC]">
                       Pages Analyzed: [{diagnosticLog.pagesAnalyzed.join(', ')}]
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-[11px] font-semibold text-slate-700">
+                    <span className="px-2 py-0.5 rounded-md bg-[#203B35] border border-[#31544C] text-xs font-semibold text-[#C5C9C3]">
                       {diagnosticLog.totalCharactersAnalyzed.toLocaleString()} Chars
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[11px] font-semibold text-emerald-800">
+                    <span className="px-2 py-0.5 rounded-md bg-[#203B35] border border-[#31544C] text-xs font-semibold text-[#9BC9AE]">
                       {diagnosticLog.conceptsRetained} Concepts Grounded
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-xs text-[#C5C9C3] font-mono">
                     {diagnosticLog.modelName}
                   </span>
                 </div>
@@ -952,10 +953,10 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
               {/* Generation Warnings if any */}
               {generationWarnings.length > 0 && (
-                <div className="p-3 bg-amber-50/60 border border-amber-200/80 rounded-xl text-xs text-amber-900 space-y-1">
+                <div className="p-3 bg-[#FDF4D9] border border-[#EBCB78] rounded-xl text-xs text-[#172D2A] space-y-1">
                   {generationWarnings.map((warn, i) => (
                     <div key={i} className="flex items-start gap-1.5">
-                      <Info className="w-3.5 h-3.5 shrink-0 text-amber-600 mt-0.5" />
+                      <Info className="w-3.5 h-3.5 shrink-0 text-[#8A6914] mt-0.5" />
                       <span>{warn}</span>
                     </div>
                   ))}
@@ -963,28 +964,28 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               )}
 
               {/* Review Tabs */}
-              <div className="flex border-b border-[#2E263B] gap-1.5 text-xs sm:text-sm font-semibold overflow-x-auto pb-2">
+              <div className="flex border-b border-[#3D4652] gap-1.5 text-xs sm:text-sm font-bold overflow-x-auto pb-2.5">
                 <button
                   onClick={() => setReviewTab('overview')}
-                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
                     reviewTab === 'overview'
-                      ? 'bg-[#563580] text-white shadow-sm'
-                      : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                      ? 'bg-[#EBCB78] text-[#172D2A]'
+                      : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
                   }`}
                 >
                   Overview & Unit
                 </button>
                 <button
                   onClick={() => setReviewTab('story')}
-                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                     reviewTab === 'story'
-                      ? 'bg-[#563580] text-white shadow-sm'
-                      : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                      ? 'bg-[#EBCB78] text-[#172D2A]'
+                      : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>{reviewLesson.subject === 'English' ? 'Story Content' : 'Slides / Story'}</span>
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">
+                  <span className={`px-1.5 py-0.2 rounded-full text-xs ${reviewTab === 'story' ? 'bg-[#172D2A]/15 text-[#172D2A]' : 'bg-[#172D2A] text-[#F4EEDC]'}`}>
                     {reviewLesson.subject === 'English'
                       ? (reviewLesson.readingSections?.length || reviewLesson.slides?.length || 0)
                       : (reviewLesson.slides?.length || 0)}
@@ -992,14 +993,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                 </button>
                 <button
                   onClick={() => setReviewTab('vocabulary')}
-                  className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                     reviewTab === 'vocabulary'
-                      ? 'bg-[#563580] text-white shadow-sm'
-                      : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                      ? 'bg-[#EBCB78] text-[#172D2A]'
+                      : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
                   }`}
                 >
                   <span>Vocabulary</span>
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">
+                  <span className={`px-1.5 py-0.2 rounded-full text-xs ${reviewTab === 'vocabulary' ? 'bg-[#172D2A]/15 text-[#172D2A]' : 'bg-[#172D2A] text-[#F4EEDC]'}`}>
                     {reviewLesson.vocabulary?.length || 0}
                   </span>
                 </button>
@@ -1007,23 +1008,23 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   <>
                     <button
                       onClick={() => setReviewTab('concepts')}
-                      className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                         reviewTab === 'concepts'
-                          ? 'bg-[#563580] text-white shadow-sm'
-                          : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                          ? 'bg-[#EBCB78] text-[#172D2A]'
+                          : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
                       }`}
                     >
                       <span>Concepts</span>
-                      <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">
+                      <span className={`px-1.5 py-0.2 rounded-full text-xs ${reviewTab === 'concepts' ? 'bg-[#172D2A]/15 text-[#172D2A]' : 'bg-[#172D2A] text-[#F4EEDC]'}`}>
                         {reviewLesson.concepts?.length || 0}
                       </span>
                     </button>
                     <button
                       onClick={() => setReviewTab('activities')}
-                      className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                         reviewTab === 'activities'
-                          ? 'bg-[#563580] text-white shadow-sm'
-                          : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                          ? 'bg-[#EBCB78] text-[#172D2A]'
+                          : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
                       }`}
                     >
                       <Layers className="w-3.5 h-3.5" />
@@ -1031,10 +1032,10 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                     </button>
                     <button
                       onClick={() => setReviewTab('quiz')}
-                      className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                         reviewTab === 'quiz'
-                          ? 'bg-[#563580] text-white shadow-sm'
-                          : 'text-[#A59CB5] hover:text-white hover:bg-[#1D1A24]'
+                          ? 'bg-[#EBCB78] text-[#172D2A]'
+                          : 'text-[#C5C9C3] hover:text-[#F4EEDC] hover:bg-[#2B323B]'
                       }`}
                     >
                       <HelpCircle className="w-3.5 h-3.5" />
@@ -1049,25 +1050,25 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                      <label className="block text-xs font-bold text-[#C5C9C3] mb-1">
                         Title (English)
                       </label>
                       <input
                         type="text"
                         value={reviewLesson.titleEn}
                         onChange={(e) => setReviewLesson({ ...reviewLesson, titleEn: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                        className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-sm font-semibold text-[#172D2A] focus:ring-2 focus:ring-[#B9A4E8] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                      <label className="block text-xs font-bold text-[#C5C9C3] mb-1">
                         Title (മലയാളം / Subtitle)
                       </label>
                       <input
                         type="text"
                         value={reviewLesson.titleMl}
                         onChange={(e) => setReviewLesson({ ...reviewLesson, titleMl: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-malayalam font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                        className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-sm font-malayalam font-semibold text-[#172D2A] focus:ring-2 focus:ring-[#B9A4E8] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1075,7 +1076,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   {/* Unit, Lesson Number, Lesson Type */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                      <label className="block text-xs font-bold text-[#C5C9C3] mb-1">
                         Unit / Chapter
                       </label>
                       <input
@@ -1083,11 +1084,11 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         value={reviewLesson.unit || reviewLesson.chapter || ''}
                         onChange={(e) => setReviewLesson({ ...reviewLesson, unit: e.target.value, chapter: e.target.value })}
                         placeholder="e.g. Delightful Bites"
-                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                        className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-sm font-semibold text-[#172D2A] placeholder:text-[#4A5954] focus:ring-2 focus:ring-[#B9A4E8] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                      <label className="block text-xs font-bold text-[#C5C9C3] mb-1">
                         Lesson Number
                       </label>
                       <input
@@ -1095,17 +1096,17 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         min={1}
                         value={reviewLesson.lessonNumber || 1}
                         onChange={(e) => setReviewLesson({ ...reviewLesson, lessonNumber: parseInt(e.target.value, 10) || 1 })}
-                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                        className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-sm font-semibold text-[#172D2A] focus:ring-2 focus:ring-[#B9A4E8] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                      <label className="block text-xs font-bold text-[#C5C9C3] mb-1">
                         Lesson Type
                       </label>
                       <select
                         value={reviewLesson.lessonType || 'Story'}
                         onChange={(e) => setReviewLesson({ ...reviewLesson, lessonType: e.target.value as any })}
-                        className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                        className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-sm font-semibold text-[#172D2A] focus:ring-2 focus:ring-[#B9A4E8] focus:outline-none"
                       >
                         <option value="Story">Story</option>
                         <option value="Poem">Poem</option>
@@ -1117,7 +1118,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                   {/* Author / Poet Name */}
                   <div>
-                    <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                    <label className="block text-xs font-bold text-[#C5C9C3] mb-1">
                       Author / Poet (Optional)
                     </label>
                     <input
@@ -1125,26 +1126,26 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                       value={reviewLesson.author || ''}
                       onChange={(e) => setReviewLesson({ ...reviewLesson, author: e.target.value })}
                       placeholder="e.g. Gillian Craig"
-                      className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                      className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-sm font-semibold text-[#172D2A] placeholder:text-[#4A5954] focus:ring-2 focus:ring-[#B9A4E8] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#EDE5F7] mb-1">
+                    <label className="block text-xs font-bold text-[#C5C9C3] mb-1">
                       Description (English)
                     </label>
                     <textarea
                       rows={2}
                       value={reviewLesson.descriptionEn}
                       onChange={(e) => setReviewLesson({ ...reviewLesson, descriptionEn: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                      className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#F4EEDC] text-xs sm:text-sm text-[#172D2A] focus:ring-2 focus:ring-[#B9A4E8] focus:outline-none"
                     />
                   </div>
 
                   {/* Learning Objectives */}
-                  <div className="p-4 bg-slate-50/80 rounded-2xl border border-slate-200">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold text-navy-900">
+                  <div className="p-4 bg-[#203B35] rounded-2xl border border-[#31544C]">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs sm:text-sm font-bold text-[#F4EEDC]">
                         Learning Objectives (പഠന ലക്ഷ്യങ്ങൾ)
                       </span>
                       <button
@@ -1157,16 +1158,16 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                             learningObjectivesMl: newMl
                           });
                         }}
-                        className="text-xs text-kerala-blue font-semibold flex items-center gap-1 hover:underline"
+                        className="text-xs text-[#EBCB78] font-bold flex items-center gap-1 hover:underline cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Objective
                       </button>
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       {(reviewLesson.learningObjectivesEn || []).map((objEn, idx) => (
-                        <div key={idx} className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
-                          <span className="font-bold text-slate-400 mt-1">{idx + 1}.</span>
+                        <div key={idx} className="flex items-start gap-2.5 surface-paper p-3 rounded-xl border border-[#CFC6B0] text-xs">
+                          <span className="font-bold text-[#4A5954] mt-1">{idx + 1}.</span>
                           <div className="flex-1 space-y-1">
                             <input
                               type="text"
@@ -1176,7 +1177,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 newEn[idx] = e.target.value;
                                 setReviewLesson({ ...reviewLesson, learningObjectivesEn: newEn });
                               }}
-                              className="w-full text-xs text-navy-900 font-medium border-b border-transparent hover:border-slate-300 focus:border-kerala-blue focus:outline-none"
+                              className="w-full text-xs sm:text-sm bg-transparent text-[#172D2A] font-semibold border-b border-transparent hover:border-[#CFC6B0] focus:border-[#172D2A] focus:outline-none"
                               placeholder="English objective"
                             />
                             <input
@@ -1187,7 +1188,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 newMl[idx] = e.target.value;
                                 setReviewLesson({ ...reviewLesson, learningObjectivesMl: newMl });
                               }}
-                              className="w-full text-xs font-malayalam text-slate-600 border-b border-transparent hover:border-slate-300 focus:border-kerala-blue focus:outline-none"
+                              className="w-full text-xs bg-transparent font-malayalam text-[#4A5954] border-b border-transparent hover:border-[#CFC6B0] focus:border-[#172D2A] focus:outline-none"
                               placeholder="മലയാളം ലക്ഷ്യം"
                             />
                           </div>
@@ -1201,7 +1202,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 learningObjectivesMl: newMl
                               });
                             }}
-                            className="p-1 text-slate-400 hover:text-rose-600 transition-colors"
+                            className="p-1 text-[#4A5954] hover:text-[#9B3B22] transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1218,17 +1219,17 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   {(reviewLesson.subject === 'English' || (reviewLesson.readingSections && reviewLesson.readingSections.length > 0)) ? (
                     <>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-[#A59CB5]">
+                        <span className="text-xs text-[#C5C9C3]">
                           Edit ordered reading sections ({reviewLesson.lessonType === 'Poem' ? 'complete stanzas with line breaks' : 'one paragraph per reading section'}).
                         </span>
                       </div>
 
                       <div className="space-y-3">
                         {(reviewLesson.readingSections || []).map((sec, sIdx) => (
-                          <div key={sec.id || sIdx} className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2.5 text-slate-900">
+                          <div key={sec.id || sIdx} className="p-4 surface-paper rounded-2xl border border-[#CFC6B0] space-y-2.5 text-[#172D2A]">
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2 flex-1">
-                                <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-black">
+                                <span className="px-2.5 py-0.5 rounded-full bg-[#172D2A] text-[#EBCB78] text-xs font-bold">
                                   #{sIdx + 1}
                                 </span>
                                 <select
@@ -1238,7 +1239,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                     next[sIdx] = { ...next[sIdx], sectionType: e.target.value as 'paragraph' | 'stanza' };
                                     setReviewLesson({ ...reviewLesson, readingSections: next });
                                   }}
-                                  className="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1"
+                                  className="text-xs font-bold bg-[#EAE2CC] border border-[#CFC6B0] text-[#172D2A] rounded-lg px-2 py-1"
                                 >
                                   <option value="paragraph">Paragraph</option>
                                   <option value="stanza">Stanza</option>
@@ -1252,7 +1253,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                     setReviewLesson({ ...reviewLesson, readingSections: next });
                                   }}
                                   placeholder={`Section ${sIdx + 1} label (optional)`}
-                                  className="font-bold text-xs text-navy-900 border-b border-slate-200 focus:border-kerala-blue focus:outline-none flex-1 pb-0.5"
+                                  className="font-bold text-xs sm:text-sm bg-transparent text-[#172D2A] border-b border-[#CFC6B0] focus:border-[#172D2A] focus:outline-none flex-1 pb-0.5"
                                 />
                               </div>
 
@@ -1265,7 +1266,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                       .map((item, idx) => ({ ...item, order: idx + 1 }));
                                     setReviewLesson({ ...reviewLesson, readingSections: next });
                                   }}
-                                  className="text-slate-400 hover:text-rose-600 cursor-pointer p-1"
+                                  className="text-[#4A5954] hover:text-[#9B3B22] cursor-pointer p-1"
                                   title="Remove section"
                                 >
                                   <Trash2 className="w-4 h-4" />
@@ -1281,7 +1282,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 next[sIdx] = { ...next[sIdx], text: e.target.value };
                                 setReviewLesson({ ...reviewLesson, readingSections: next });
                               }}
-                              className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 leading-relaxed focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                              className="w-full p-2.5 rounded-xl border border-[#CFC6B0] bg-[#EAE2CC] text-sm font-reading text-[#172D2A] leading-relaxed focus:ring-2 focus:ring-[#172D2A] focus:outline-none"
                             />
                           </div>
                         ))}
@@ -1304,7 +1305,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                             readingSections: [...current, newSec]
                           });
                         }}
-                        className="w-full py-2.5 border-2 border-dashed border-[#2E263B] rounded-2xl text-xs font-bold text-[#EDE5F7] hover:border-cyan-400 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-2.5 border-2 border-dashed border-[#31544C] rounded-xl text-xs font-bold text-[#F4EEDC] hover:border-[#9BC9AE] hover:text-[#9BC9AE] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Plus className="w-4 h-4" /> Add Reading Section
                       </button>
@@ -1312,14 +1313,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   ) : (
                     <>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-[#A59CB5]">
+                        <span className="text-xs text-[#C5C9C3]">
                           Edit story sections and slides directly.
                         </span>
                       </div>
 
                       <div className="space-y-4">
                         {(reviewLesson.slides || []).map((slide, sIdx) => (
-                          <div key={slide.id || sIdx} className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3 text-slate-900">
+                          <div key={slide.id || sIdx} className="p-4 surface-paper rounded-2xl border border-[#CFC6B0] space-y-3 text-[#172D2A]">
                             <div className="flex items-center justify-between gap-2">
                               <input
                                 type="text"
@@ -1330,7 +1331,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                   setReviewLesson({ ...reviewLesson, slides: nextSlides });
                                 }}
                                 placeholder={`Section ${sIdx + 1} Title`}
-                                className="font-bold text-sm text-navy-900 border-b border-slate-200 focus:border-kerala-blue focus:outline-none flex-1 pb-1"
+                                className="font-bold text-sm bg-transparent text-[#172D2A] border-b border-[#CFC6B0] focus:border-[#172D2A] focus:outline-none flex-1 pb-1"
                               />
                               {(reviewLesson.slides || []).length > 1 && (
                                 <button
@@ -1339,7 +1340,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                     const nextSlides = (reviewLesson.slides || []).filter((_, i) => i !== sIdx);
                                     setReviewLesson({ ...reviewLesson, slides: nextSlides });
                                   }}
-                                  className="text-slate-400 hover:text-rose-600 cursor-pointer p-1"
+                                  className="text-[#4A5954] hover:text-[#9B3B22] cursor-pointer p-1"
                                   title="Remove this section"
                                 >
                                   <Trash2 className="w-4 h-4" />
@@ -1355,7 +1356,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 nextSlides[sIdx] = { ...nextSlides[sIdx], contentEn: e.target.value };
                                 setReviewLesson({ ...reviewLesson, slides: nextSlides });
                               }}
-                              className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-800 leading-relaxed focus:ring-2 focus:ring-kerala-blue focus:outline-none"
+                              className="w-full p-3 rounded-xl border border-[#CFC6B0] bg-[#EAE2CC] text-sm text-[#172D2A] leading-relaxed focus:ring-2 focus:ring-[#172D2A] focus:outline-none"
                             />
                           </div>
                         ))}
@@ -1379,7 +1380,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                             slides: [...(reviewLesson.slides || []), newSlide]
                           });
                         }}
-                        className="w-full py-2.5 border-2 border-dashed border-[#2E263B] rounded-2xl text-xs font-bold text-[#EDE5F7] hover:border-cyan-400 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-2.5 border-2 border-dashed border-[#31544C] rounded-xl text-xs font-bold text-[#F4EEDC] hover:border-[#9BC9AE] hover:text-[#9BC9AE] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Plus className="w-4 h-4" /> Add Slide Section
                       </button>
@@ -1392,14 +1393,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               {reviewTab === 'concepts' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-[#C5C9C3]">
                       Bilingual concept explanations tailored for Kerala school students
                     </span>
                     {aiStatus.aiAvailable && (
                       <button
                         onClick={() => handleRegenerate('concepts')}
                         disabled={regeneratingSection === 'concepts'}
-                        className="text-xs text-kerala-blue font-semibold flex items-center gap-1.5 hover:underline disabled:opacity-50"
+                        className="text-xs text-[#EBCB78] font-bold flex items-center gap-1.5 hover:underline disabled:opacity-50 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${regeneratingSection === 'concepts' ? 'animate-spin' : ''}`} />
                         Regenerate Concepts (Local Engine)
@@ -1409,13 +1410,13 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                   <div className="space-y-3">
                     {(reviewLesson.concepts || []).map((concept, idx) => (
-                      <div key={concept.id || idx} className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+                      <div key={concept.id || idx} className="p-4 rounded-2xl surface-paper border border-[#CFC6B0] text-[#172D2A] space-y-2.5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-kerala-blue">Concept {idx + 1}</span>
+                            <span className="text-xs font-bold text-[#172D2A]">Concept {idx + 1}</span>
                             {concept.sourcePage ? (
-                              <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-semibold border border-blue-200 flex items-center gap-1">
-                                <BookOpen className="w-3 h-3 text-kerala-blue" />
+                              <span className="px-2 py-0.5 rounded-md bg-[#E2F1E8] text-[#172D2A] text-xs font-semibold border border-[#9BC9AE] flex items-center gap-1">
+                                <BookOpen className="w-3 h-3 text-[#203B35]" />
                                 <span>Page {concept.sourcePage}</span>
                               </span>
                             ) : null}
@@ -1425,7 +1426,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               const newConcepts = (reviewLesson.concepts || []).filter((_, i) => i !== idx);
                               setReviewLesson({ ...reviewLesson, concepts: newConcepts });
                             }}
-                            className="text-slate-400 hover:text-rose-600"
+                            className="text-[#4A5954] hover:text-[#9B3B22] cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1441,7 +1442,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               setReviewLesson({ ...reviewLesson, concepts: list });
                             }}
                             placeholder="Title in English"
-                            className="p-2 rounded-lg border border-slate-200 text-xs font-bold text-navy-900"
+                            className="p-2 rounded-lg border border-[#CFC6B0] bg-[#EAE2CC] text-xs font-bold text-[#172D2A]"
                           />
                           <input
                             type="text"
@@ -1452,7 +1453,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               setReviewLesson({ ...reviewLesson, concepts: list });
                             }}
                             placeholder="തലക്കെട്ട് (മലയാളം)"
-                            className="p-2 rounded-lg border border-slate-200 text-xs font-malayalam font-bold text-navy-900"
+                            className="p-2 rounded-lg border border-[#CFC6B0] bg-[#EAE2CC] text-xs font-malayalam font-bold text-[#172D2A]"
                           />
                         </div>
 
@@ -1466,7 +1467,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               setReviewLesson({ ...reviewLesson, concepts: list });
                             }}
                             placeholder="Explanation in English"
-                            className="p-2 rounded-lg border border-slate-200 text-xs text-slate-700"
+                            className="p-2 rounded-lg border border-[#CFC6B0] bg-[#EAE2CC] text-xs text-[#172D2A]"
                           />
                           <textarea
                             rows={2}
@@ -1477,18 +1478,18 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               setReviewLesson({ ...reviewLesson, concepts: list });
                             }}
                             placeholder="വിശദീകരണം (മലയാളം)"
-                            className="p-2 rounded-lg border border-slate-200 text-xs font-malayalam text-slate-700"
+                            className="p-2 rounded-lg border border-[#CFC6B0] bg-[#EAE2CC] text-xs font-malayalam text-[#172D2A]"
                           />
                         </div>
 
                         {/* Grounded Evidence Snippet / Quote */}
-                        <div className="p-2.5 bg-amber-50/70 rounded-xl border border-amber-200/80 text-xs text-amber-950 space-y-1">
-                          <div className="flex items-center justify-between font-semibold text-amber-900 text-[11px]">
+                        <div className="p-2.5 bg-[#FDF4D9] rounded-xl border border-[#EBCB78] text-xs text-[#172D2A] space-y-1">
+                          <div className="flex items-center justify-between font-semibold text-[#172D2A] text-xs">
                             <span className="flex items-center gap-1">
-                              <FileText className="w-3 h-3 text-amber-700" /> Textbook Evidence Snippet:
+                              <FileText className="w-3 h-3 text-[#8A6914]" /> Textbook Evidence Snippet:
                             </span>
                             {concept.sourcePage && (
-                              <span className="text-[10px] text-amber-700 font-medium">Verified from Page {concept.sourcePage}</span>
+                              <span className="text-xs text-[#4A5954] font-medium">Verified from Page {concept.sourcePage}</span>
                             )}
                           </div>
                           <textarea
@@ -1500,12 +1501,12 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               setReviewLesson({ ...reviewLesson, concepts: list });
                             }}
                             placeholder="Exact supporting quote or sentence from the textbook..."
-                            className="w-full bg-white p-2 rounded-lg border border-amber-200 text-xs text-slate-800 italic focus:outline-none focus:ring-1 focus:ring-amber-500"
+                            className="w-full bg-[#F4EEDC] p-2 rounded-lg border border-[#CFC6B0] text-xs text-[#172D2A] italic focus:outline-none focus:ring-1 focus:ring-[#172D2A]"
                           />
                         </div>
 
-                        <div className="p-2 bg-slate-50 rounded-xl text-xs text-slate-600 flex items-start gap-2">
-                          <span className="font-bold text-navy-900 shrink-0">Kerala Context:</span>
+                        <div className="p-2 bg-[#EAE2CC] rounded-xl text-xs text-[#172D2A] flex items-start gap-2">
+                          <span className="font-bold text-[#172D2A] shrink-0">Kerala Context:</span>
                           <input
                             type="text"
                             value={concept.realLifeExampleEn}
@@ -1515,7 +1516,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               setReviewLesson({ ...reviewLesson, concepts: list });
                             }}
                             placeholder="Real life example from Kerala surroundings"
-                            className="w-full bg-transparent border-b border-transparent hover:border-slate-300 focus:outline-none text-xs"
+                            className="w-full bg-transparent border-b border-transparent hover:border-[#CFC6B0] focus:outline-none text-xs text-[#172D2A]"
                           />
                         </div>
                       </div>
@@ -1538,7 +1539,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                           concepts: [...(reviewLesson.concepts || []), newC]
                         });
                       }}
-                      className="w-full py-2.5 border-2 border-dashed border-slate-200 rounded-2xl text-xs font-bold text-slate-600 hover:text-navy-900 hover:border-kerala-blue/50 flex items-center justify-center gap-1.5 transition-all"
+                      className="w-full py-2.5 border-2 border-dashed border-[#31544C] rounded-xl text-xs font-bold text-[#F4EEDC] hover:text-[#9BC9AE] hover:border-[#9BC9AE] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Concept
                     </button>
@@ -1550,14 +1551,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               {reviewTab === 'vocabulary' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-[#C5C9C3]">
                       Bilingual glossary terms for language & subject reinforcement
                     </span>
                     {aiStatus.aiAvailable && (
                       <button
                         onClick={() => handleRegenerate('vocabulary')}
                         disabled={regeneratingSection === 'vocabulary'}
-                        className="text-xs text-kerala-blue font-semibold flex items-center gap-1.5 hover:underline disabled:opacity-50"
+                        className="text-xs text-[#EBCB78] font-bold flex items-center gap-1.5 hover:underline disabled:opacity-50 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${regeneratingSection === 'vocabulary' ? 'animate-spin' : ''}`} />
                         Regenerate Glossary (Local Engine)
@@ -1567,9 +1568,9 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {(reviewLesson.vocabulary || []).map((voc, idx) => (
-                      <div key={voc.id || idx} className="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 text-xs text-slate-900">
+                      <div key={voc.id || idx} className="p-3.5 surface-paper rounded-2xl border border-[#CFC6B0] space-y-2 text-xs text-[#172D2A]">
                         <div className="flex items-start justify-between gap-2">
-                          <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-300 p-1 shrink-0">
+                          <div className="w-12 h-12 rounded-xl bg-[#172D2A] border border-[#31544C] p-1 shrink-0">
                             <VocabularyIllustration2D
                               visualKey={voc.suggestedVisual || voc.word}
                               word={voc.word}
@@ -1586,13 +1587,13 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                   list[idx] = { ...list[idx], word: e.target.value };
                                   setReviewLesson({ ...reviewLesson, vocabulary: list });
                                 }}
-                                className="font-bold text-sm text-navy-900 border-b border-transparent hover:border-slate-300 focus:outline-none w-full"
+                                className="font-bold text-sm bg-transparent text-[#172D2A] border-b border-transparent hover:border-[#CFC6B0] focus:outline-none w-full"
                                 placeholder="Word / പദം"
                               />
                               <button
                                 type="button"
                                 onClick={() => pronounceWord(voc.word)}
-                                className="p-1 rounded-lg bg-cyan-100 hover:bg-cyan-200 text-cyan-800 transition-colors cursor-pointer shrink-0"
+                                className="p-1.5 rounded-lg bg-[#172D2A] hover:bg-[#203B35] text-[#9BC9AE] transition-colors cursor-pointer shrink-0"
                                 title="Listen to pronunciation"
                               >
                                 <Volume2 className="w-3.5 h-3.5" />
@@ -1605,7 +1606,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 list[idx] = { ...list[idx], suggestedVisual: e.target.value };
                                 setReviewLesson({ ...reviewLesson, vocabulary: list });
                               }}
-                              className="mt-1 text-[10px] text-slate-600 bg-slate-100 rounded px-1.5 py-0.5 border border-slate-200"
+                              className="mt-1 text-xs text-[#172D2A] bg-[#EAE2CC] rounded px-1.5 py-0.5 border border-[#CFC6B0]"
                             >
                               <option value="">Auto Illustration</option>
                               <option value="aroma">Aroma (Soup Steam)</option>
@@ -1652,7 +1653,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               const list = (reviewLesson.vocabulary || []).filter((_, i) => i !== idx);
                               setReviewLesson({ ...reviewLesson, vocabulary: list });
                             }}
-                            className="text-slate-400 hover:text-rose-600 cursor-pointer shrink-0"
+                            className="text-[#4A5954] hover:text-[#9B3B22] cursor-pointer shrink-0"
                             title="Remove vocabulary word"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1661,17 +1662,17 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                         {/* Syllable Breakdown */}
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] text-slate-500 font-medium">Syllables:</span>
+                          <span className="text-xs text-[#4A5954] font-medium">Syllables:</span>
                           {syllabifyWord(voc.word).map((syl, sIdx) => (
-                            <span key={sIdx} className="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 text-[10px] font-bold">
+                            <span key={sIdx} className="px-2 py-0.5 rounded bg-[#EFEAF9] text-[#172D2A] border border-[#C9BCEB] text-xs font-bold">
                               {syl}
                             </span>
                           ))}
                         </div>
 
-                        <div className="space-y-1">
+                        <div className="space-y-1.5">
                           <div>
-                            <span className="text-[11px] text-slate-400 block">Meaning:</span>
+                            <span className="text-xs text-[#4A5954] block">Meaning:</span>
                             <input
                               type="text"
                               value={voc.meaningEn}
@@ -1680,11 +1681,11 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 list[idx] = { ...list[idx], meaningEn: e.target.value };
                                 setReviewLesson({ ...reviewLesson, vocabulary: list });
                               }}
-                              className="w-full text-slate-800 font-medium border-b border-slate-200 focus:border-kerala-blue focus:outline-none py-0.5"
+                              className="w-full bg-transparent text-[#172D2A] font-medium border-b border-[#CFC6B0] focus:border-[#172D2A] focus:outline-none py-0.5"
                             />
                           </div>
                           <div>
-                            <span className="text-[11px] text-slate-400 block">മലയാളം അർത്ഥം (Optional):</span>
+                            <span className="text-xs text-[#4A5954] block">മലയാളം അർത്ഥം (Optional):</span>
                             <input
                               type="text"
                               value={voc.meaningMl}
@@ -1693,7 +1694,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 list[idx] = { ...list[idx], meaningMl: e.target.value };
                                 setReviewLesson({ ...reviewLesson, vocabulary: list });
                               }}
-                              className="w-full font-malayalam text-slate-700 border-b border-slate-200 focus:border-kerala-blue focus:outline-none py-0.5"
+                              className="w-full bg-transparent font-malayalam text-[#172D2A] border-b border-[#CFC6B0] focus:border-[#172D2A] focus:outline-none py-0.5"
                             />
                           </div>
                         </div>
@@ -1717,7 +1718,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                         vocabulary: [...(reviewLesson.vocabulary || []), newV]
                       });
                     }}
-                    className="w-full py-2.5 border-2 border-dashed border-[#2E263B] rounded-2xl text-xs font-bold text-[#EDE5F7] hover:border-cyan-400 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="w-full py-2.5 border-2 border-dashed border-[#31544C] rounded-xl text-xs font-bold text-[#F4EEDC] hover:border-[#9BC9AE] hover:text-[#9BC9AE] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Plus className="w-4 h-4" /> Add Vocabulary Word
                   </button>
@@ -1728,14 +1729,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               {reviewTab === 'activities' && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-slate-500">
-                      DRISHTI interactive smartboard manipulatives linked to this chapter
+                    <span className="text-xs text-[#C5C9C3]">
+                      VAAYANA interactive smartboard manipulatives linked to this chapter
                     </span>
                     {aiStatus.aiAvailable && (
                       <button
                         onClick={() => handleRegenerate('activities')}
                         disabled={regeneratingSection === 'activities'}
-                        className="text-xs text-kerala-blue font-semibold flex items-center gap-1.5 hover:underline disabled:opacity-50"
+                        className="text-xs text-[#EBCB78] font-bold flex items-center gap-1.5 hover:underline disabled:opacity-50 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${regeneratingSection === 'activities' ? 'animate-spin' : ''}`} />
                         Redetect Activities (Local Engine)
@@ -1744,20 +1745,20 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                   </div>
 
                   {/* Activity Selection or Display */}
-                  <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                    <span className="text-xs font-bold text-navy-900 block">
+                  <div className="p-4 bg-[#203B35] rounded-2xl border border-[#31544C] space-y-3">
+                    <span className="text-xs font-bold text-[#F4EEDC] block">
                       Assigned Interactive Manipulative:
                     </span>
 
                     {reviewLesson.activities && reviewLesson.activities.length > 0 ? (
                       reviewLesson.activities.map((act, idx) => (
-                        <div key={idx} className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-2">
-                          <div className="flex items-center justify-between">
+                        <div key={idx} className="p-3.5 surface-paper rounded-xl border border-[#CFC6B0] text-[#172D2A] space-y-2">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
                             <div className="flex items-center gap-2">
-                              <span className="px-2.5 py-1 rounded-lg bg-blue-100 text-kerala-blue font-bold text-xs uppercase">
+                              <span className="px-2.5 py-1 rounded-lg bg-[#172D2A] text-[#9BC9AE] font-bold text-xs uppercase">
                                 {act.activityType?.replace('_', ' ')}
                               </span>
-                              <span className="font-bold text-navy-900 text-sm">{act.titleEn}</span>
+                              <span className="font-bold text-[#172D2A] text-sm">{act.titleEn}</span>
                             </div>
 
                             <select
@@ -1768,7 +1769,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                 list[idx].activityModule = e.target.value;
                                 setReviewLesson({ ...reviewLesson, activities: list });
                               }}
-                              className="text-xs p-1.5 rounded-lg border border-slate-200 bg-white"
+                              className="text-xs p-1.5 rounded-lg border border-[#CFC6B0] bg-[#EAE2CC] text-[#172D2A]"
                             >
                               <option value="fraction_playground">Fraction Playground (ഗണിതം)</option>
                               <option value="multiplication_visualizer">Multiplication Visualizer (ഗുണനം)</option>
@@ -1778,13 +1779,13 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                             </select>
                           </div>
 
-                          <p className="text-xs text-slate-600">{act.instructionEn}</p>
-                          <p className="text-xs font-malayalam text-slate-500">{act.instructionMl}</p>
+                          <p className="text-xs text-[#4A5954]">{act.instructionEn}</p>
+                          <p className="text-xs font-malayalam text-[#4A5954]">{act.instructionMl}</p>
                         </div>
                       ))
                     ) : (
-                      <div className="p-4 bg-white rounded-xl border border-slate-200 text-center">
-                        <p className="text-xs text-slate-500 mb-2">No specialized manipulative attached yet.</p>
+                      <div className="p-4 surface-paper rounded-xl border border-[#CFC6B0] text-center">
+                        <p className="text-xs text-[#4A5954] mb-2">No specialized manipulative attached yet.</p>
                         <button
                           onClick={() => {
                             setReviewLesson({
@@ -1802,7 +1803,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               ]
                             });
                           }}
-                          className="px-4 py-2 bg-navy-900 text-white rounded-xl text-xs font-bold"
+                          className="px-4 py-2 bg-[#172D2A] hover:bg-[#203B35] text-[#F4EEDC] rounded-xl text-xs font-bold cursor-pointer"
                         >
                           Attach Manipulative
                         </button>
@@ -1816,14 +1817,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               {reviewTab === 'quiz' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-[#C5C9C3]">
                       Formative assessment questions with bilingual feedback
                     </span>
                     {aiStatus.aiAvailable && (
                       <button
                         onClick={() => handleRegenerate('quiz')}
                         disabled={regeneratingSection === 'quiz'}
-                        className="text-xs text-kerala-blue font-semibold flex items-center gap-1.5 hover:underline disabled:opacity-50"
+                        className="text-xs text-[#EBCB78] font-bold flex items-center gap-1.5 hover:underline disabled:opacity-50 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${regeneratingSection === 'quiz' ? 'animate-spin' : ''}`} />
                         Regenerate Quiz (Local Engine)
@@ -1833,15 +1834,15 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
                   <div className="space-y-3">
                     {(reviewLesson.quiz || []).map((q, idx) => (
-                      <div key={q.id || idx} className="p-3.5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 text-xs">
+                      <div key={q.id || idx} className="p-4 surface-paper rounded-2xl border border-[#CFC6B0] text-[#172D2A] space-y-2.5 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-navy-900">Question {idx + 1}</span>
+                          <span className="font-bold text-[#172D2A]">Question {idx + 1}</span>
                           <button
                             onClick={() => {
                               const list = (reviewLesson.quiz || []).filter((_, i) => i !== idx);
                               setReviewLesson({ ...reviewLesson, quiz: list });
                             }}
-                            className="text-slate-400 hover:text-rose-600"
+                            className="text-[#4A5954] hover:text-[#9B3B22] cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1855,7 +1856,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                             list[idx].questionEn = e.target.value;
                             setReviewLesson({ ...reviewLesson, quiz: list });
                           }}
-                          className="w-full p-2 rounded-lg border border-slate-200 font-semibold text-navy-900"
+                          className="w-full p-2 rounded-lg border border-[#CFC6B0] bg-[#EAE2CC] font-semibold text-[#172D2A]"
                           placeholder="Question in English"
                         />
                         <input
@@ -1866,13 +1867,13 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                             list[idx].questionMl = e.target.value;
                             setReviewLesson({ ...reviewLesson, quiz: list });
                           }}
-                          className="w-full p-2 rounded-lg border border-slate-200 font-malayalam font-semibold text-navy-900"
+                          className="w-full p-2 rounded-lg border border-[#CFC6B0] bg-[#EAE2CC] font-malayalam font-semibold text-[#172D2A]"
                           placeholder="ചോദ്യം (മലയാളം)"
                         />
 
                         {/* Options */}
                         <div className="space-y-1.5 pt-1">
-                          <span className="text-[11px] font-bold text-slate-500 block">
+                          <span className="text-xs font-bold text-[#4A5954] block">
                             Options (Select correct index):
                           </span>
                           {q.optionsEn.map((opt, oIdx) => (
@@ -1886,7 +1887,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                   list[idx].correctIndex = oIdx;
                                   setReviewLesson({ ...reviewLesson, quiz: list });
                                 }}
-                                className="text-kerala-blue"
+                                className="accent-[#172D2A]"
                               />
                               <input
                                 type="text"
@@ -1896,14 +1897,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                                   list[idx].optionsEn[oIdx] = e.target.value;
                                   setReviewLesson({ ...reviewLesson, quiz: list });
                                 }}
-                                className="flex-1 p-1.5 rounded-lg border border-slate-200 text-xs"
+                                className="flex-1 p-1.5 rounded-lg border border-[#CFC6B0] bg-[#EAE2CC] text-xs text-[#172D2A]"
                               />
                             </div>
                           ))}
                         </div>
 
-                        <div className="p-2 bg-slate-50 rounded-xl text-slate-600">
-                          <span className="font-bold text-[11px] text-navy-800 block mb-0.5">Explanation:</span>
+                        <div className="p-2.5 bg-[#EAE2CC] rounded-xl text-[#172D2A]">
+                          <span className="font-bold text-xs text-[#172D2A] block mb-0.5">Explanation:</span>
                           <input
                             type="text"
                             value={q.explanationEn}
@@ -1912,7 +1913,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                               list[idx].explanationEn = e.target.value;
                               setReviewLesson({ ...reviewLesson, quiz: list });
                             }}
-                            className="w-full bg-transparent border-b border-transparent hover:border-slate-300 focus:outline-none text-xs"
+                            className="w-full bg-transparent border-b border-transparent hover:border-[#CFC6B0] focus:outline-none text-xs text-[#172D2A]"
                           />
                         </div>
                       </div>
@@ -1936,7 +1937,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                           quiz: [...(reviewLesson.quiz || []), newQ]
                         });
                       }}
-                      className="w-full py-2.5 border-2 border-dashed border-slate-200 rounded-2xl text-xs font-bold text-slate-600 hover:text-navy-900 hover:border-kerala-blue/50 flex items-center justify-center gap-1.5 transition-all"
+                      className="w-full py-2.5 border-2 border-dashed border-[#31544C] rounded-xl text-xs font-bold text-[#F4EEDC] hover:text-[#9BC9AE] hover:border-[#9BC9AE] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Question
                     </button>
@@ -1950,13 +1951,13 @@ export const UploadModal: React.FC<UploadModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4.5 border-t border-[#2E263B] bg-[#0F0C18] flex items-center justify-between text-[#EDE5F7]">
+        <div className="px-6 py-4 border-t border-[#31544C] bg-[#172D2A] flex items-center justify-between text-[#F4EEDC]">
           {modalMode === 'input' ? (
             <>
               <button
                 onClick={onClose}
                 disabled={isLoading}
-                className="px-4 py-2 text-sm font-bold text-[#A59CB5] hover:text-[#EDE5F7]"
+                className="px-4 py-2 text-sm font-bold text-[#C5C9C3] hover:text-[#F4EEDC] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1966,7 +1967,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                 <button
                   onClick={() => handleGenerate(true)}
                   disabled={isLoading || !chapterTitle.trim()}
-                  className="px-4 py-2.5 rounded-xl border border-[#2E263B] hover:bg-[#1D1A24] text-[#EDE5F7] font-bold text-xs transition-all"
+                  className="px-4 py-2.5 rounded-xl border border-[#31544C] bg-[#203B35] hover:bg-[#2B323B] text-[#F4EEDC] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
                   Create SCERT Template
                 </button>
@@ -1975,9 +1976,9 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                 <button
                   onClick={() => handleGenerate(false)}
                   disabled={isLoading || !chapterTitle.trim()}
-                  className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#563580] hover:bg-[#683FA7] disabled:opacity-40 text-white font-black text-sm shadow-md transition-all"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] disabled:opacity-40 text-[#172D2A] font-bold text-sm transition-colors cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-white" />
+                  <Sparkles className="w-4 h-4 text-[#172D2A]" />
                   <span>
                     {language === 'ml' ? 'പാഠം തയ്യാറാക്കുക (Offline)' : 'Generate Lesson (Offline)'}
                   </span>
@@ -1988,7 +1989,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
             <>
               <button
                 onClick={() => (editingLesson ? onClose() : setModalMode('input'))}
-                className="px-4 py-2 text-xs font-bold text-[#A59CB5] hover:text-[#EDE5F7] cursor-pointer"
+                className="px-4 py-2 text-xs sm:text-sm font-bold text-[#C5C9C3] hover:text-[#F4EEDC] cursor-pointer"
               >
                 {editingLesson ? 'Cancel Edit' : 'Back to Source'}
               </button>
@@ -1996,25 +1997,25 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => handleSaveLesson(false, false)}
-                  className="px-4 py-2.5 rounded-xl bg-[#1D1A24] border border-[#2E263B] hover:bg-[#282136] text-[#EDE5F7] font-bold text-xs transition-all shadow-sm"
+                  className="px-4 py-2.5 rounded-xl bg-[#20252C] border border-[#3D4652] hover:bg-[#2B323B] text-[#F4EEDC] font-bold text-xs transition-colors cursor-pointer"
                 >
                   {language === 'ml' ? 'കരടായി സൂക്ഷിക്കുക' : 'Save as Draft'}
                 </button>
 
                 <button
                   onClick={() => handleSaveLesson(false, true)}
-                  className="px-4 py-2.5 rounded-xl bg-[#1D1A24] hover:bg-[#282136] text-[#72D6B0] border border-[#72D6B0]/40 font-black text-xs transition-all shadow-sm flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-xl bg-[#203B35] hover:bg-[#284A42] text-[#9BC9AE] border border-[#9BC9AE]/40 font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#72D6B0]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#9BC9AE]" />
                   <span>{language === 'ml' ? 'ക്ലാസ്സിന് അംഗീകരിക്കുക' : 'Approve for Classroom'}</span>
                 </button>
 
                 <button
                   onClick={() => handleSaveLesson(true, true)}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#563580] hover:bg-[#683FA7] text-white font-black text-xs sm:text-sm shadow-md transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#EBCB78] hover:bg-[#E0BE64] text-[#172D2A] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
                   <span>{language === 'ml' ? 'അംഗീകരിച്ച് ക്ലാസ്സ് തുറക്കുക' : 'Approve & Launch Classroom'}</span>
-                  <ArrowRight className="w-4 h-4 text-white" />
+                  <ArrowRight className="w-4 h-4 text-[#172D2A]" />
                 </button>
               </div>
             </>
