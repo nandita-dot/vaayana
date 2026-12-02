@@ -13,11 +13,13 @@
     "frontend:dev": "npm --prefix frontend run dev",
     "frontend:build": "npm --prefix frontend run build",
     "backend:build": "python backend/build_backend.py",
+    "tts:stage": "node scripts/stage-piper-tts.mjs",
+    "tts:stage:linux": "node scripts/stage-piper-tts.mjs --platform=linux",
     "desktop:dev": "electron .",
-    "desktop:build": "npm run frontend:build && npm run backend:build && electron-builder --win",
-    "desktop:package:linux": "npm run frontend:build && python backend/build_backend.py && electron-builder --linux AppImage --x64",
+    "desktop:build": "npm run tts:stage && npm run frontend:build && npm run backend:build && electron-builder --win",
+    "desktop:package:linux": "npm run tts:stage:linux && npm run frontend:build && python backend/build_backend.py && electron-builder --linux AppImage deb --x64",
     "pack:win": "electron-builder --win",
-    "pack:linux": "electron-builder --linux AppImage --x64",
+    "pack:linux": "electron-builder --linux AppImage deb --x64",
     "pack:all": "electron-builder -wl"
   },
   "devDependencies": {
@@ -52,6 +54,15 @@
           "from": "electron/bin/vaayana-backend",
           "to": "bin/vaayana-backend",
           "filter": [
+            "**/*"
+          ]
+        },
+        {
+          "from": "electron/bin/piper",
+          "to": "bin/piper",
+          "filter": [
+            "!**/*.so",
+            "!**/*.so.*",
             "**/*"
           ]
         }
@@ -97,6 +108,19 @@
             "!**/*.dll",
             "**/*"
           ]
+        },
+        {
+          "from": "electron/bin/piper",
+          "to": "bin/piper",
+          "filter": [
+            "!**/*.exe",
+            "!**/*.dll",
+            "**/*"
+          ]
+        },
+        {
+          "from": "THIRD_PARTY_LICENSES.txt",
+          "to": "THIRD_PARTY_LICENSES.txt"
         }
       ]
     },

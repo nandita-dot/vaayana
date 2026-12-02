@@ -59,6 +59,20 @@ jobs:
           npm install
           npm --prefix frontend install
 
+      - name: Stage & verify offline Piper TTS runtime
+        run: |
+          node scripts/stage-piper-tts.mjs --platform=linux
+          test -x electron/bin/piper/piper
+          test -f electron/bin/piper/libpiper_phonemize.so.1
+          test -f electron/bin/piper/libonnxruntime.so.1.14.1
+          test -f electron/bin/piper/libespeak-ng.so.1
+          test -f electron/bin/piper/espeak-ng-data/phontab
+          test -f electron/bin/piper/voices/en_US-amy-low.onnx
+          test -f electron/bin/piper/voices/ml_IN-meera-medium.onnx
+          test -f electron/bin/piper/THIRD_PARTY_LICENSES.txt
+          test -f electron/bin/piper/licenses/espeak-ng-COPYING.txt
+          echo "Linux Piper TTS runtime, voices, and license notices verified!"
+
       - name: Build React frontend
         run: |
           npm run frontend:build

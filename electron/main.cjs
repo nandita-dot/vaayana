@@ -12,6 +12,7 @@ const fs = require('fs');
 const http = require('http');
 const backendManager = require('./backend-manager.cjs');
 const updaterManager = require('./updater-manager.cjs');
+const ttsManager = require('./tts-manager.cjs');
 
 // Enable native Wayland fractional DPI & clean X11 fallback on Ubuntu/Linux desktops
 if (process.platform === 'linux' && !app.commandLine.hasSwitch('ozone-platform')) {
@@ -399,6 +400,12 @@ ipcMain.handle('app:get-backend-status', async () => {
   };
 });
 
+ipcMain.handle('tts:get-status', () => ttsManager.getStatus());
+ipcMain.handle('tts:synthesize', async (_event, payload) => {
+  const { text, lang } = payload || {};
+  return ttsManager.synthesize(text, lang);
+});
+
 // ============================================================================
 // 3. APPLICATION LIFECYCLE
 // ============================================================================
@@ -412,6 +419,7 @@ app.whenReady().then(async () => {
 
 app.on('window-all-closed', () => {
   updaterManager.destroy();
+  ttsManager.stop();
   backendManager.stop();
   if (process.platform !== 'darwin') {
     app.quit();
@@ -420,5 +428,6 @@ app.on('window-all-closed', () => {
 
 app.on('before-quit', () => {
   updaterManager.destroy();
+  ttsManager.stop();
   backendManager.stop();
 });

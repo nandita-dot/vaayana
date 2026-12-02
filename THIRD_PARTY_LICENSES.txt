@@ -1,0 +1,123 @@
+VAAYANA — Third-Party Software & Voice Model License Notices
+=============================================================
+
+VAAYANA desktop packages bundle the offline Piper TTS engine and voice models
+under resources/bin/piper/ to deliver 100% offline English and Malayalam speech
+synthesis without internet access or host system packages.
+
+Per Section 4 of the VAAYANA Software Licence (see LICENSE), third-party
+components remain governed exclusively by their respective licences, and nothing
+in the VAAYANA Software Licence restricts recipients' rights under any bundled
+open-source licence (including GNU GPLv3). VAAYANA executes Piper strictly as
+an independent external subprocess communicating over stdin/stdout and WAV files.
+
+-------------------------------------------------------------------------------
+1. Piper TTS Engine (piper)
+-------------------------------------------------------------------------------
+Component : rhasspy/piper (v2023.11.14-2)
+Files     : piper, piper.exe
+Source    : https://github.com/rhasspy/piper
+Licence   : MIT License
+Copyright : Copyright (c) 2022 Michael Hansen
+Bundled   : resources/bin/piper/licenses/piper-LICENSE.md
+
+-------------------------------------------------------------------------------
+2. Piper Phonemizer (piper_phonemize / libpiper_phonemize)
+-------------------------------------------------------------------------------
+Component : rhasspy/piper-phonemize
+Files     : piper_phonemize, libpiper_phonemize.so.1.2.0 (and symlinks),
+            piper_phonemize.dll
+Source    : https://github.com/rhasspy/piper-phonemize
+Licence   : MIT License (wrapper library; links against eSpeak NG under GPL-3.0)
+
+-------------------------------------------------------------------------------
+3. Microsoft ONNX Runtime
+-------------------------------------------------------------------------------
+Component : microsoft/onnxruntime (v1.14.1)
+Files     : libonnxruntime.so.1.14.1 (and symlink), onnxruntime.dll,
+            onnxruntime_providers_shared.dll
+Source    : https://github.com/microsoft/onnxruntime/tree/v1.14.1
+Licence   : MIT License
+Copyright : Copyright (c) Microsoft Corporation
+Bundled   : resources/bin/piper/licenses/onnxruntime-LICENSE.txt
+
+-------------------------------------------------------------------------------
+4. libtashkeel ONNX Model (bundled inside upstream Piper archive)
+-------------------------------------------------------------------------------
+Component : mush42/libtashkeel
+Files     : libtashkeel_model.ort
+Source    : https://github.com/mush42/libtashkeel
+Licence   : MIT License
+Copyright : Copyright (c) 2022 Musharraf Omer
+
+-------------------------------------------------------------------------------
+5. eSpeak NG (GNU GPLv3 Copyleft Component)
+-------------------------------------------------------------------------------
+Component : espeak-ng
+Files     : espeak-ng, libespeak-ng.so.1.52.0.1 (and symlinks), espeak-ng.dll,
+            espeak-ng-data/
+Source    : https://github.com/espeak-ng/espeak-ng
+Licence   : GNU General Public License v3.0 or later (GPL-3.0-or-later)
+Bundled   : resources/bin/piper/licenses/espeak-ng-COPYING.txt
+
+GPLv3 Redistribution Notice:
+eSpeak NG is licensed under the GNU General Public License v3.0 or later.
+The complete GPL-3.0 licence text is staged at
+resources/bin/piper/licenses/espeak-ng-COPYING.txt. Corresponding source code
+for the bundled eSpeak NG and Piper binaries is available from the upstream
+source repositories listed above (and exact release tag 2023.11.14-2 of
+rhasspy/piper), or by contacting the maintainer listed in LICENSE.
+
+-------------------------------------------------------------------------------
+6. English Neural Voice Model — en_US-amy-low
+-------------------------------------------------------------------------------
+Files     : voices/en_US-amy-low.onnx, voices/en_US-amy-low.onnx.json
+Source    : https://huggingface.co/rhasspy/piper-voices (en/en_US/amy/low)
+Dataset   : Mycroft AI Mimic 3 Voices (https://github.com/MycroftAI/mimic3-voices)
+Licence   : Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)
+Bundled   : resources/bin/piper/licenses/en_US-amy-low.MODEL_CARD.txt
+
+Attribution is retained per upstream MODEL_CARD. Any derivative modifications to
+the voice model weights are governed by CC-BY-SA-4.0.
+
+-------------------------------------------------------------------------------
+7. Malayalam Neural Voice Model — ml_IN-meera-medium
+-------------------------------------------------------------------------------
+Files     : voices/ml_IN-meera-medium.onnx, voices/ml_IN-meera-medium.onnx.json
+Source    : https://huggingface.co/rhasspy/piper-voices (ml/ml_IN/meera/medium)
+Dataset   : Indic-TTS Malayalam Speech Corpus (IIT Madras Speech Technology
+            Consortium / TDIL, MeitY), referenced in upstream MODEL_CARD via
+            https://www.kaggle.com/code/mpwolke/indic-tts-malayalam-speech-corpus
+Training  : Fine-tuned from en_US-lessac-medium per upstream MODEL_CARD
+Licence   : See upstream URL / Indic-TTS Consortium & Lessac terms
+Bundled   : resources/bin/piper/licenses/ml_IN-meera-medium.MODEL_CARD.txt
+
+Attribution & Redistribution Review Note:
+Acknowledgements to the Speech Technology Consortium, IIT Madras and TDIL
+(MeitY) for the Indic-TTS Malayalam corpus. Because the upstream MODEL_CARD
+specifies "License: See URL" and references Indic-TTS (custom institutional /
+academic consortium terms) as well as fine-tuning from lessac (Blizzard 2013
+Lessac Research corpus), maintainers must verify permissions before public or
+commercial redistribution outside authorized educational use.
+
+===============================================================================
+MIT License Text (Applies to Piper, piper-phonemize wrapper, ONNX Runtime,
+and libtashkeel_model.ort)
+===============================================================================
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
